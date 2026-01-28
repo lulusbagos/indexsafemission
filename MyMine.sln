@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.1.11304.174 d18.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MyMine", "MyMine\MyMine.csproj", "{B756B598-3E29-4EF4-B267-1CEC415EAC56}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoreApp", "CoreApp\CoreApp.csproj", "{90056138-9269-4C80-A3A3-C905D7028411}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiMyMine", "ApiMyMine\ApiMyMine.csproj", "{D50C5EF2-6221-46EA-BCF9-92F11A139EDF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B756B598-3E29-4EF4-B267-1CEC415EAC56}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B756B598-3E29-4EF4-B267-1CEC415EAC56}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B756B598-3E29-4EF4-B267-1CEC415EAC56}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B756B598-3E29-4EF4-B267-1CEC415EAC56}.Release|Any CPU.Build.0 = Release|Any CPU
+		{90056138-9269-4C80-A3A3-C905D7028411}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90056138-9269-4C80-A3A3-C905D7028411}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{90056138-9269-4C80-A3A3-C905D7028411}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{90056138-9269-4C80-A3A3-C905D7028411}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D50C5EF2-6221-46EA-BCF9-92F11A139EDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D50C5EF2-6221-46EA-BCF9-92F11A139EDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D50C5EF2-6221-46EA-BCF9-92F11A139EDF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D50C5EF2-6221-46EA-BCF9-92F11A139EDF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3F1C697E-2B3C-45B3-9EBD-6933F535B856}
+	EndGlobalSection
+EndGlobal

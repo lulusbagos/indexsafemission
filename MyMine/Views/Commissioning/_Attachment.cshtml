@@ -1,0 +1,172 @@
+﻿<div class="row gy-4">
+    <div id="attachmentDocument" class="border shadow-4 h-100 p-0 col-sm-12">
+        <div class="card-header border-bottom bg-base py-16 px-24">
+            <h6 class="text-lg fw-semibold mb-0">Lampiran Dakumnen</h6>
+        </div>
+        <div class="card-body p-24">
+            <p class="fs-5">Lampiran Umum</p>
+            <div class="row mb-8">
+                <div class="col-sm-6 form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">STNK [photo, pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_stnk" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_stnk" accept=".pdf, .jpg, .jpeg, .png, .avif" onchange="commission_detail.onUpload(this, 'STNK')" required hidden />
+                        </label>
+                        <button id="show_STNK" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="STNK" class="response-message d-none"></div>
+                </div>
+                <div class="col-sm-6 form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">PAJAK [pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_pajak" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_pajak" accept=".pdf" onchange="commission_detail.onUpload(this, 'PAJAK')" required hidden />
+                        </label>
+                        <button id="show_PAJAK" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="PAJAK" class="response-message d-none"></div>
+                </div>
+            </div>
+
+            <div class="row mb-8">
+                <div class="col-sm-6 form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Kendaraan 4 sisi [photo] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_kendaraan" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_kendaraan" accept=".jpg, .jpeg, .png, .avif" onchange="commission_detail.onUpload(this, 'KENDARAAN')" required hidden />
+                        </label>
+                        <button id="show_KENDARAAN" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="KENDARAAN" class="response-message d-none"></div>
+                </div>
+                <div class="col-sm-6 form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Faktur Pembelian jika baru [photo, pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_faktur_pembelian" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_faktur_pembelian" accept=".pdf" onchange="commission_detail.onUpload(this, 'FAKTUR_PEMBELIAN')" required hidden />
+                        </label>
+                        <button id="show_FAKTUR_PEMBELIAN" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="FAKTUR_PEMBELIAN" class="response-message d-none"></div>
+                </div>
+            </div>
+
+            <hr class="my-16 is_new_commissioning d-none">
+            <p class="fs-5 is_new_commissioning d-none">Lampiran Unit / Alat Baru [New Commissioning]</p>
+            <div class="row mb-8 is_new_commissioning d-none">
+                <div class="col-sm-6 form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Keterangan Layak Pakai [photo, pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_keterangan_layak" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_keterangan_layak" accept=".pdf, .jpg, .jpeg, .png, .avif" onchange="commission_detail.onUpload(this, 'KETERANGAN_LAYAK')" required hidden />
+                        </label>
+                        <button id="show_KETERANGAN_LAYAK" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="KETERANGAN_LAYAK" class="response-message d-none"></div>
+                </div>
+            </div>
+
+            <hr class="my-16 is_recommissioning d-none">
+            <p class="fs-5 is_recommissioning d-none">Lampiran Unit / Alat Lama [Recommissioning]</p>
+            <div class="row mb-8 is_recommissioning d-none">
+                <div class="col-sm-6">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Rekap maintenance 3 bulan [photo, pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_rekap_maintenance" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_rekap_maintenance" accept=".pdf, .jpg, .jpeg, .png, .avif" onchange="commission_detail.onUpload(this, 'REKAP_MAINTENANCE')" required hidden />
+                        </label>
+                        <button id="show_REKAP_MAINTENANCE" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="REKAP_MAINTENANCE" class="response-message d-none"></div>
+                </div>
+                <div class="col-sm-6">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Sertifikasi Peralatan dari Jasa Inspeksi [pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_sertifikat_alat" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_sertifikat_alat" accept=".pdf" onchange="commission_detail.onUpload(this, 'SERTIFIKAT_ALAT')" required hidden />
+                        </label>
+                        <button id="show_SERTIFIKAT_ALAT" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="SERTIFIKAT_ALAT" class="response-message d-none"></div>
+                </div>
+            </div>
+
+            <div class="row mb-8 is_recommissioning d-none">
+                <div class="col-sm-6">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Keterangan General Check [ pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_general_check_ic" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_general_check_ic" accept=".pdf" onchange="commission_detail.onUpload(this, 'GENERAL_CHECK_IC')" required hidden />
+                        </label>
+                        <button id="show_GENERAL_CHECK_IC" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="GENERAL_CHECK_IC" class="response-message d-none"></div>
+                </div>
+                <div class="col-sm-6">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Commissioning sebelumnya [pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_prev_commissioning" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200 is-invalid">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_prev_commissioning" accept=".pdf" onchange="commission_detail.onUpload(this, 'PREV_COMMISSIONING')" hidden />
+                        </label>
+                        <button id="show_PREV_COMMISSIONING" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="PREV_COMMISSIONING" class="response-message d-none"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

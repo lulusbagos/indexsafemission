@@ -1,0 +1,653 @@
+﻿<link href='//fonts.googleapis.com/css?family=Roboto:200,400,600' rel='stylesheet' type='text/css'>
+@{
+    //ViewData["title"] = "Detail";
+    ViewData["subTitle"] = "Detail Request";
+    ViewData["script"] = $"<script src='/app/js/requestApprovalDetail.js?v={DateTime.Now.Ticks}'></script>";
+}
+<style>
+    .file-container {
+        height: 640px;
+    }
+
+    #file_image {
+        width: fit-content;
+    }
+
+    .print-label {
+        font-size: 12px;
+    }
+
+    .print-label-footer {
+        margin-top: 24px;
+        font-size: 24px;
+        color: #ffffff;
+    }
+
+    .sticker {
+        width: 800px;
+        border: 3px solid #0b8f3f;
+        padding: 4px;
+        background-color: #0b8f3f;
+        color: white;
+        position: relative;
+    }
+
+    .sticker .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        /* border-bottom: 2px solid white; */
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        height: 100px;
+    }
+
+    .sticker .header .logo {
+        width: 220px;
+    }
+    
+    
+    .sticker .header .title {
+        text-align: center;
+        color: #cdf;
+        width: 100%;
+        margin-left: 8px;
+    }
+
+    .sticker .header .title h6 {
+        font-size: 36px !important;
+        color: #0b8f3f;
+    }
+
+    .sticker .header .title h2 {
+        /* margin: 8px; */
+    }
+
+    .sticker .header .title #print_company {
+        color: #0b8f3f;
+        font-size: 22px;
+        font-weight: bolder;
+    }
+
+    .data-table {
+        width: 100%;
+        border-spacing: 10px;
+    }
+
+    .data-table td {
+        vertical-align: top;
+    }
+
+    .sticker .checkboxes {
+        display: flex;
+        justify-content: space-around;
+        /* margin-top: 20px; */
+        margin: 26px 0 20px 0;
+        color: white;
+        font-weight: bold;
+    }
+
+    .sticker .check-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sticker .check {
+        width: 48px;
+        height: 48px;
+        background: white;
+        border: 2px solid #0b8f3f;
+        color: #0b8f3f;
+        font-size: 26px;
+        font-weight: bolder;
+        text-align: center;
+    }
+
+    .sticker .value {
+        color: white;
+        font-weight: bold;
+    }
+
+    .sticker .data-table tbody tr td {
+        padding: 4px 0;
+        font-size: larger;
+    }
+
+    .sticker .data-table tbody tr td:first-child {
+        width: 17em;
+        min-width: 15em;
+        max-width: 18em;
+        word-break: break-all;
+    }
+
+    .sticker .data-table tbody tr td:nth-child(2) {
+        text-align: center;
+    }
+
+    .sticker .data-table tbody tr td:nth-child(2),
+    .sticker .data-table tbody tr td:nth-child(3) {
+        background-color: #fff;
+        color: #0b8f3f;
+    }
+</style>
+
+<div id="data_request" data-request='@Html.Raw(Json.Serialize(ViewData["RequestData"]))' data-session='@Html.Raw(Json.Serialize(ViewData["SessionData"]))'></div>
+<div class="modal modal-xl fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-modal="true">
+    <div class="modal-dialog modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalEditLabel">Connect Wallet</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <div class="d-flex justify-content-center align-items-center">
+                    <img id="file_image" class="file-container d-none" />
+                    <div id="file-container" class="file-container d-none"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title" id="pdfModalLabel">Preview PDF</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                @* <iframe id="pdfFrame" src="" width="100%" height="600px" frameborder="0"></iframe> *@
+                <div id="file-pdf" class="file-container"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="rejectedModal" tabindex="-1" aria-labelledby="rejectedModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Reason Rejected </h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <form action="#">
+                    <div class="row">
+                        <div class="col-12 mb-20">
+                            <label for="name" class="form-label fw-semibold text-primary-light text-sm mb-8">Reason Rejected <span class="text-danger">*</span></label>
+                            <textarea id="notes" name="#0" class="form-control" rows="4" cols="50" placeholder="Enter a description..."></textarea>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-center gap-3">
+                            <button type="button" class="btn rounded-pill btn-outline-danger-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="reqAppDetail.onSendReject()">
+                                <iconify-icon icon="mynaui:send" class="text-xl"></iconify-icon> send rejection
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row gy-4">
+    <div class="col-lg-4">
+        <div class="user-grid-card position-relative border radius-16 overflow-hidden bg-base h-100">
+            <img src="~/images/approval/bg-banner.jpg" alt="" class="w-100 object-fit-cover">
+            <div class="pb-24 ms-16 mb-24 me-16  mt--100">
+                <div class="text-center border border-top-0 border-start-0 border-end-0">
+                    <img id="user_foto" src="~/images/users/avatar.png" alt="" class="border br-white border-width-2-px w-200-px h-200-px rounded-circle object-fit-cover bg-dark-dark-gradient" />
+                    <h6 id="equipment_no_label" class="mb-0 mt-16">-</h6>
+                    <span id="perusahaan" class="text-secondary-light mb-16 fw-semibold">-</span>
+                </div>
+                <div class="mt-24">
+                    <h6 class="text-xl mb-16">Request Info</h6>
+                    <ul>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Id Pengajuan</span>
+                            <span id="req_id" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Tgl Pengajuan</span>
+                            <span id="tanggal" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Pengajuan</span>
+                            <span id="pengajuan" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Jenis</span>
+                            <span id="tipe_pengajuan" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Diajukan oleh</span>
+                            <span id="nik" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Departement</span>
+                            <span id="departemen" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            @* <span class="w-30 text-md fw-semibold text-primary-light"> Status</span> *@
+                            <span id="status" class="w-70 text-secondary-light fw-medium">-</span>
+                        </li>
+                        <li id="list-notes" class="align-items-center gap-1 mt-36 mb-12 d-none">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="action_before" class="text-danger-900 text-sm"></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label class="form-label">Notes</label>
+                                    <textarea id="reason_notes" class="form-control" rows="4" cols="50" readonly></textarea>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card h-100 p-12">
+            <div class="card-header pt-16 px-24 bg-base border border-end-0 border-start-0 border-top-0 pb-0">
+                <div class="row mb-24">
+                    <div id="div_button_action" class="d-flex justify-content-end d-none">
+                        <div class="btn-group" role="group">
+                            <div id="list_approval_process" class="btn-group d-none" role="group">
+                                <button id="btn_status" type="button" class="btn btn-sm btn-outline-lilac-600 radius-12 px-20 py-12 d-flex align-items-center gap-2 dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Status
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="btn_status" onclick="reqAppDetail.onChangeStatus(event)">
+                                    <li><a class="dropdown-item text-success" href="#" id="approved" data-status="APPROVED">Approved</a></li>
+                                    <li><a class="dropdown-item text-warning-700" href="#" id="revision" data-status="REVISION">Need Revision</a></li>
+                                    <li><a class="dropdown-item text-danger" href="#" id="rejected" data-status="REJECTED">Rejected</a></li>
+                                </ul>
+                            </div>
+                            <button id="btn_complete" type="button" class="btn btn-sm btn-outline-secondary radius-12 px-20 py-12 d-flex align-items-center gap-2 d-none" data-status="COMPLETE">Complete</button>
+                            <button id="btn_send_request" type="button" class="btn btn-sm btn-outline-primary-600 radius-12 px-20 py-12 d-flex align-items-center gap-2" onclick="reqAppDetail.onSendAction()">
+                                <div id="loader_approver" class="spinner-border text-success d-none" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <iconify-icon id="confirm_icon" icon="mynaui:send" class="text-xl"></iconify-icon> Konfirmasi
+                            </button>
+                        </div>
+                    </div>
+                    <div id="div_status_action" class="d-flex justify-content-end gap-3 d-none"></div>
+                </div>
+                <div class="row">
+                    <ul class="nav border-gradient-tab nav-pills mb-20 d-inline-flex" id="pills-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24 active" id="pills-edit-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-edit-profile" type="button" role="tab" aria-controls="pills-edit-profile" aria-selected="true">
+                                Request
+                            </button>
+                        </li>
+                        <li id="commissioning_li" class="nav-item d-none" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-commissioning-tab" data-bs-toggle="pill" data-bs-target="#pills-commissioning" type="button" role="tab" aria-controls="pills-commissioning" aria-selected="false" tabindex="-1">
+                                Commissioning
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-attachment-tab" data-bs-toggle="pill" data-bs-target="#pills-attachment" type="button" role="tab" aria-controls="pills-change-passwork" aria-selected="false" tabindex="-1">
+                                Attachment
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-history-tab" data-bs-toggle="pill" data-bs-target="#pills-history" type="button" role="tab" aria-controls="pills-notification" aria-selected="false" tabindex="-1">
+                                Histories
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-history-tab" data-bs-toggle="pill" data-bs-target="#pills-workflow" type="button" role="tab" aria-controls="pills-notification" aria-selected="false" tabindex="-1">
+                                Workflow
+                            </button>
+                        </li>
+                        <li id="print_li" class="nav-item d-none" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-print-tab" data-bs-toggle="pill" data-bs-target="#pills-print" type="button" role="tab" aria-controls="pills-notification" aria-selected="false" tabindex="-1">
+                                Print
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card-body p-24">
+                <div class="tab-content" id="pills-tabContent">
+                    <div class="tab-pane fade show active" id="pills-edit-profile" role="tabpanel" aria-labelledby="pills-edit-profile-tab" tabindex="0">                        
+                        <div class="row">
+                            <h6 class="text-md text-primary-light mb-16">Detail</h6>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="equipment_no" class="form-label fw-semibold text-primary-light text-sm mb-8">No Alat / Unit <span class="text-danger-600">*</span></label>
+                                    <input type="text" class="form-control radius-8" id="equipment_no" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="equipment_category" class="form-label fw-semibold text-primary-light text-sm mb-8">Kategori <span class="text-danger-600">*</span></label>
+                                    <input type="text" class="form-control radius-8" id="equipment_category" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="equipment_type" class="form-label fw-semibold text-primary-light text-sm mb-8">Jenis <span class="text-danger-600">*</span></label>
+                                    <input type="text" class="form-control radius-8" id="equipment_type" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="equipment_merk" class="form-label fw-semibold text-primary-light text-sm mb-8">Merk</label>
+                                    <input type="text" class="form-control radius-8" id="equipment_merk" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="equipment_model" class="form-label fw-semibold text-primary-light text-sm mb-8">Model <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="equipment_model" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="equipment_plate" class="form-label fw-semibold text-primary-light text-sm mb-8">Plat Nomor <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="equipment_plate" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="equipment_chassis" class="form-label fw-semibold text-primary-light text-sm mb-8">Chassis <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="equipment_chassis" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="equipment_company" class="form-label fw-semibold text-primary-light text-sm mb-8">Perusahaan <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="equipment_company" readonly />
+                                </div>
+                            </div><div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="equipment_year" class="form-label fw-semibold text-primary-light text-sm mb-8">Tahun Produksi <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="equipment_year" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="equipment_age" class="form-label fw-semibold text-primary-light text-sm mb-8">Usia <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="equipment_age" readonly />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-commissioning" role="tabpanel" aria-labelledby="pills-commissioning-tab" tabindex="0">
+                        <form id="formCommissioning" class="row gy-3 needs-validation" novalidate>
+                            <div class="row">
+                                <div class="col-md-6 form-check-file">
+                                    <div>
+                                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Dokumen Pengajuan [pdf] <span class="text-danger-600">*</span></label>
+                                    </div>
+                                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                                        <button id="show_PENGAJUAN" type="button" class="btn btn-outline-success-600 radius-8 px-16 py-12 d-flex align-items-center justify-content-center gap-2" onclick="reqAppDetail.showPDFPengajuan()">
+                                            <iconify-icon icon="hugeicons:pdf-01" class="text-xl"></iconify-icon> Unduh
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="upload_commissioning" class="col-md-6 form-check-file">
+                                    <div>
+                                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Unggah UHasil Commissioning [pdf] <span class="text-danger-600">*</span></label>
+                                    </div>
+                                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                                        <label for="file_hasil_commissioning" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                                            Click to upload
+                                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_hasil_commissioning" accept=".pdf" onchange="reqAppDetail.onUpload(this, 'HASIL_COMMISSIONING', 'COMMISSIONING')" hidden />
+                                        </label>
+                                        <button id="show_HASIL_COMMISSIONING" type="button" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none" onclick="reqAppDetail.onShowfile(this)">
+                                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                                        </button>
+                                    </div>
+                                    <div id="HASIL_COMMISSIONING" class="response-message d-none"></div>
+                                </div>
+                            </div>
+
+                            <hr class="mt-32" />
+                            <p class="fs-5 text-primary-light">Safety</p>
+                            <div class="row mt-16">
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Tanggal Pemeriksaan <span class="text-danger">*</span></label>
+                                    <input id="safety_inspection_date" type="date" class="form-control col-sm-3" placeholder="Tanggal Pemeriksaan" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Tanggal Lulus <span class="text-danger">*</span></label>
+                                    <input id="safety_graduation_date" type="date" class="form-control col-sm-3" placeholder="Tanggal Lulus" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Nik <span class="text-danger">*</span></label>
+                                    <input id="safety_nik" type="text" class="form-control nik-input" data-name="safety_name" data-company="safety_company" data-dept="safety_department" placeholder="Nik" onchange="reqAppDetail.onChangeNik(this)" required />
+                                    <div class="invalid-feedback">Harus dipilih.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Nama <span class="text-danger">*</span></label>
+                                    <input id="safety_name" type="text" class="form-control" placeholder="Nama" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Perusahaan <span class="text-danger">*</span></label>
+                                    <input id="safety_company" type="text" class="form-control" placeholder="Perusahaan" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Department <span class="text-danger">*</span></label>
+                                    <input id="safety_department" type="text" class="form-control" placeholder="Department" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="row mt-16">
+                                    <div class="col-sm-6 form-check-radio">
+                                        <label class="form-label fw-semibold text-primary-light mb-8">Dinyatakan <span class="text-danger">*</span> </label>
+                                        <div class="d-flex align-items-center flex-wrap gap-28">
+                                            <div class="form-check checked-success d-flex align-items-center gap-2">
+                                                <input class="form-check-input" type="radio" name="radioSafetyIsPassed" id="is_safety_passed" value="LULUS" required />
+                                                <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="is_safety_passed"> Lulus </label>
+                                            </div>
+                                            <div class="form-check checked-danger d-flex align-items-center gap-2">
+                                                <input class="form-check-input" type="radio" name="radioSafetyIsPassed" id="is_safety_failed" value="GAGAL" required />
+                                                <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="is_safety_failed"> Gagal </label>
+                                            </div>
+                                        </div>
+                                        <div class="invalid-feedback">Harus dipilih.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="mt-32" />
+                            <p class="fs-5 text-primary-light">Trainer</p>
+                            <div class="row mt-16">
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Tanggal Pemeriksaan <span class="text-danger">*</span></label>
+                                    <input id="trainer_inspection_date" type="date" class="form-control col-sm-3" placeholder="Tanggal Pemeriksaan" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Tanggal Lulus <span class="text-danger">*</span></label>
+                                    <input id="trainer_graduation_date" type="date" class="form-control col-sm-3" placeholder="Tanggal Lulus" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Nik <span class="text-danger">*</span></label>
+                                    <input id="trainer_nik" type="text" class="form-control nik-input" data-name="trainer_name" data-company="trainer_company" data-dept="trainer_department" placeholder="Nik" onchange="reqAppDetail.onChangeNik(this)" required />
+                                    <div class="invalid-feedback">Harus dipilih.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Nama <span class="text-danger">*</span></label>
+                                    <input id="trainer_name" type="text" class="form-control" placeholder="Nama" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Perusahaan <span class="text-danger">*</span></label>
+                                    <input id="trainer_company" type="text" class="form-control" placeholder="Perusahaan" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Department <span class="text-danger">*</span></label>
+                                    <input id="trainer_department" type="text" class="form-control" placeholder="Department" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="row mt-16">
+                                    <div class="col-sm-6 form-check-radio">
+                                        <label class="form-label fw-semibold text-primary-light mb-8">Dinyatakan <span class="text-danger">*</span> </label>
+                                        <div class="d-flex align-items-center flex-wrap gap-28">
+                                            <div class="form-check checked-success d-flex align-items-center gap-2">
+                                                <input class="form-check-input" type="radio" name="radioTrainerIsPassed" id="is_trainer_passed" value="LULUS" required />
+                                                <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="is_trainer_passed"> Lulus </label>
+                                            </div>
+                                            <div class="form-check checked-danger d-flex align-items-center gap-2">
+                                                <input class="form-check-input" type="radio" name="radioTrainerIsPassed" id="is_trainer_failed" value="GAGAL" required />
+                                                <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="is_trainer_failed"> Gagal </label>
+                                            </div>
+                                        </div>
+                                        <div class="invalid-feedback">Harus dipilih.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="mt-32" />
+                            <p class="fs-5 text-primary-light">Maintenance</p>
+                            <div class="row mt-16">
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Tanggal Pemeriksaan <span class="text-danger">*</span></label>
+                                    <input id="maintenance_inspection_date" type="date" class="form-control col-sm-3" placeholder="Tanggal Pemeriksaan" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Tanggal Lulus <span class="text-danger">*</span></label>
+                                    <input id="maintenance_graduation_date" type="date" class="form-control col-sm-3" placeholder="Tanggal Lulus" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Nik <span class="text-danger">*</span></label>
+                                    <input id="maintenance_nik" type="text" class="form-control nik-input" data-name="maintenance_name" data-company="maintenance_company" data-dept="maintenance_department" placeholder="Nik" onchange="reqAppDetail.onChangeNik(this)" required />
+                                    <div class="invalid-feedback">Harus dipilih.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Nama <span class="text-danger">*</span></label>
+                                    <input id="maintenance_name" type="text" class="form-control" placeholder="Nama" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Perusahaan <span class="text-danger">*</span></label>
+                                    <input id="maintenance_company" type="text" class="form-control" placeholder="Perusahaan" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="col-sm-4 is-check">
+                                    <label class="form-label">Department <span class="text-danger">*</span></label>
+                                    <input id="maintenance_department" type="text" class="form-control" placeholder="Department" required />
+                                    <div class="invalid-feedback">Harus diisi.</div>
+                                </div>
+                                <div class="row mt-16">
+                                    <div class="col-sm-6 form-check-radio">
+                                        <label class="form-label fw-semibold text-primary-light mb-8">Dinyatakan <span class="text-danger">*</span> </label>
+                                        <div class="d-flex align-items-center flex-wrap gap-28">
+                                            <div class="form-check checked-success d-flex align-items-center gap-2">
+                                                <input class="form-check-input" type="radio" name="radioMaintenanceIsPassed" id="is_maintenance_passed" value="LULUS" required />
+                                                <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="is_maintenance_passed"> Lulus </label>
+                                            </div>
+                                            <div class="form-check checked-danger d-flex align-items-center gap-2">
+                                                <input class="form-check-input" type="radio" name="radioMaintenanceIsPassed" id="is_maintenance_failed" value="GAGAL" required />
+                                                <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="is_maintenance_failed"> Gagal </label>
+                                            </div>
+                                        </div>
+                                        <div class="invalid-feedback">Harus dipilih.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-attachment" role="tabpanel" aria-labelledby="pills-attachment-tab" tabindex="0">
+                        <div class="m-20">
+                            <ul id="list_attachment" class="list-group radius-8 border"></ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-history" role="tabpanel" aria-labelledby="pills-history-tab" tabindex="0">
+                        <div class="m-20">
+                            <ul id="list_history" class="list-group radius-8"></ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-workflow" role="tabpanel" aria-labelledby="pills-workflow-tab" tabindex="0">
+                        <div class="history-tl-container m-20">
+                            <ul id="list_workflow" class="tl"></ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-print" role="tabpanel" aria-labelledby="pills-print-tab" tabindex="0">
+                        <div class="d-flex gap-4">
+                            <button onclick="reqAppDetail.generateStickerCommissioning()" class="btn btn-outline-cyan-400 mb-20">Download Sticker</button>
+                            <button onclick="reqAppDetail.generateCertificate()" class="btn btn-outline-cyan-400 mb-20">Download Sertificate</button>
+                        </div>
+                        <div class="sticker" id="sticker">
+                            <div class="header">
+                                <div class="bg-white" style="height: 100%; padding: 10px;">
+                                    <img class="logo" src="/images/logo-indexim.png" alt="Indexim Logo" width="200" />
+                                </div>                                
+                                <div class="title">
+                                    <div class="bg-white">
+                                        <h6>LULUS UJI KENDARAAN</h6>
+                                    </div>
+                                    <div class="bg-white">
+                                        <div id="print_company">PT. INDEXIM COALINDO</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <table class="data-table">
+                                <tr>
+                                    <td>NO. REG</td>
+                                    <td>:</td>
+                                    <td class="value" id="print_reg">123456</td>
+                                </tr>
+                                <tr>
+                                    <td>NO. UNIT / ALAT</td>
+                                    <td>:</td>
+                                    <td class="value" id="print_equipment">DT-300</td>
+                                </tr>
+                                <tr>
+                                    <td>TANGGAL KOMISSIONING</td>
+                                    <td>:</td>
+                                    <td class="value" id="print_start_date">01-06-2025</td>
+                                </tr>
+                                <tr>
+                                    <td>BERLAKU HINGGA</td>
+                                    <td>:</td>
+                                    <td class="value" id="print_end_date">01-12-2025</td>
+                                </tr>
+                                <tr>
+                                    <td>TANGGAL RE-KOMISSIONING</td>
+                                    <td>:</td>
+                                    <td class="value" id="print_recommissing_date">01-12-2025</td>
+                                </tr>
+                            </table>
+
+                            <div class="checkboxes">
+                                @* <div class="check-box">
+                                    <div class="check" id="aksesCheck"></div> AKSES
+                                </div> *@
+                                <label class="check-box">AKSES</label>
+                                <div class="check-box">
+                                    <div class="check" id="pitCheck"></div> PIT AREA
+                                </div>
+                                <div class="check-box">
+                                    <div class="check" id="nonPitCheck"></div> NON - PIT AREA
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

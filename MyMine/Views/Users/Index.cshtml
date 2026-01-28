@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["title"] = "Authenticate";
+    ViewData["subTitle"] = "Users";
+    ViewData["script"] = $"<script src='/app/js/users.js?v={DateTime.Now.Ticks}'></script>";
+}
+
+<div class="modal modal-xl fade" id="modal" tabindex="-1" aria-labelledby="documentModalLabel" aria-modal="true">
+    <div class="modal-dialog modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalEditLabel">Attachment File</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label class="form-label" for="select_company">Perusahaan <span class="text-danger">*</span></label>
+                        <select id="select_company" class="form-control radius-8 form-select" placeholder="Pilih perusahaan" required></select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label class="form-label" for="select_company">Pegawai <span class="text-danger">*</span></label>
+                        <select id="select_employee" class="form-control radius-8 form-select" placeholder="Pilih Pegawai" required></select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label class="form-label" for="select_company">Role <span class="text-danger">*</span></label>
+                        <select id="select_rolw" class="form-control radius-8 form-select" placeholder="Pilih Pegawai" required></select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button id="btn_send_request" type="button" class="d-none btn btn-sm btn-outline-success-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="minePermit.onSendRequest()">
+                            <iconify-icon icon="mynaui:send" class="text-xl"></iconify-icon> Simpan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card basic-data-table">
+    <div class="card-header d-flex justify-content-between align-items-center bg-primary-success-gradient">
+        <h5 class="card-title mb-0">User Permit</h5>
+        <button type="button" class="btn btn-outline-primary-400 text-sm btn-sm px-12 py-12 radius-8 d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalWorkflow">
+            <iconify-icon icon="ic:baseline-plus" class="icon text-xl line-height-1"></iconify-icon>
+            Tambah Baru
+        </button>
+    </div>
+    <div class="card-body">
+        <table class="table bordered-table mb-0" id="dataTable" data-page-length='10'>
+            <thead>
+                <tr>
+                    @* <th scope="col">
+                        ID
+                        <div class="form-check style-check d-flex align-items-center">
+                            <input class="form-check-input" type="checkbox">
+                            <label class="form-check-label">
+                                ID
+                            </label>
+                        </div>
+                    </th> *@
+                    <th scope="col">NIK / NRP</th>
+                    <th scope="col">Fullname<br />Email</th>                    
+                    <th scope="col">Company<br />Department</th>
+                    <th scope="col">Role Workflow<br />Module</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>

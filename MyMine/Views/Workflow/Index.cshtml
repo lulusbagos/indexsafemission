@@ -1,0 +1,143 @@
+﻿@{
+    ViewData["title"] = "Master";
+    ViewData["subTitle"] = "Workflow";
+    ViewData["script"] = $"<script src='/app/js/workflow.js?v={DateTime.Now.Ticks}'></script>";
+}
+<style>
+    .bordered-table tbody tr.group td {
+        /* color: var(--text-secondary-light);
+        padding: 16px !important;
+        border-bottom: 1px solid var(--neutral-200);
+        vertical-align: middle;
+        background-color: rgba(0, 0, 0, 0.2) */
+        background: linear-gradient(to right, #F7E9FF, #FFFEFD);
+    }
+</style>
+<div class="card basic-data-table">
+    <div class="card-header d-flex justify-content-between align-items-center bg-gradient-purple">
+        <h5 class="card-title mb-0">Workflow Approval</h5>
+        <button type="button" class="btn btn-outline-primary-400 text-sm btn-sm px-12 py-12 radius-8 d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalWorkflow">
+            <iconify-icon icon="ic:baseline-plus" class="icon text-xl line-height-1"></iconify-icon>
+            Tambah Baru
+        </button>
+        @* <div class="d-flex gap-3">
+            <button type="button" class="btn btn-sm btn-outline-primary-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="minePermit.onSave()">
+                <iconify-icon icon="lineicons:save" class="text-xl"></iconify-icon> Simpan
+            </button>
+            <button id="btn_send_request" type="button" class="d-none btn btn-sm btn-outline-success-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="minePermit.onSendRequest()">
+                <iconify-icon icon="mynaui:send" class="text-xl"></iconify-icon> Kirim Pengajuan
+            </button>
+        </div> *@
+    </div>
+    <div class="card-body">
+        <table class="table bordered-table mb-0" id="dataTable" data-page-length='10'>
+            <thead>
+                <tr>
+                    <th scope="col">Comapany ID</th>
+                    <th scope="col">Comapany Name</th>
+                    <th scope="col">Module ID</th>
+                    <th scope="col">Module Name</th>
+                    <th scope="col">Workflow Name</th>
+                    <th scope="col">Role Approval</th>
+                    <th scope="col">Level</th>
+                    <th scope="col">By Department</th>
+                    @* <th scope="col">Action</th> *@
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+<div class="modal modal-lg fade" id="modalWorkflow" tabindex="-1" aria-labelledby="modalWorkflowLabel" aria-modal="true">
+    <div class="modal-dialog modal-dialog modal-dialog-centered">        
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalEditLabel">Add / Edit Workflow</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <form id="formWorkflow" class="row m-12 gy-3 needs-validation" novalidate>
+                    <div class="row gy-3 align-items-center is-check">
+                        <label class="form-label mb-0 col-sm-3">Module <span class="text-danger">*</span></label>
+                        <div class="col-sm-9">
+                            <select id="module" class="form-control radius-8 form-select" required></select>
+                        </div>
+                        <div class="invalid-feedback">Harus dipilih.</div>
+                    </div>
+                    <div class="row  gy-3 align-items-center is-check">
+                        <label class="form-label mb-0 col-sm-3">Role <span class="text-danger">*</span></label>
+                        <div class="col-sm-9">
+                            <select id="role" class="form-control radius-8 form-select" required></select>
+                        </div>
+                        <div class="invalid-feedback">Harus dipilih.</div>
+                    </div>
+                    <div class="row gy-3 align-items-center is-check">
+                        <label class="form-label mb-0 col-sm-3">Workflow Name <span class="text-danger">*</span></label>
+                        <div class="col-sm-6">
+                            <input id="workflow_name" type="text" name="#0" class="form-control" placeholder="Workflow by name" required />
+                        </div>
+                        <div class="invalid-feedback">Harus diisi.</div>
+                    </div>
+                    <div class="row gy-3 align-items-center is-check">
+                        <label class="form-label mb-0 col-sm-3">Level Approval <span class="text-danger">*</span></label>
+                        <div class="col-sm-6">
+                            @* <input id="workflow_level" type="number" name="#0" class="form-control" placeholder="Level workflow" required /> *@
+                            <select id="workflow_level" class="form-select" placeholder="Perusahaan" required>
+                                <option value="">Pilih level</option>
+                                <option value="1">Level 1</option>
+                                <option value="2">Level 2</option>
+                                <option value="3">Level 3</option>
+                                <option value="4">Level 4</option>
+                                <option value="5">Level 5</option>
+                                <option value="6">Level 6</option>
+                                <option value="7">Level 7</option>
+                                <option value="8">Level 8</option>
+                            </select>
+                        </div>
+                        <div class="invalid-feedback">Harus diisi.</div>
+                    </div>
+                    <div class="row gy-3 align-items-center">
+                        <label class="form-label mb-0 col-sm-3">Approval Type <span class="text-danger">*</span></label>
+                        <div class="col-sm-9 form-check-radio">
+                            <div class="d-flex align-items-center flex-wrap gap-28">
+                                <div class="form-check checked-primary d-flex align-items-center gap-2">
+                                    <input class="form-check-input" type="radio" name="radioType" id="rd_sequence" value="SEQUENCE" checked />
+                                    <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="rd_sequence"> In Sequence </label>
+                                </div>
+                                <div class="form-check checked-secondary d-flex align-items-center gap-2">
+                                    <input class="form-check-input" type="radio" name="radioType" id="rd_paralel" value="PARALEL" />
+                                    <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="rd_paralel"> In Paralel </label>
+                                </div>
+                            </div>
+                            <div class="invalid-feedback">Harus dipilih.</div>
+                        </div>
+                    </div>
+                    <div class="row gy-3 align-items-center">
+                        <label class="form-label mb-0 col-sm-3">Is Need Approval <span class="text-danger">*</span></label>
+                        <div class="col-sm-6">
+                            <div class="form-switch switch-success d-flex align-items-start justify-content-start">
+                                <input id="is_need_approval" class="form-check-input" type="checkbox" role="switch" checked />
+                            </div>
+                        </div>                        
+                    </div>
+                    <div class="row gy-3 align-items-center">
+                        <label class="form-label mb-0 col-sm-3">Is Need Filter By Department <span class="text-danger">*</span></label>
+                        <div class="col-sm-6">
+                            <div class="form-switch switch-success d-flex align-items-start justify-content-start">
+                                <input id="is_by_department" class="form-check-input" type="checkbox" role="switch" checked />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end gap-3 mt-48">
+                        <button type="button" class="btn btn-sm border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-50 py-11 radius-8" data-bs-dismiss="modal">
+                            Batal
+                        </button>
+                        <button type="button" class="btn btn-sm border border-success-600 bg-hover-success-200 text-success-600 text-md px-50 py-11 radius-8" onclick="workflow.onSave()">
+                            Simpan
+                        </button>
+                    </div>                    
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

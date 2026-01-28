@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["title"] = "Master";
+    ViewData["subTitle"] = "Location";
+    ViewData["script"] = $"<script src='/app/js/location.js?v={DateTime.Now.Ticks}'></script>";
+}
+<style>
+    .dt-center {
+        text-align: center;
+    }
+</style>
+<div class="card basic-data-table">
+    <div class="card-header d-flex justify-content-between align-items-center bg-primary-gradient">
+        <h5 class="card-title mb-0">Location</h5>
+        <button type="button" class="btn btn-outline-primary-400 text-sm btn-sm px-12 py-12 radius-8 d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalWorkflow">
+            <iconify-icon icon="ic:baseline-plus" class="icon text-xl line-height-1"></iconify-icon>
+            Tambah Baru
+        </button>
+    </div>
+    <div class="card-body">
+        <table class="table bordered-table mb-0" id="dataTable" data-page-length='10'>
+            <thead>
+                <tr>
+                    <th scope="col">Code</th>
+                    <th scope="col">Location Name</th>
+                    <th scope="col">Is Active</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>

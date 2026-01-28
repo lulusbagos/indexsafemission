@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["title"] = "Permit";
+    ViewData["subTitle"] = "Mine Permit";
+    ViewData["script"] = $"<script src='/app/js/permit.js?v={DateTime.Now.Ticks}'></script >";
+}
+<style>
+    .history-tl-container {
+        width: auto;
+    }
+
+    #div_workflow {
+        max-height: 420px;
+        overflow-y: auto;
+        /* background-color: #f6eeee; */
+        background: #ffe6ff;
+        background: linear-gradient(150deg,rgba(255, 230, 255, 1) 0%, rgba(255, 255, 255, 1) 53%, rgba(255, 255, 237, 1) 100%);
+        border-radius: 8px;
+    }
+</style>
+<div class="modal fade" id="modal" tabindex="-1" aria-labelledby="modalQRLabel" aria-modal="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalEditLabel">Progress</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="history-tl-container m-20">
+                    <div id="div_workflow">
+                        <ul id="list_workflow" class="tl"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card basic-data-table">
+    <div id="div_request" class="card-header d-flex justify-content-between align-items-center bg-primary-success-gradient">
+        <h5 class="card-title mb-0">Mine Permit</h5>
+        @* <a href="~/MinePermit/Create" class="btn btn-sm btn-primary-600"><i class="ri-add-line"></i> Pengajuan Baru</a> *@
+        <div class="d-flex gap-8">
+            <a class="btn btn-outline-warning-800 text-sm btn-sm px-12 py-12 radius-8 d-flex align-items-center gap-2" href="~/MinePermit/CreateOther">
+                <iconify-icon icon="ic:baseline-plus" class="icon text-xl line-height-1"></iconify-icon>
+                Pengajuan Visitor
+            </a>
+            <a class="btn btn-outline-primary-800 text-sm btn-sm px-12 py-12 radius-8 d-flex align-items-center gap-2" href="~/MinePermit/Create">
+                <iconify-icon icon="ic:baseline-plus" class="icon text-xl line-height-1"></iconify-icon>
+                Pengajuan Permanet
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row mb-12">
+            <div class="col-sm-4">
+                <label class="form-label">Status </label>
+                <select id="status" class="form-select" placeholder="Perusahaan" required>
+                    <option value="">Semua</option>
+                    <option value="DRAFT">Draft</option>
+                    <option value="APPROVED">Approved</option>
+                    <option value="REJECTED">Rejected</option>
+                    <option value="WAITING">Waiting</option>
+                    <option value="REVISION">Revision</option>
+                    <option value="CANCELED">Canceled</option>
+                    <option value="READY_TO_PRINT">Ready to print</option>
+                    <option value="CLOSED">Closed</option>
+                </select>
+            </div>
+            <div class="col-sm-4">
+                <label class="form-label">&nbsp; </label>
+                <button class="btn btn-success btn-outline-success" onclick="permit.find()" style="margin-top: 34px;">Find</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <table class="table bordered-table mb-0" id="dataTable" data-page-length='10'>
+                    <thead>
+                        <tr>
+                            <th scope="col">Action</th>
+                            <th scope="col">Pengajuan</th>
+                            @* <th scope="col">Nomor</th> *@
+                            @* <th scope="col">Pengajuan</th> *@
+                            <th scope="col">Nomor / Status</th>
+                            @* <th scope="col">NIK / NRP</th> *@
+                            <th scope="col">Nama Pegawai [NIK]</th>
+                            <th scope="col">Perusahaan</th>
+                            <th scope="col">Berlaku</th>
+                            @* <th scope="col">Mulai Kerja</th> *@
+                        </tr>
+                    </thead>
+                </table>
+            </div>            
+        </div>
+    </div>
+</div>

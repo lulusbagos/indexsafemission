@@ -1,0 +1,763 @@
+﻿<link href='//fonts.googleapis.com/css?family=Roboto:200,400,600' rel='stylesheet' type='text/css'>
+@{
+    //ViewData["title"] = "Detail";
+    ViewData["subTitle"] = "Detail Request";
+    ViewData["script"] = $"<script src='/app/js/requestApprovalDetail.js?v={DateTime.Now.Ticks}'></script>";
+}
+<style>
+    #file-container {
+        height: 640px;
+    }
+
+    #file_image {
+        width: fit-content;
+    }
+
+    .print-label {
+        font-size: 16px;
+    }
+
+    .print-label-footer {
+        margin-top: 24px;
+        font-size: 24px;
+        color: #ffffff;
+    }
+
+    .cropper-view-box,
+    .cropper-face {
+        border-radius: 50%;
+    }
+
+    /* The css styles for `outline` do not follow `border-radius` on iOS/Safari (#979). */
+    .cropper-view-box {
+        outline: 0;
+        box-shadow: 0 0 0 1px #39f;
+    }
+
+    .col_left {
+        width: 100px;
+        padding: 0;
+        margin-left: 12px;
+    }
+
+    .col_right {
+        width: 170px;
+    }
+
+    .print-label {
+        font-size: 13px;
+        font-weight: bolder;
+        margin-bottom: 4px;
+        color: #1c2432;
+    }
+
+    .print-identity {
+        padding-top: 8px;
+    }
+
+    #cropped_image_result img {
+        width: 50%;
+    }
+
+    .access-check-left {
+        margin-top: -6px;
+        font-size: 20px;
+        font-weight: bolder;
+        padding-left: 160px;
+        margin-bottom: 8px;
+    }
+
+    .access-check-right {
+        margin-top: -6px;
+        font-size: 20px;
+        font-weight: bolder;
+        padding-left: 135px;
+        margin-bottom: 8px;
+    }
+
+    .col_info {
+        width: 245px;
+    }
+</style>
+<div id="data_request" data-request='@Html.Raw(Json.Serialize(ViewData["RequestData"]))' data-session='@Html.Raw(Json.Serialize(ViewData["SessionData"]))'></div>
+
+<div class="modal modal-xl fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-modal="true">
+    <div class="modal-dialog modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalEditLabel">Attachment File</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <div class="d-flex justify-content-center align-items-center">
+                    <img id="file_image" class="file-container d-none" />
+                    <div id="file-container" class="file-container d-none"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="rejectedModal" tabindex="-1" aria-labelledby="rejectedModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Send Feedback </h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <form action="#">
+                    <div class="row">
+                        <div id="field_revision_only" class="col-12 mb-20">
+                            <label for="name" class="form-label fw-semibold text-primary-light text-sm mb-8">Revision To <span class="text-danger">*</span></label>
+                            <select id="revision_to" class="form-control radius-8 form-select">
+                                <option value="0">REVISI KE?</option>
+                                <option value="1">ADMIN DEPT</option>
+                                <option value="3">KLINIK / MEDIC</option>
+                            </select>
+                        </div>
+                        <div class="col-12 mb-20">
+                            <label for="name" class="form-label fw-semibold text-primary-light text-sm mb-8">Reason / Notes <span class="text-danger">*</span></label>
+                            <textarea id="notes" name="#0" class="form-control" rows="4" cols="50" placeholder="Enter a description..."></textarea>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-center gap-3">
+                            <button type="button" class="btn rounded-pill btn-outline-danger-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="reqAppDetail.onSendReject()">
+                                <iconify-icon icon="mynaui:send" class="text-xl"></iconify-icon> <span id="send_label">send rejection</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal modal-xl fade" id="modalUploadPhoto" tabindex="-1" aria-labelledby="modalUploadPhotoLabel" aria-modal="true">
+    <div class="modal-dialog modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalEditLabel">Create ID Card</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <ul class="nav bordered-tab border border-top-0 border-start-0 border-end-0 d-inline-flex nav-pills mb-16" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link px-16 py-10 active" id="pills-1-tab" data-bs-toggle="pill" data-bs-target="#pills-1" type="button" role="tab" aria-controls="pills-1" aria-selected="true">Scan Card</button>
+                    </li>
+                    @* <li class="nav-item" role="presentation">
+                        <button class="nav-link px-16 py-10" id="pills-2-tab" data-bs-toggle="pill" data-bs-target="#pills-2" type="button" role="tab" aria-controls="pills-2" aria-selected="false">ID Card</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link px-16 py-10" id="pills-3-tab" data-bs-toggle="pill" data-bs-target="#pills-3" type="button" role="tab" aria-controls="pills-3" aria-selected="false">Simper</button>
+                    </li> *@
+                </ul>
+                <div class="tab-content" id="pills-tabContent">
+                    <div class="tab-pane fade show active" id="pills-1" role="tabpanel" aria-labelledby="pills-1-tab" tabindex="0">
+                        <div class="row mb-20 d-flex justify-content-start d-none">
+                            <div class="col-sm-4" align="center">
+                                <label>Photo For Scan ID Card</label>
+                                <div id="display_image_div">
+                                    <img name="display_image_datax" id="display_image_datax" src="~/images/dummy-image.png" alt="Picture" />
+                                </div>
+                                <input type="hidden" name="cropped_image_data" id="cropped_image_data">
+                                <br>
+                                <input type="file" name="browse_image" id="browse_image" class="form-control" onchange="reqAppDetail.onChangeScan(event)" />
+                            </div>
+                            <div class="col-sm-4" align="center">
+                                <ldabel>Photo on Scan</ldabel>
+                                <div id="cropped_image_result" class="text-center">
+                                    <img src="~/images/dummy-image.png" />
+                                </div>
+                                <br>
+                                <div class="text-center">
+                                    <button type="button" class="btn btn-success" id="crop_button">Crop</button>
+                                    <button type="button" class="btn btn-danger" id="download_button" onclick="reqAppDetail.downloadPhoto('SCAN_PHOTO')">Download</button>
+                                    <button type="button" class="btn btn-warning" id="upload_button" onclick="reqAppDetail.uploadPhoto('SCAN_PHOTO')">Upload</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4 flex-column justify-content-center align-items-center border p-12" align="center">
+                                <label>Photo Example</label>
+                                <div class="image-between position-relative h-440-px max-h-350-px w-240-px border input-form-light radius-8 overflow-hidden border-dashed bg-neutral-50" id="contoh_foto">
+                                    <img src="~/foto/contoh.jpg" alt="Image Between" class="w-100 h-100 object-fit-cover">
+                                </div>
+                            </div>
+                            <div class="col-sm-4 border p-12" align="center">
+                                <label>Photo for ID Card</label>
+                                <div id="display_image_div2">
+                                    <img name="display_image_data" id="display_image_data" src="~/images/dummy-image.png" alt="Picture" />
+                                </div>
+                                <input type="hidden" name="cropped_image_data2" id="cropped_image_data2">
+                                <br>
+                                @* <input type="file" name="browse_image2" id="browse_image2" class="form-control" onchange="reqAppDetail.onChangePhoto(event)" /> *@
+                                <label for="browse_image2" class="btn btn-sm rounded-pill btn-outline-success-600 radius-8 px-20 py-11 d-flex align-items-center justify-content-center gap-2">
+                                    <iconify-icon id="icon_photo_card" icon="hugeicons:upload-01" class="text-xl"></iconify-icon>
+                                    @* <span id="loading_photo_card" class="spinner-border text-success icon_loading d-none" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </span> *@
+                                    <iconify-icon id="loading_photo_card" icon="svg-spinners:blocks-shuffle-3" class="text-xl d-none"></iconify-icon>
+                                    Unggah
+                                    <input type="file" class="form-control w-auto mt-24 form-control-lg" id="browse_image2" accept=".jpeg, .jpg, .png, .avif" onchange="reqAppDetail.onChangePhoto(event)" hidden />
+                                </label>
+                            </div>
+                            <div class="col-sm-4 border p-12" align="center">
+                                <ldabel>Photo on Scan</ldabel>
+                                <div id="cropped_image_result2" class="text-center">
+                                    <img src="~/images/dummy-image.png" style="width: 100%;" />
+                                </div>
+                                <br>
+                                <div class="text-center">
+                                    <button type="button" class="btn btn-success" id="crop_button2">Crop</button>
+                                    <button type="button" class="btn btn-danger" id="download_button1" onclick="reqAppDetail.downloadPhoto('IDCARD_PHOTO')">Download</button>
+                                    <button type="button" class="btn btn-warning" id="upload_button2" onclick="reqAppDetail.uploadPhoto('IDCARD_PHOTO')">Upload</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @* <div class="tab-pane fade" id="pills-2" role="tabpanel" aria-labelledby="pills-2-tab" tabindex="0">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="row mb-10">
+                                    <div class="col-sm-12">Mencetak ID Card</div>
+                                </div>
+                                <div class="d-flex flex-wrap align-items-center gap-3">
+                                    <button id="showBtn" class="btn rounded-pill btn-outline-primary-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="reqAppDetail.onShowPermitPrint()">
+                                        <iconify-icon icon="hugeicons:property-view" class="text-xl"></iconify-icon> Show
+                                    </button>
+                                    <button id="downloadBtn" class="btn rounded-pill btn-outline-success-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="reqAppDetail.onDownloadPermit()">
+                                        <iconify-icon icon="hugeicons:inbox-download" class="text-xl"></iconify-icon> Download
+                                    </button>
+                                </div>
+                                <img id="imageFront" src="~/template/IC-Card-Front.png" alt="Gambar" style="display: none;" />
+
+                                <div class="position-relative mt-24" style="max-width: 1200px;">
+                                    <div id="htmlElementFront">
+                                        <img id="card_foto" src="~/images/user-grid/user-grid-img14.png" alt="photo" class="d-none" />
+                                        <div class="row" style="margin-top: 42px;">
+                                            <div id="print_nama" class="fw-bold text-white" style="font-size: 18px; height: 48px; margin-top: 12px">ZANUR PRIHATNA</div>
+                                        </div>
+                                        <div class="row mt-32" style="height: 272px;">
+                                            <div class="d-flex justify-content-start align-items-start w-100">
+                                                <div class="col_info print-identity">
+                                                    <div class="row print-label">
+                                                        <div class="col_left">NIK</div>
+                                                        <div id="print_nik" class="col_right">: 2451830994</div>
+                                                    </div>
+                                                    <div class="row print-label">
+                                                    <div class="col-5">COMPANY</div>
+                                                    <div id="print_perusahaan" class="col-7">: PT INDEXIM COALINDO</div>
+                                                    </div>
+                                                    <div class="row print-label">
+                                                        <div class="col_left">JOIN DATE</div>
+                                                        <div id="print_join_date" class="col_right">: 25 MAY 2024</div>
+                                                    </div>
+                                                    <div class="row print-label">
+                                                        <div class="col_left">EXPIRED DATE</div>
+                                                        <div id="print_expired_date" class="col_right">: 31 MEI 2025</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col_qr">
+                                                    <div id="qrcode"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="position-absolute top-0">
+                                        <canvas id="canvas" style="border: 1px solid #000; background-color: #fff"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <img id="imageBack" src="~/template/IDCard-belakang.png" alt="Gambar" style="display: none;" />
+                                <div class="position-relative" style="max-width: 400px;">
+                                    <div id="htmlElementBack" style="margin-top: 108px">
+                                        <div id="list_location_access"></div>
+                                        <div id="qrcode_sign" style="display: flex; justify-content: center; align-items: center; margin-top: 245px;"></div>
+                                        <div id="print_approved_name" style="font-size: 13px; display: flex; justify-content: center; align-items: center; font-weight: bolder; margin-top: 4px; margin-left: -15x;"></div>
+                                    </div>
+                                    <div class="position-absolute top-0">
+                                        <canvas id="canvas2" style="border: 1px solid #000; background-color: #fff"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="pills-3" role="tabpanel" aria-labelledby="pills-3-tab" tabindex="0">
+                        <div class="row">
+                        </div>
+                    </div> *@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row gy-4">
+    <div class="col-lg-4">
+        <div class="user-grid-card position-relative border radius-16 overflow-hidden bg-base h-100">
+            <img src="~/images/approval/bg-banner.jpg" alt="" class="w-100 object-fit-cover">
+            <div class="pb-24 ms-16 mb-24 me-16  mt--100">
+                <div class="text-center border border-top-0 border-start-0 border-end-0">
+                    <img id="user_foto" src="~/images/users/avatar.png" alt="" class="border br-white border-width-2-px w-200-px h-200-px rounded-circle object-fit-cover bg-dark-dark-gradient" />
+                    <h6 id="nama" class="mb-0 mt-16">-</h6>
+                    <span id="perusahaan" class="text-secondary-light mb-16 fw-semibold">-</span>
+                </div>
+                <div class="mt-24">
+                    <h6 class="text-xl mb-16">Request Info</h6>
+                    <ul>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Nomor</span>
+                            <span id="nomor" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Tgl Pengajuan</span>
+                            <span id="tanggal" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Pengajuan</span>
+                            <span id="pengajuan" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Jenis</span>
+                            <span id="tipe_pengajuan" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> NIK / NRP</span>
+                            <span id="nik" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Departemen</span>
+                            <span id="departemen" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Posisi</span>
+                            <span id="posisi" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Req ID</span>
+                            <span id="req_id" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            @* <span class="w-30 text-md fw-semibold text-primary-light"> Status</span> *@
+                            <span id="status" class="w-70 text-secondary-light fw-medium">-</span>
+                        </li>
+                        <li id="list-notes" class="align-items-center gap-1 mt-36 mb-12 d-none">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="action_before" class="text-danger-900 text-sm"></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label class="form-label">Notes</label>
+                                    <textarea id="reason_notes" class="form-control" rows="4" cols="50" readonly></textarea>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card h-100 p-12">
+            <div class="card-header pt-16 px-24 bg-base border border-end-0 border-start-0 border-top-0 pb-0">
+                <div class="row mb-24">
+                    <div id="div_button_action" class="d-flex justify-content-between d-none">
+                        <iconify-icon id="loading_icon" icon="svg-spinners:bars-scale-fade" class="text-xl"></iconify-icon>
+                        <div class="btn-group" role="group">
+                            <div id="list_approval_process" class="btn-group d-none" role="group">
+                                <button id="btn_status" type="button" class="btn btn-sm btn-outline-lilac-600 radius-12 px-20 py-12 d-flex align-items-center gap-2 dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Status
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="btn_status" onclick="reqAppDetail.onChangeStatus(event)">
+                                    <li><a class="dropdown-item text-success" href="#" id="approved" data-status="APPROVED">Approved</a></li>
+                                    <li><a class="dropdown-item text-warning-700" href="#" id="revision" data-status="REVISION">Need Revision</a></li>
+                                    <li><a class="dropdown-item text-danger" href="#" id="rejected" data-status="REJECTED">Rejected</a></li>
+                                </ul>
+                            </div>
+                            <button id="btn_complete" type="button" class="btn btn-sm btn-outline-secondary radius-12 px-20 py-12 d-flex align-items-center gap-2 d-none" data-status="COMPLETE">Complete</button>
+                            <button id="btn_send_request" type="button" class="btn btn-sm btn-outline-primary-600 radius-12 px-20 py-12 d-flex align-items-center gap-2" onclick="reqAppDetail.onSendAction()">
+                                <div id="loader_approver" class="spinner-border text-success d-none" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <iconify-icon id="confirm_icon" icon="mynaui:send" class="text-xl"></iconify-icon> Konfirmasi
+                            </button>
+                        </div>
+                    </div>
+                    <div id="div_status_action" class="d-flex justify-content-end gap-3 d-none"></div>
+                </div>
+                <div class="row">
+                    <ul class="nav border-gradient-tab nav-pills mb-20 d-inline-flex" id="pills-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24 active" id="pills-edit-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-edit-profile" type="button" role="tab" aria-controls="pills-edit-profile" aria-selected="true">
+                                Request Detail
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-attachment-tab" data-bs-toggle="pill" data-bs-target="#pills-attachment" type="button" role="tab" aria-controls="pills-change-passwork" aria-selected="false" tabindex="-1">
+                                Attachment
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-history-tab" data-bs-toggle="pill" data-bs-target="#pills-history" type="button" role="tab" aria-controls="pills-notification" aria-selected="false" tabindex="-1">
+                                Histories
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-history-tab" data-bs-toggle="pill" data-bs-target="#pills-workflow" type="button" role="tab" aria-controls="pills-notification" aria-selected="false" tabindex="-1">
+                                Workflow
+                            </button>
+                        </li>
+                        <li id="print_li" class="nav-item d-none" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-print-tab" data-bs-toggle="pill" data-bs-target="#pills-print" type="button" role="tab" aria-controls="pills-notification" aria-selected="false" tabindex="-1">
+                                Print
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card-body p-24">
+                <div class="tab-content" id="pills-tabContent">
+                    <div class="tab-pane fade show active" id="pills-edit-profile" role="tabpanel" aria-labelledby="pills-edit-profile-tab" tabindex="0">
+                        <h6 class="text-md text-primary-light mb-16">Profile</h6>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="ktp" class="form-label fw-semibold text-primary-light text-sm mb-8">NIK KTP <span class="text-danger-600">*</span></label>
+                                    <input type="text" class="form-control radius-8" id="ktp" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="jenis_kelamin" class="form-label fw-semibold text-primary-light text-sm mb-8">Jenis Kelamin <span class="text-danger-600">*</span></label>
+                                    <input type="text" class="form-control radius-8" id="jenis_kelamin" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="tempat_lahir" class="form-label fw-semibold text-primary-light text-sm mb-8">Tempat Lahir</label>
+                                    <input type="text" class="form-control radius-8" id="tempat_lahir" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="tanggal_lahir" class="form-label fw-semibold text-primary-light text-sm mb-8">Tanggal Lahir <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="tanggal_lahir" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="agama" class="form-label fw-semibold text-primary-light text-sm mb-8">Agama <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="agama" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="status_nikah" class="form-label fw-semibold text-primary-light text-sm mb-8">Status Nikah <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="status_nikah" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="wn" class="form-label fw-semibold text-primary-light text-sm mb-8">Kewarganegaraan <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="wn" readonly />
+                                </div>
+                            </div><div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="negara" class="form-label fw-semibold text-primary-light text-sm mb-8">Negara <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="negara" readonly />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="darah" class="form-label fw-semibold text-primary-light text-sm mb-8">Golongan Darah <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="darah" readonly />
+                                </div>
+                            </div><div class="col-sm-6">
+                                <div class="mb-20">
+                                    <label for="pendidikan" class="form-label fw-semibold text-primary-light text-sm mb-8">Pendidikan Terakhir <span class="text-danger-600">*</span> </label>
+                                    <input type="text" class="form-control radius-8" id="pendidikan" readonly />
+                                </div>
+                            </div>
+                        </div>
+
+                        <h6 class="text-md text-primary-light mb-16">Lokasi Akses</h6>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="location_type" class="row"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-attachment" role="tabpanel" aria-labelledby="pills-attachment-tab" tabindex="0">
+                        <div id="div_attachment_mcu" class="m-28 d-none">
+                            <div id="attachmentOneDb" class="border shadow-4 h-100 p-0 col-sm-12">
+                                <div class="card-header border-bottom bg-base py-16 px-24 bg-warning-gradient">
+                                    <h6 class="text-lg fw-semibold mb-0">MCU OneDB</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-8">
+                                        <div id="attachment_mcu" class="col-sm-12 form-check-file"></div>
+                                        @* <div id="attachment_support" class="col-md-12 form-check-file"></div> *@
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-20">
+                            <div id="attachmentPermitMcu" class="border shadow-4 h-100 p-0 col-sm-12">
+                                <div class="card-header border-bottom bg-base py-16 px-24 bg-primary-success-gradient">
+                                    <h6 class="text-lg fw-semibold mb-0">MCU Mine Permit Klinik / Medic</h6>
+                                    <div class="text-sm text-secondary-400">Masukkan hasil MCU atau COF terbaru sebagai dokumen, <span class="text-sm text-danger">Hanya untuk klinik/medik</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-8">
+                                        <div class="row">
+                                            <div class="col-sm-6 mb-20">
+                                                <label for="mcu_date" class="form-label fw-semibold text-primary-light text-sm mb-8">Tanggal MCU <span class="text-danger-600">*</span></label>
+                                                <input type="date" class="form-control radius-8" id="mcu_date" required readonly />
+                                            </div>
+                                            <div class="col-sm-6 is-check">
+                                                <label for="mcu_result" class="form-label">Hasil MCU <span class="text-danger">*</span></label>
+                                                <select id="mcu_result" class="form-select" placeholder="Hasil" required disabled>
+                                                    <option value="">Pilih Hasil</option>
+                                                    <option value="1">FIT TO WORK</option>
+                                                    <option value="2">FIT WITH NOTE</option>
+                                                    <option value="6">UNFIT</option>
+                                                    <option value="7">FIT FOLLOW UP REQUIRED</option>
+                                                    <option value="8">UNFIT FOLLOW UP REQUIRED</option>
+                                                </select>
+                                                <div class="invalid-feedback">Harus dipilih.</div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12 mb-20">
+                                                <label for="mcu_description" class="form-label fw-semibold text-primary-light text-sm mb-8">Keterangan </label>
+                                                <textarea class="form-control radius-8" id="mcu_description" readonly></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div class="d-flex align-items-center justify-content-between gap-48">
+                                                    @* <div class="d-flex align-items-center gap-4">
+                                                    <span class="d-flex text-primary text-xl">
+                                                    <iconify-icon icon="hugeicons:pdf-02" class="text-2xl"></iconify-icon>
+                                                    </span>
+                                                    <div>
+                                                    <div class="fw-semibold">File MCU</div>
+                                                    <div class="mt-8"><span class="text-sm bg-success-100 text-primary-600 radius-4 px-10 py-2 fw-semibold">application/pdf</span></div>
+                                                    </div>
+                                                    </div> *@
+                                                    <div class="d-grid gap-3 d-md-flex justify-content-end">
+                                                        @* <button id="show_file_mcu" class="btn btn-sm rounded-pill btn-outline-primary-600 radius-8 px-20 py-11 d-flex align-items-center gap-2 show_file" data-path="" data-type="" onclick="reqAppDetail.onShowfile(this)">
+                                                        <iconify-icon icon="hugeicons:file-search" class="text-lg"></iconify-icon> show
+                                                        </button> *@
+                                                        <label id="upload_mcu" for="file_MCU" class="btn btn-sm rounded-pill btn-outline-success-600 radius-8 px-20 py-11 d-flex align-items-center justify-content-center gap-2 d-none">
+                                                            <iconify-icon icon="hugeicons:upload-01" class="text-xl icon_upload"></iconify-icon>
+                                                            <span class="spinner-border spinner-border-sm text-success icon_loading d-none" role="status">
+                                                                <span class="visually-hidden">Loading...</span>
+                                                            </span>
+                                                            Unggah
+                                                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_MCU" accept=".pdf, .jpeg" onchange="reqAppDetail.onUpload(this, 'MCU', 'PERMIT')" hidden />
+                                                        </label>
+                                                        <button id="download_mcu" class="btn btn-sm rounded-pill btn-outline-primary-600 radius-8 px-20 py-11 d-flex align-items-center gap-2 show_file d-none" data-path="" data-type="" onclick="reqAppDetail.onShowfile(this)">
+                                                            <iconify-icon icon="hugeicons:download-01" class="text-lg"></iconify-icon> Unduh
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-20">
+                            <div id="attachmentDocument" class="border shadow-4 h-100 p-0 col-sm-12">
+                                <div class="card-header border-bottom bg-base py-16 px-24">
+                                    <h6 class="text-lg fw-semibold mb-0">Dokumen Mine Permit</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-8">
+                                        <ul id="list_attachment" class="list-group radius-8"></ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-history" role="tabpanel" aria-labelledby="pills-history-tab" tabindex="0">
+                        <div class="m-20">
+                            <h6 class="text-secondary">Permit History</h6>
+                            <ul id="list_history" class="list-group radius-8"></ul>
+                        </div>
+                        <div class="m-20">
+                            <h6 class="text-secondary-dark">employment History </h6>
+                            <ul id="list_history_work" class="list-group radius-8"></ul>
+                        </div>
+                        <div class="m-20">
+                            <h6 class="text-secondary-dark">Violation History</h6>
+                            <ul id="list_history_violation" class="list-group radius-8"></ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-workflow" role="tabpanel" aria-labelledby="pills-workflow-tab" tabindex="0">
+                        <div class="history-tl-container m-20">
+                            <ul id="list_workflow" class="tl"></ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-print" role="tabpanel" aria-labelledby="pills-print-tab" tabindex="0">
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <button id="btn_upload_photo" class="btn btn-sm rounded-pill btn-outline-primary-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="reqAppDetail.showUploadPhoto()">
+                                <iconify-icon icon="hugeicons:property-view" class="text-xl"></iconify-icon> Upload Foto
+                            </button>
+                            <button id="btn_upload_photo" class="btn btn-sm rounded-pill btn-outline-cyan-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="reqAppDetail.onShowPermitPrint()">
+                                <iconify-icon icon="hugeicons:property-view" class="text-xl"></iconify-icon> Generate Permit
+                            </button>
+                            @* <button id="btn_download_permit" class="btn btn-sm rounded-pill btn-outline-warning-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="reqAppDetail.onDownloadPermit()">
+                                <iconify-icon icon="hugeicons:inbox-download" class="text-xl"></iconify-icon> Download
+                            </button> *@
+                            <button id="btn_download_permit" class="btn btn-sm rounded-pill btn-outline-success-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="reqAppDetail.onPrintFront()">
+                                <iconify-icon icon="solar:printer-bold" class="text-xl"></iconify-icon> Print Front
+                            </button>
+                            <button id="btn_download_permit" class="btn btn-sm rounded-pill btn-outline-lilac-500 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="reqAppDetail.onPrintBack()">
+                                <iconify-icon icon="solar:printer-bold" class="text-xl"></iconify-icon> Print Back
+                            </button>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 position-relative">
+                                <img id="imageFront" src="~/card/permit-IC.jpg" alt="Gambar" style="display: none;" />
+                                <div class="col_qr position-absolute top-50 d-none">
+                                    <div id="qrcode"></div>
+                                </div>
+                                <div class="position-relative mt-24" style="max-width: 1200px;">
+                                    <div id="htmlElementFront" style="visibility: hidden">
+                                        @* <div id="text_header">OKE BOS</div> *@
+                                        <img id="card_foto" src="~/images/user-grid/user-grid-img14.png" alt="photo" class="d-none" />
+                                        @* <div id="print_header" class="row" style="margin-top: 42px;">
+                                            <div id="print_nama" class="fw-bold text-white" style="font-size: 18px; height: 24px; margin-top: 12px">ZANUR PRIHATNA</div>
+                                            <div id="print_jabatan" class="fw-bold text-white" style="font-size: 16px; height: 24px; margin-top: 16px">COORDINATOR</div>
+                                        </div> *@
+                                        <div class="row mt-4" style="height: 272px;">
+                                            <div class="d-flex justify-content-start align-items-start w-100">
+                                                <div id="print-identity" class="col_info print-identity">
+                                                    @* <div class="row print-label">
+                                                        <div id="print_department" class="col-12 text-center text-lg" style="color: #015a60">-</div>
+                                                        <div id="print_posisi" class="col-12 text-center text-xs" style="color: #015a60">-</div>
+                                                    </div> *@
+                                                    <div class="row print-label">
+                                                        <div id="print_nama" class="text-white" style="font-size: 20px;min-width: 430px;">: ZANUR PRIHATNA</div>
+                                                    </div>
+                                                    <div class="row print-label">
+                                                        <div id="print_jabatan" class="text-white" style="font-size: 16px;">: ZANUR PRIHATNA</div>
+                                                    </div>
+                                                    <div  class="row print-label">
+                                                        <div id="print_label_nik" class="col_left=">NIK</div>
+                                                        <div id="print_nik" class="col_right">: 2451830994</div>
+                                                    </div>
+                                                    <div class="row print-label">
+                                                        <div id="print_label_join_date" class="col_left=">JOIN DATE</div>
+                                                        <div id="print_join_date" class="col_right">: 25 MAY 2024</div>
+                                                    </div>
+                                                    <div class="row print-label">
+                                                        <div id="xxx" class="col_left=">EXPIRED</div>
+                                                        <div id="print_expired_date" class="col_right">: 25 MAY 2024</div>
+                                                    </div>
+                                                    <div class="row print-label">
+                                                        <div id="print_perusahaan" style="max-width: 270px;">PT INDEXIM COALINDO</div>
+                                                    </div>
+                                                    @* <div class="print-label">
+                                                        <div id="print_label_join_date" class="col_left">JOIN DATE</div>
+                                                        <div id="print_join_date" class="col_right">: 25 MAY 2024</div>
+                                                    </div>
+                                                    <div class="print-label">
+                                                        <div id="print_label_expired_date" class="col_left">EXPIRED DATE</div>
+                                                        <div id="print_expired_date" class="col_right">: 31 MEI 2025</div>
+                                                    </div> *@
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="position-absolute top-0">
+                                        <canvas id="canvas" style="border: 1px solid #000; background-color: #fff"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 position-relative">
+                                <img id="imageBack" src="~/card/permit-back.jpeg" alt="Gambar" style="display: none;" />
+                                <div id="qrcode_sign" style="display: flex; justify-content: center; align-items: center; top: 50px; position: absolute; width: 160px; height: 160px;"></div>
+                                <div class="position-relative mt-24" style="max-width: 400px;">
+                                    <div id="htmlElementBack"">
+                                        <div id="list_location_access"></div>                                        
+                                        <div id="print_approved_name" style="font-size: 11px; display: flex; justify-content: center; align-items: center; font-weight: bolder; margin-top: 6px; margin-left: -15px;"></div>
+                                    </div>
+                                    <div class="position-absolute top-0">
+                                        <canvas id="canvas2" style="border: 1px solid #000; background-color: #fff"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @* <div class="tab-pane fade" id="pills-print" role="tabpanel" aria-labelledby="pills-print-tab" tabindex="0">
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <button id="showBtn" class="btn rounded-pill btn-outline-primary-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="reqAppDetail.onShowPermitPrint()">
+                                <iconify-icon icon="hugeicons:property-view" class="text-xl"></iconify-icon> Show
+                            </button>
+                            <button id="downloadBtn" class="btn rounded-pill btn-outline-success-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="reqAppDetail.onDownloadPermit()">
+                                <iconify-icon icon="hugeicons:inbox-download" class="text-xl"></iconify-icon> Download
+                            </button>
+                        </div>
+                        <img id="imageFront" src="~/template/permit-depan.png" alt="Gambar" style="display: none;">
+                        <img id="imageBack" src="~/template/permit-belakang.png" alt="Gambar" style="display: none;">
+                        <div class="d-flex justify-content-start gap-80">
+                            <div class="position-relative mt-24" style="max-width: 330px;">
+                                <div id="htmlElementFront">
+                                    <div id="qrcode" class="mb-36"></div>
+                                    <img id="card_foto" src="~/images/user-grid/user-grid-img14.png" alt="" class="border br-white border-width-2-px w-120-px h-120-px rounded-circle object-fit-cover bg-dark-dark-gradient" />
+                                    <div class="row text-center justify-content-center mx-auto mb-8">
+                                        <div class="col-12 text-center justify-content-center mx-auto">
+                                            <div id="print_nomor" class="print-label fw-bold text-center">917/HSE-IC/MP-S/V/2024</div>
+                                            <div id="print_nama" class="fw-bold text-center" style="font-size: 20px;">ZANUR PRIHATNA</div>
+                                            <div id="print_level" class="print-label fw-bold text-center">SPV PRODUCT DEVELOPMENT & SYSTEM INTEGRATION</div>
+                                        </div>
+                                    </div>
+                                    <div class="row print-label">
+                                        <div class="col-5">NIK</div>
+                                        <div id="print_nik" class="col-7">: 2451830994</div>
+                                    </div>
+                                    <div class="row print-label">
+                                        <div class="col-5">COMPANY/DEPT</div>
+                                        <div id="print_perusahaan" class="col-7">: PT INDEXIM COALINDO</div>
+                                    </div>
+                                    <div class="row print-label">
+                                        <div id="print_join_date" class="col-5">JOIN DATE</div>
+                                        <div class="col-7">: 25 MAY 2024</div>
+                                    </div>
+                                    <div class="row print-label">
+                                        <div class="col-5">EXPIRED DATE</div>
+                                        <div class="col-7">: 31 MEI 2025</div>
+                                    </div>
+                                </div>
+                                <div class="position-absolute">
+                                    <canvas id="canvas" style="border: 1px solid #000; background-color: #fff"></canvas>
+                                </div>
+                            </div>
+                            <div class="position-relative mt-24" style="max-width: 330px;">
+                                <div id="htmlElementBack">                                    
+                                    <ul id="list_location_access" class="tl"></ul>   
+                                    <div id="qrcode_sign" class="mt-160 mb-36" style="margin-right:36px"></div>
+                                </div>
+                                <div class="position-absolute">
+                                    <canvas id="canvas2" style="border: 1px solid #000; background-color: #fff"></canvas>
+                                </div>
+                            </div>
+                        </div>                        
+                    </div> *@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

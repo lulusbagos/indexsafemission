@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["title"] = "Report";
+    ViewData["subTitle"] = "Approval";
+    ViewData["script"] = $"<script src='/app/js/reportApproval.js?v={DateTime.Now.Ticks}'></script>";
+}
+<div id="data_request" data-session='@Html.Raw(Json.Serialize(ViewData["SessionData"]))'></div>
+
+<div class="card basic-data-table">
+    <div class="card-header">
+        <h5 class="card-title mb-0">Report Approval</h5>
+    </div>
+    <div class="card-body">
+        <div class="d-flex flex-wrap align-content-between justify-content-between mb-16">
+            <div class="col-sm-3">
+                <label class="form-label">Filter Tanggal Pengajuan </label>
+                <input id="filter_date" type="text" class="form-control" placeholder="tanggal" required />
+            </div>
+            <div class="col-sm-3 d-flex flex-wrap justify-content-end align-content-center">
+                <button class="btn btn-outline-success-600 text-sm btn-sm radius-8 d-flex align-items-center gap-2" type="button" onclick="report.exportExcel()">
+                    <iconify-icon id="icon_export" icon="file-icons:microsoft-excel" class="text-xl"></iconify-icon>
+                    <iconify-icon id="icon_loader" icon="svg-spinners:clock" class="text-xl d-none"></iconify-icon> Excel
+                </button>
+            </div>
+        </div>
+        <table class="table bordered-table mb-0" id="dataTable" data-page-length='10'>
+            <thead>
+                <tr>
+                    <th scope="col">Tanggal<br />Nomor</th>
+                    <th scope="col">Pengajuan<br />Jenis</th>
+                    <th scope="col">Nama<br />NIK</th>
+                    <th scope="col">Perusahaan / Departemen</th>
+                    <th scope="col">Status<br />Waktu</th>
+                    <th scope="col">Notes</th>
+                    <th scope="col">Action By<br />Time</th>                    
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>

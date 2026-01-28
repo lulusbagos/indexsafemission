@@ -1,0 +1,99 @@
+﻿<style>
+    #img-preview {
+        background: #ebcad9;
+        background: radial-gradient(circle, rgba(235, 202, 217, 1) 0%, rgba(235, 167, 209, 1) 40%, rgba(235, 167, 209, 1) 60%, rgba(235, 202, 217, 1) 100%);
+    }
+</style>
+<div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-modal="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalEditLabel">Change Password</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <fieldset>
+                    <p class="mb-16 text-secondary-light fw-normal">Please change your <span class="text-warning-main bg-warning-focus px-4">Password</span></p>
+                    <div class="row mb-12">
+                        <div class="col-sm-12">
+                            <label class="form-label" for="old_password">Old Password <span class="text-danger">*</span></label>
+                            <input id="old_password" type="password" class="form-control" placeholder="Password" required />
+                            <div class="invalid-feedback">Harus diisi.</div>
+                        </div>
+                    </div>
+                    <div class="row mb-24">
+                        <div class="col-sm-12">
+                            <label class="form-label" for="new_password">New Password <span class="text-danger">*</span></label>
+                            <input id="new_password" type="password" class="form-control" placeholder="Password" required />
+                            <div class="invalid-feedback">Harus diisi.</div>
+                        </div>
+                    </div>
+                    <div class="row mb-12">
+                        <div class="col-sm-12">
+                            <button type="button" class="btn btn-outline-primary-600 radius-8 px-20 py-11 d-flex justify-content-center align-items-center gap-2 w-100" onclick="app.password.onSave()">
+                                <iconify-icon icon="solar:key-minimalistic-square-3-broken" class="text-xl"></iconify-icon> Change
+                            </button>
+                        </div>                        
+                    </div>
+                </fieldset>                
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="changeProfileModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-modal="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalEditLabel">Change Profile</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-16">
+                <div class="row justify-content-center mb-12">
+                    <div class="col-sm-12">
+                        <label class="form-label">Username</label>
+                        <input id="profile_username" type="text" class="form-control" placeholder="Departemen" readonly />
+                    </div>
+                </div>
+                <div class="row justify-content-center mb-36">
+                    <div class="col-sm-12">
+                        <label class="form-label">Email Active</label>
+                        <input id="profile_email" type="text" class="form-control" placeholder="Departemen" readonly />
+                    </div>
+                </div>
+                <div class="row justify-content-center mb-24">
+                    <div class="col-sm-8">
+                        <div id="img-wrapper" class="text-center position-relative">
+                            <img id="img-preview" src="~/images/dummy-image.png" />
+                            <button id="download_profile" type="button" class="btn btn-sm btn-warning-700 my-8 radius-8 px-20 py-11 position-absolute d-none" onclick="app.profile.download()" style="right: 8px;">
+                                <iconify-icon icon="hugeicons:download-01" class="text-xl"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-sm-4">
+                        <label for="browse_image2" class="btn btn-sm rounded-pill btn-outline-success-600 w-100 my-8 radius-8 px-20 py-11 d-flex align-items-center justify-content-center gap-2 bg-gradient-blue-warning">
+                            <iconify-icon icon="hugeicons:image-add-02" class="text-xl"></iconify-icon>
+                            @* <iconify-icon id="loading_photo_card" icon="svg-spinners:blocks-shuffle-3" class="text-xl d-none"></iconify-icon> *@
+                            browse
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="browse_image2" accept=".jpeg, .jpg, .png, .avif" onchange="app.profile.chooseFile(event)" hidden />
+                        </label>
+                    </div>
+                    <div class="col-sm-4">
+                        <button type="button" class="btn btn-sm rounded-pill btn-outline-success-600 w-100 my-8 radius-8 px-20 py-11 d-flex align-items-center justify-content-center gap-2 bg-gradient-purple" onclick="app.profile.removeBg()">
+                            <iconify-icon icon="hugeicons:clean" class="text-xl"></iconify-icon>
+                            clean bg
+                        </button>
+                    </div>
+                    <div class="col-sm-4">
+                        <button type="button" class="btn btn-sm rounded-pill btn-outline-success-600 w-100 my-8 radius-8 px-20 py-11 d-flex align-items-center justify-content-center gap-2 bg-primary-success-gradient" onclick="app.profile.save()">
+                            <iconify-icon icon="hugeicons:image-upload" class="text-xl"></iconify-icon>
+                            change
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

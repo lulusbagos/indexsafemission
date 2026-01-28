@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "MyMine\\MyMine.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ApiMyMine\\ApiMyMine.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

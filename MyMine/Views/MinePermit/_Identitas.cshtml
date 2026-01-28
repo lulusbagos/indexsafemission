@@ -1,0 +1,205 @@
+﻿<div class="row gy-4">
+    <form id="formIdentity" class="row gy-3 needs-validation" novalidate>
+        <fieldset class="shadow-4 border mt-4 px-24 py-20">
+            <legend>Informasi Pribadi</legend>
+            <div class="row mb-12">
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">NIK KTP <span class="text-danger">*</span></label>
+                    <input id="nik_ktp" type="text" class="form-control" placeholder="NIK KTP" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+                <div class="col-sm-6 form-check-radio">
+                    <label class="form-label">Jenis Kelamin <span class="text-danger">*</span></label>
+                    <div class="d-flex align-items-center flex-wrap gap-28 my-10">
+                        <div class="form-check checked-primary d-flex align-items-center gap-2">
+                            <input class="form-check-input" type="radio" name="radioGender" id="male" value="LK" required />
+                            <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="male"> Pria </label>
+                        </div>
+                        <div class="form-check checked-secondary d-flex align-items-center gap-2">
+                            <input class="form-check-input" type="radio" name="radioGender" id="female" value="P" />
+                            <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="female"> Wanita </label>
+                        </div>
+                    </div>
+                    <div class="invalid-feedback">Harus dipilih.</div>
+                </div>
+            </div>
+            <div class="row mb-12">
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">Tempat Lahir <span class="text-danger">*</span></label>
+                    <input id="birth_place" type="text" class="form-control" placeholder="Tempat Lahir" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+                <div class="col-sm-2 is-check">
+                    <label class="form-label">Tanggal Lahir <span class="text-danger">*</span></label>
+                    <input id="birth_date" type="date" class="form-control" placeholder="Tanggal Lahir" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+            </div>
+            <div class="row mb-12">
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">Agama <span class="text-danger">*</span></label>
+                    <select id="religion" class="form-select" placeholder="Perusahaan" required>
+                        <option value="">Pilih agama</option>
+                        <option value="ISLAM">ISLAM</option>
+                        <option value="KATHOLIK">KATHOLIK</option>
+                        <option value="PROTESTAN">PROTESTAN</option>
+                        <option value="HINDU">HINDU</option>
+                        <option value="BUDHA">BUDHA</option>
+                        <option value="KONGHUCU">KONGHUCU</option>
+                    </select>
+                    <div class="invalid-feedback">Harus dipilih.</div>
+                </div>
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">Status <span class="text-danger">*</span></label>
+                    <select id="marital_status" class="form-select" placeholder="Status Nikah" required>
+                        <option value="">Pilih Status Nikah </option>
+                        <option value="BELUM KAWIN">Belum Menikah</option>
+                        <option value="KAWIN">Menikah</option>
+                        <option value="CERAI MATI">Cerai Hidup</option>
+                        <option value="CERAI HIDUP">Cerai Mati</option>
+                    </select>
+                    <div class="invalid-feedback">Harus dipilih.</div>
+                </div>
+            </div>
+            <div class="row mb-12">
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">Kewarganegaraan <span class="text-danger">*</span></label>
+                    <div class="col-sm-4">
+                        <select id="citizen" class="form-select" placeholder="Warga Negara" required>
+                            <option value="">Pilih warga negara</option>
+                            <option value="WNI">WNI</option>
+                            <option value="WNA">WNA</option>
+                        </select>
+                        <div class="invalid-feedback">Harus dipilih.</div>
+                    </div>                   
+                </div>
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">Negara <span class="text-danger">*</span></label>
+                    <input id="country" type="text" class="form-control" placeholder="Negara" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+            </div>
+            <div class="row mb-12">
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">Golongan Darah <span class="text-danger">*</span></label>
+                    <div class="col-sm-4">
+                        <select id="blood_type" class="form-select" placeholder="Golongan Darah" required>
+                            <option value="">Pilih golongan darah</option>
+                            <option value="O">O</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="A">A</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B">B</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB">AB</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                        <div class="invalid-feedback">Harus dipilih.</div>
+                    </div>                    
+                </div>
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">Pendidikan Terakhir <span class="text-danger">*</span></label>
+                    <div class="col-sm-4">
+                        <select id="last_education" class="form-select col-sm-2" placeholder="Pendidikan Terakhir" required>
+                            <option value="">Pilih pendidikan terakhir</option>
+                            <option value="STRATA 3">S3</option>
+                            <option value="STRATA 2">S2</option>
+                            <option value="STRATA 1">S1</option>
+                            <option value="DIPLOMA 3">D3</option>
+                            <option value="DIPLOMA 2">D2</option>
+                            <option value="DIPLOMA 1">D1</option>
+                            <option value="SMA/K">SMA / SMK</option>
+                            <option value="SMP">SMP</option>
+                            <option value="SD">SD</option>
+                            <option value="PAKET C">PAKET C</option>
+                            <option value="PAKET B">PAKET B</option>
+                        </select>
+                        <div class="invalid-feedback">Harus dipilih.</div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="shadow-4 border px-24 py-20">
+            <legend>Informasi Tempat Tinggal</legend>
+            <div class="row mb-12">
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">Alamat Sesuai KTP <span class="text-danger">*</span></label>
+                    <input id="address" type="text" class="form-control" placeholder="Alamat Sesuai KTP" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">Kota / Kabupaten <span class="text-danger">*</span></label>
+                    <input id="city" type="text" class="form-control" placeholder="Kota / Kabupaten" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+            </div>
+            <div class="row mb-12">
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">Kecamatan <span class="text-danger">*</span></label>
+                    <input id="subdistrict" type="text" class="form-control" placeholder="Kecamatan" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">Kelurahan / Desa <span class="text-danger">*</span></label>
+                    <input id="village" type="text" class="form-control" placeholder="Kelurahan / Desa" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+            </div>
+            <div class="row mb-12">
+                <div class="col-sm-6 is-check">
+                    <label class="form-label">Provinsi <span class="text-danger">*</span></label>
+                    <input id="province" type="text" class="form-control" placeholder="Provinsi" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="shadow-4 border px-24 py-20">
+            <legend>Informasi Kontak</legend>
+            <div class="row mb-12">
+                <div class="col-sm-4 is-check">
+                    <label class="form-label">Telp / HP <span class="text-danger">*</span></label>
+                    <input id="phone_number" type="text" class="form-control" placeholder="Telp / HP" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+                <div class="col-sm-4 is-check">
+                    <label class="form-label">Whatsapp <span class="text-danger">*</span></label>
+                    <input id="whatsapp" type="text" class="form-control" placeholder="Whatsapp" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+                <div class="col-sm-4 is-check">
+                    <label class="form-label">Email Pribadi <span class="text-danger">*</span></label>
+                    <input id="private_email" type="text" class="form-control" placeholder="Email Pribadi" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+            </div>
+            <div class="row mb-12">
+                <div class="col-sm-4">
+                    <label class="form-label">No Darurat </label>
+                    <input id="emergency_phone" type="text" class="form-control" placeholder="Telp / HP" />
+                </div>
+                <div class="col-sm-4">
+                    <label class="form-label">Nama Kontak Darurat</label>
+                    <input id="emergency_name" type="text" class="form-control" placeholder="Nama kontak darurat" />
+                </div>
+                <div class="col-sm-4">
+                    <label class="form-label">Hubungan </label>
+                    <input id="emergency_relation" type="text" class="form-control" placeholder="Hubungan" />
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="shadow-4 border px-24 py-20">
+            <div class="col-sm-12 form-checkbox">
+                <span class="form-label fw-semibold text-primary-light text-md mb-8">Akses Lokasi <span class="text-danger-600">*</span></span>
+                <div id="location_type" class="d-flex align-items-center gap-48"></div>
+                <div class="invalid-feedback">Harus dipilih.</div>
+            </div>
+        </fieldset>
+    </form>
+</div>

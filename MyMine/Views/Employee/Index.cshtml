@@ -1,0 +1,251 @@
+﻿@{
+    ViewData["title"] = "Employee";
+    ViewData["subTitle"] = "Data";
+    ViewData["script"] = $"<script src='/app/js/employee.js?v={DateTime.Now.Ticks}'></script>";
+}
+<style>
+    .cropper-view-box,
+    .cropper-face {
+        border-radius: 50%;
+    }
+
+    /* The css styles for `outline` do not follow `border-radius` on iOS/Safari (#979). */
+    .cropper-view-box {
+        outline: 0;
+        box-shadow: 0 0 0 1px #39f;
+    }
+    
+    .col_left {
+        width: 100px;
+        padding: 0;
+        margin-left: 12px;
+    }
+
+    .col_right {
+        width: 130px;
+    }
+    .print-label {
+        font-size: 13px;
+        font-weight: bolder;
+        margin-bottom: 4px;
+    }
+
+    .print-identity {
+        padding-top: 8px;
+    }
+
+    #cropped_image_result img {
+        width: 50%;
+    }
+
+    .access-check-left {
+        margin-top: -6px;
+        font-size: 20px;
+        font-weight: bolder;
+        padding-left: 168px;
+        margin-bottom: 8px;
+    }
+
+    .access-check-right {
+        margin-top: -6px;
+        font-size: 20px;
+        font-weight: bolder;
+        padding-left: 130px;
+        margin-bottom: 8px;
+    }
+    .col_info {
+        width: 245px;
+    }
+</style>
+<div id="data_request" data-session='@Html.Raw(Json.Serialize(ViewData["SessionData"]))'></div>
+
+<div class="modal fade" id="modalQR" tabindex="-1" aria-labelledby="modalQRLabel" aria-modal="true">
+    <div class="modal-dialog modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalEditLabel">QR Code</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <div class="text-center p-16">
+                    <div id="printQR" class="d-inline-block"></div>
+                    <div class="d-block">
+                        <button id="downloadQR" class="btn btn-outline-success mt-8 float-end" onclick="employee.downloadQR()">Download QR</button>
+                    </div>
+                </div>                
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal modal-xl fade" id="modalPrint" tabindex="-1" aria-labelledby="modalPrintLabel" aria-modal="true">
+    <div class="modal-dialog modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalEditLabel">Create ID Card</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <ul class="nav bordered-tab border border-top-0 border-start-0 border-end-0 d-inline-flex nav-pills mb-16" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link px-16 py-10 active" id="pills-1-tab" data-bs-toggle="pill" data-bs-target="#pills-1" type="button" role="tab" aria-controls="pills-1" aria-selected="true">Scan Card</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link px-16 py-10" id="pills-2-tab" data-bs-toggle="pill" data-bs-target="#pills-2" type="button" role="tab" aria-controls="pills-2" aria-selected="false">ID Card</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link px-16 py-10" id="pills-3-tab" data-bs-toggle="pill" data-bs-target="#pills-3" type="button" role="tab" aria-controls="pills-3" aria-selected="false">Simper</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="pills-tabContent">
+                    <div class="tab-pane fade show active" id="pills-1" role="tabpanel" aria-labelledby="pills-1-tab" tabindex="0">
+                        <div class="row mb-20 d-flex justify-content-start d-none">
+                            <div class="col-sm-4" align="center">
+                                <label>Photo For Scan ID Card</label>
+                                <div id="display_image_div">
+                                    <img name="display_image_data" id="display_image_data" src="~/images/dummy-image.png" alt="Picture" />
+                                </div>
+                                <input type="hidden" name="cropped_image_data" id="cropped_image_data">
+                                <br>
+                                <input type="file" name="browse_image" id="browse_image" class="form-control" onchange="employee.onChangeScan(event)" />
+                            </div>
+                            <div class="col-sm-4" align="center">
+                                <ldabel>Photo on Scan</ldabel>
+                                <div id="cropped_image_result" class="text-center">
+                                    <img src="~/images/dummy-image.png" />
+                                </div>
+                                <br>
+                                <div class="text-center">
+                                    <button type="button" class="btn btn-success" id="crop_button">Crop</button>
+                                    <button type="button" class="btn btn-danger" id="download_button" onclick="employee.download('SCAN_PHOTO')">Download</button>
+                                    <button type="button" class="btn btn-warning" id="upload_button" onclick="employee.upload('SCAN_PHOTO')">Upload</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4 d-flex justify-content-center align-items-center border" align="center">
+                                <div class="image-between position-relative h-440-px max-h-350-px w-240-px border input-form-light radius-8 overflow-hidden border-dashed bg-neutral-50" id="contoh_foto">
+                                    <img src="~/foto/contoh.jpg" alt="Image Between" class="w-100 h-100 object-fit-cover">
+                                </div>
+                            </div>
+                            <div class="col-sm-4 border" align="center">
+                                <label>Photo for ID Card</label>
+                                <div id="display_image_div2">
+                                    <img name="display_image_data2" id="display_image_data" src="~/images/dummy-image.png" alt="Picture" />
+                                </div>
+                                <input type="hidden" name="cropped_image_data2" id="cropped_image_data2">
+                                <br>
+                                <input type="file" name="browse_image" id="browse_image2" class="form-control" onchange="employee.onChangePhoto(event)" />
+                            </div>
+                            <div class="col-sm-4 border" align="center">
+                                <ldabel>Photo on Scan</ldabel>
+                                <div id="cropped_image_result2" class="text-center">
+                                    <img src="~/images/dummy-image.png" />
+                                </div>
+                                <br>
+                                <div class="text-center">
+                                    <button type="button" class="btn btn-success" id="crop_button2">Crop</button>
+                                    <button type="button" class="btn btn-danger" id="download_button1" onclick="employee.download('IDCARD_PHOTO')">Download</button>
+                                    <button type="button" class="btn btn-warning" id="upload_button2" onclick="employee.upload('IDCARD_PHOTO')">Upload</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="pills-2" role="tabpanel" aria-labelledby="pills-2-tab" tabindex="0">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="row mb-10">
+                                    <div class="col-sm-12">Mencetak ID Card</div>
+                                </div>
+                                <div class="d-flex flex-wrap align-items-center gap-3">
+                                    <button id="showBtn" class="btn rounded-pill btn-outline-primary-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="employee.onShowPermitPrint()">
+                                        <iconify-icon icon="hugeicons:property-view" class="text-xl"></iconify-icon> Show
+                                    </button>
+                                    <button id="downloadBtn" class="btn rounded-pill btn-outline-success-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="employee.onDownloadPermit()">
+                                        <iconify-icon icon="hugeicons:inbox-download" class="text-xl"></iconify-icon> Download
+                                    </button>
+                                </div>
+                                <img id="imageFront" src="~/template/IC-Card-Front.png" alt="Gambar" style="display: none;" />
+                                
+                                <div class="position-relative mt-24" style="max-width: 1200px;">
+                                    <div id="htmlElementFront">
+                                        <img id="card_foto" src="~/images/user-grid/user-grid-img14.png" alt="photo" class="d-none" />
+                                        <div class="row" style="margin-top: 42px;">
+                                            <div id="print_nama" class="fw-bold text-white" style="font-size: 18px; height: 48px; margin-top: 12px">ZANUR PRIHATNA</div>
+                                        </div>
+                                        <div class="row mt-32" style="height: 272px;">
+                                            <div class="d-flex justify-content-start align-items-start w-100">
+                                                <div class="col_info print-identity">
+                                                    <div class="row print-label">
+                                                        <div class="col_left">NIK</div>
+                                                        <div id="print_nik" class="col_right">: 2451830994</div>
+                                                    </div>
+                                                    @* <div class="row print-label">
+                                                    <div class="col-5">COMPANY</div>
+                                                    <div id="print_perusahaan" class="col-7">: PT INDEXIM COALINDO</div>
+                                                    </div> *@
+                                                    <div class="row print-label">
+                                                        <div class="col_left">JOIN DATE</div>
+                                                        <div id="print_join_date" class="col_right">: 25 MAY 2024</div>
+                                                    </div>
+                                                    <div class="row print-label">
+                                                        <div class="col_left">EXPIRED DATE</div>
+                                                        <div id="print_expired_date" class="col_right">: 31 MEI 2025</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col_qr">
+                                                    <div id="qrcode"></div>
+                                                </div>
+                                            </div>                                                                          
+                                        </div>
+                                    </div>
+                                    <div class="position-absolute top-0">
+                                        <canvas id="canvas" style="border: 1px solid #000; background-color: #fff"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <img id="imageBack" src="~/template/IDCard-belakang.png" alt="Gambar" style="display: none;" />
+                                <div class="position-relative" style="max-width: 400px;">
+                                    <div id="htmlElementBack" style="margin-top: 108px">
+                                        <div id="list_location_access"></div>
+                                        <div id="qrcode_sign" style="display: flex; justify-content: center; align-items: center; margin-top: 245px;"></div>
+                                        <div id="print_approved_name" style="font-size: 13px; display: flex; justify-content: center; align-items: center; font-weight: bolder; margin-top: 4px; margin-left: -15x;"></div>
+                                    </div>
+                                    <div class="position-absolute top-0">
+                                        <canvas id="canvas2" style="border: 1px solid #000; background-color: #fff"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="pills-3" role="tabpanel" aria-labelledby="pills-3-tab" tabindex="0">
+                        <div class="row">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card basic-data-table">
+    <div class="card-header">
+        <h5 class="card-title mb-0">Employee</h5>
+    </div>
+    <div class="card-body">
+        <table class="table bordered-table mb-0" id="dataTable">
+            <thead>
+                <tr>
+                    @* <th scope="col">Action</th> *@
+                    <th scope="col">Nama<br />Nik</th>
+                    <th scope="col">Perusahaan</th>
+                    <th scope="col">Departemen<br />Posisi</th>
+                    <th scope="col">Tanggal Aktif <br /> Non Aktif</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["title"] = "Permit";
+    ViewData["subTitle"] = "Special Permit";
+    ViewData["script"] = $"<script src='/app/js/specialPermit.js?v={DateTime.Now.Ticks}'></script>";
+}
+
+<div class="card basic-data-table">
+    <div class="card-header d-flex justify-content-between align-items-center bg-primary-success-gradient">
+        <h5 class="card-title mb-0">Special Permit</h5>
+        <a class="btn btn-outline-primary-400 text-sm btn-sm px-12 py-12 radius-8 d-flex align-items-center gap-2" href="~/SpecialPermit/Create">
+            <iconify-icon icon="ic:baseline-plus" class="icon text-xl line-height-1"></iconify-icon>
+            Pengajuan Baru
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="row mb-12 d-none">
+            <div class="col-sm-3">
+                <label class="form-label">Status </label>
+                <select id="status" class="form-select" placeholder="Status" required></select>
+            </div>
+            <div class="col-sm-3">
+                <label class="form-label">Kegiatan </label>
+                <select id="jenis_kegiatan" class="form-select" placeholder="Jenis" required></select>
+            </div>
+            <div class="col-sm-3">
+                <label class="form-label">&nbsp; </label>
+                <button class="btn btn-success btn-outline-success" onclick="permit.find()" style="margin-top: 34px;">Find</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <table class="table bordered-table mb-0" id="dataTable" data-page-length='10'>
+                    <thead>
+                        <tr>
+                            <th scope="col">Action</th>
+                            <th scope="col">Jenis Kegiatan</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Tanggal Terbit <br /> Jam</th>
+                            <th scope="col">PJO <br />Pengaawas</th>
+                            <th scope="col">Departemen <br />Kontraktor Pelaksana</th>
+                            <th scope="col">Lama Pekerjaan</th>                            
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

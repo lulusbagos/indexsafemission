@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["title"] = "Authentication";
+    ViewData["subTitle"] = "Roles";
+    ViewData["script"] = $"<script src='/app/js/roles.js?v={DateTime.Now.Ticks}'></script>";
+}
+
+<div class="card basic-data-table">
+    <div class="card-header d-flex justify-content-between align-items-center bg-gradient-purple">
+        <h5 class="card-title mb-0">Mine Permit</h5>
+        <button type="button" class="btn btn-outline-primary-400 text-sm btn-sm px-12 py-12 radius-8 d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalWorkflow">
+            <iconify-icon icon="ic:baseline-plus" class="icon text-xl line-height-1"></iconify-icon>
+            Tambah Baru
+        </button>
+    </div>
+    <div class="card-body">
+        <table class="table bordered-table mb-0" id="dataTable" data-page-length='10'>
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>

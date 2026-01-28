@@ -1,0 +1,250 @@
+﻿<link href='//fonts.googleapis.com/css?family=Roboto:200,400,600' rel='stylesheet' type='text/css'>
+@{
+    //ViewData["title"] = "Detail";
+    ViewData["subTitle"] = "Detail Request";
+    ViewData["script"] = $"<script src='/app/js/requestApprovalDetail.js?v={DateTime.Now.Ticks}'></script>";
+}
+
+<div id="data_request" data-request='@Html.Raw(Json.Serialize(ViewData["RequestData"]))' data-session='@Html.Raw(Json.Serialize(ViewData["SessionData"]))'></div>
+<div class="modal modal-xl fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-modal="true">
+    <div class="modal-dialog modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalEditLabel">Connect Wallet</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <div class="d-flex justify-content-center align-items-center">
+                    <img id="file_image" class="file-container d-none" />
+                    <div id="file-container" class="file-container d-none"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="rejectedModal" tabindex="-1" aria-labelledby="rejectedModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Reason Rejected </h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <form action="#">
+                    <div class="row">
+                        <div class="col-12 mb-20">
+                            <label for="name" class="form-label fw-semibold text-primary-light text-sm mb-8">Reason Rejected <span class="text-danger">*</span></label>
+                            <textarea id="notes" name="#0" class="form-control" rows="4" cols="50" placeholder="Enter a description..."></textarea>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-center gap-3">
+                            <button type="button" class="btn rounded-pill btn-outline-danger-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="reqAppDetail.onSendReject()">
+                                <iconify-icon icon="mynaui:send" class="text-xl"></iconify-icon> send rejection
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row gy-4">
+    <div class="col-lg-4">
+        <div class="user-grid-card position-relative border radius-16 overflow-hidden bg-base h-100">
+            <img src="~/images/approval/bg-banner.jpg" alt="" class="w-100 object-fit-cover">
+            <div class="pb-24 ms-16 mb-24 me-16  mt--100">
+                <div class="text-center border border-top-0 border-start-0 border-end-0" style="padding-top: 96px;">
+                    @* <img id="user_foto" src="~/images/users/avatar.png" alt="" class="border br-white border-width-2-px w-200-px h-200-px rounded-circle object-fit-cover bg-dark-dark-gradient" /> *@
+                    <h6 id="perusahaan" class="mb-0 mt-16">-</h6>
+                    <span id="departemen" class="text-secondary-light mb-16 fw-semibold fst-italic">-</span>
+                </div>
+                <div class="mt-24">
+                    <h6 class="text-xl mb-16">Request Info</h6>
+                    <ul>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Id Pengajuan</span>
+                            <span id="req_id" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Tgl Terbit</span>
+                            <span id="tanggal" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Pengajuan</span>
+                            <span id="pengajuan" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Jenis</span>
+                            <span id="tipe_pengajuan" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Pengawas</span>
+                            <span id="pengawas" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> PJO</span>
+                            <span id="pjo" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Mulai</span>
+                            <span id="mulai_akhir" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            <span class="w-30 text-md fw-semibold text-primary-light"> Akhir</span>
+                            <span id="mulai_akhir" class="w-70 text-secondary-light fw-medium">: -</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-1 mb-12">
+                            @* <span class="w-30 text-md fw-semibold text-primary-light"> Status</span> *@
+                            <span id="status" class="w-70 text-secondary-light fw-medium">-</span>
+                        </li>
+                        <li id="list-notes" class="align-items-center gap-1 mt-36 mb-12 d-none">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="action_before" class="text-danger-900 text-sm"></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label class="form-label">Notes</label>
+                                    <textarea id="reason_notes" class="form-control" rows="4" cols="50" readonly></textarea>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card h-100 p-12">
+            <div class="card-header pt-16 px-24 bg-base border border-end-0 border-start-0 border-top-0 pb-0">
+                <div class="row mb-24">
+                    <div id="div_button_action" class="d-flex justify-content-end d-none">
+                        <div class="btn-group" role="group">
+                            <div id="list_approval_process" class="btn-group d-none" role="group">
+                                <button id="btn_status" type="button" class="btn btn-sm btn-outline-lilac-600 radius-12 px-20 py-12 d-flex align-items-center gap-2 dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Status
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="btn_status" onclick="reqAppDetail.onChangeStatus(event)">
+                                    <li><a class="dropdown-item text-success" href="#" id="approved" data-status="APPROVED">Approved</a></li>
+                                    <li><a class="dropdown-item text-warning-700" href="#" id="revision" data-status="REVISION">Need Revision</a></li>
+                                    <li><a class="dropdown-item text-danger" href="#" id="rejected" data-status="REJECTED">Rejected</a></li>
+                                </ul>
+                            </div>
+                            <button id="btn_complete" type="button" class="btn btn-sm btn-outline-secondary radius-12 px-20 py-12 d-flex align-items-center gap-2 d-none" data-status="COMPLETE">Complete</button>
+                            <button id="btn_send_request" type="button" class="btn btn-sm btn-outline-primary-600 radius-12 px-20 py-12 d-flex align-items-center gap-2" onclick="reqAppDetail.onSendAction()">
+                                <div id="loader_approver" class="spinner-border text-success d-none" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <iconify-icon id="confirm_icon" icon="mynaui:send" class="text-xl"></iconify-icon> Konfirmasi
+                            </button>
+                        </div>
+                    </div>
+                    <div id="div_status_action" class="d-flex justify-content-end gap-3 d-none"></div>
+                </div>
+                <div class="row">
+                    <ul class="nav border-gradient-tab nav-pills mb-20 d-inline-flex" id="pills-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24 active" id="pills-edit-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-edit-profile" type="button" role="tab" aria-controls="pills-edit-profile" aria-selected="true">
+                                Formulir
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-requirment-tab" data-bs-toggle="pill" data-bs-target="#pills-requirment" type="button" role="tab" aria-controls="pills-requirment" aria-selected="false" tabindex="-1">
+                                Persyaratan
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-attachment-tab" data-bs-toggle="pill" data-bs-target="#pills-attachment" type="button" role="tab" aria-controls="pills-change-passwork" aria-selected="false" tabindex="-1">
+                                Attachment
+                            </button>
+                        </li>                        
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-history-tab" data-bs-toggle="pill" data-bs-target="#pills-workflow" type="button" role="tab" aria-controls="pills-notification" aria-selected="false" tabindex="-1">
+                                Workflow
+                            </button>
+                        </li>
+                        <li id="print_li" class="nav-item d-none" role="presentation">
+                            <button class="nav-link d-flex align-items-center px-24" id="pills-print-tab" data-bs-toggle="pill" data-bs-target="#pills-print" type="button" role="tab" aria-controls="pills-notification" aria-selected="false" tabindex="-1">
+                                Print
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card-body p-24">
+                <div class="tab-content" id="pills-tabContent">
+                    <div class="tab-pane fade show active" id="pills-edit-profile" role="tabpanel" aria-labelledby="pills-edit-profile-tab" tabindex="0">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <h6 class="text-md text-primary-light mb-16">Formulir Surat Ijin</h6>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="mb-20">
+                                    <label for="lokasi_kerja" class="form-label fw-semibold text-primary-light text-sm mb-8">Lokasi Pekerjaan yang tepat  <span class="text-danger-600">*</span></label>
+                                    <input type="text" class="form-control radius-8" id="lokasi_kerja" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="mb-20">
+                                    <label for="deskripsi" class="form-label fw-semibold text-primary-light text-sm mb-8">Deskripsi Tugas Yang Ingin/Harus Dikerjakan <span class="text-danger-600">*</span></label>
+                                    <textarea type="text" class="form-control radius-8" id="deskripsi" readonly></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="mb-20">
+                                    <label for="orang_diijin" class="form-label fw-semibold text-primary-light text-sm mb-8">Nama Orang Yang Diberikan Izin Ini <span class="text-danger-600">*</span></label>
+                                    <textarea type="text" class="form-control radius-8" id="orang_diijin" readonly></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="mb-20">
+                                    <label for="peralatan_khusus" class="form-label fw-semibold text-primary-light text-sm mb-8">Peralatan khusus yang diperlukan <span class="text-danger-600">*</span></label>
+                                    <input type="text" class="form-control radius-8" id="peralatan_khusus" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="mb-20">
+                                    <label for="bahaya_utama" class="form-label fw-semibold text-primary-light text-sm mb-8">Bahaya Utama yang berhubungan dengan tugas <span class="text-danger-600">*</span></label>
+                                    <input type="text" class="form-control radius-8" id="bahaya_utama" readonly />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-requirment" role="tabpanel" aria-labelledby="pills-requirment-tab" tabindex="0">
+                        <div class="m-20">
+                            <ul id="list_requirment" class="list-group radius-8"></ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-attachment" role="tabpanel" aria-labelledby="pills-attachment-tab" tabindex="0">
+                        <div class="m-20">
+                            <ul id="list_attachment" class="list-group radius-8 border"></ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-workflow" role="tabpanel" aria-labelledby="pills-workflow-tab" tabindex="0">
+                        <div class="history-tl-container m-20">
+                            <ul id="list_workflow" class="tl"></ul>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="pills-print" role="tabpanel" aria-labelledby="pills-print-tab" tabindex="0">
+                        <button onclick="reqAppDetail.generateImage()" class="btn btn-outline-cyan-400 mb-20">Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

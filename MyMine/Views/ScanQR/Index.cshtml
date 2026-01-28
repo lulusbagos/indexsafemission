@@ -1,0 +1,148 @@
+﻿@{
+    ViewData["title"] = "Scan QR";
+    ViewData["subTitle"] = "Scan QR";
+    ViewData["script"] = $"<script src='/app/js/scan_qr.js?v={DateTime.Now.Ticks}'></script>";
+}
+
+<div class="modal modal-lg fade" id="modalProfile" tabindex="-1" aria-labelledby="modalWorkflowLabel" aria-modal="true">
+    <div class="modal-dialog modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            @* <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div> *@
+            <div class="modal-body">
+                <button type="button" class="btn-close fs-6" data-bs-dismiss="modal" aria-label="Close" style="position: absolute; top: 24px; left: 24px;"></button>
+                <img src="~/images/side-right.png" class="position-absolute top-0" style="width: 112px; right: 0" />
+                <div class="row px-36">
+                    <div class="col-sm-12">
+                        <div class="row mb-24">
+                            <div class="col-sm-12 d-flex justify-content-center">
+                                <img src="~/images/logo-indexim.png" style="width: 180px;" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <div class="row mb-24">
+                                    <div class="col-sm-12">
+                                        <label class="form-label">
+                                            <span class="text-black" style="font-size: 28px;">EMPLOYEE</span><br />
+                                            <span class="text-success" style="font-size: 24px; margin-top: -14px;">ID CARD</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12 d-flex justify-content-center">
+                                        <div id="avatar-loading" class="contour-wrap">
+                                            <div class="">&nbsp;</div>
+                                            <img src="~/images/users/avatar.png" class="border-width-3-px border-warning w-240-px h-240-px rounded-circle object-fit-cover bg-dark-dark-gradient" />
+                                        </div>
+                                        <img id="photoScan" src="~/images/users/avatar.png" class="border-width-3-px border-warning w-200-px h-200-px rounded-circle object-fit-cover bg-dark-dark-gradient d-none" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="row mb-16">
+                                    <div class="col-sm-12 position-relative">
+                                        <label class="form-label bold">PERUSAHAAN </label>
+                                        <div id="perusahaan" class="bg-warning-gradient fw-bold px-12 py-6 radius-4 d-none">&nbsp;</div>
+                                        <div class="shimmer-box">&nbsp;</div>
+                                    </div>
+                                </div>
+                                <div class="row mb-16">
+                                    <div class="col-sm-12">
+                                        <label class="form-label fw-bold">NIK </label>
+                                        <div id="nik" class="bg-warning-gradient fw-bold px-12 py-6 radius-4 d-none">&nbsp;</div>
+                                        <div class="shimmer-box">&nbsp;</div>
+                                    </div>
+                                </div>
+                                <div class="row mb-16">
+                                    <div class="col-sm-12">
+                                        <label class="form-label fw-bold">NAMA LENGKAP </label>
+                                        <div id="nama" class="bg-warning-gradient fw-bold px-12 py-6 radius-4 d-none">&nbsp;</div>
+                                        <div class="shimmer-box">&nbsp;</div>
+                                    </div>
+                                </div>
+                                <div class="row mb-16">
+                                    <div class="col-sm-12">
+                                        <label class="form-label fw-bold">DEPARTMENT </label>
+                                        <div id="departemen" class="bg-warning-gradient fw-bold px-12 py-6 radius-4 d-none">&nbsp;</div>
+                                        <div class="shimmer-box">&nbsp;</div>
+                                    </div>
+                                </div>
+                                <div class="row mb-16">
+                                    <div class="col-sm-12">
+                                        <label class="form-label">POSITION </label>
+                                        <div id="posisi" class="bg-warning-gradient fw-bold px-12 py-6 radius-4 d-none"></div>
+                                        <div class="shimmer-box">&nbsp;</div>
+                                    </div>
+                                </div>
+                                <div class="row mb-16">
+                                    <div class="col-sm-12">
+                                        <label class="form-label fw-bold">JOIN DATE </label>
+                                        <div id="join_date" class="bg-warning-gradient fw-bold px-12 py-6 radius-4 d-none">&nbsp;</div>
+                                        <div class="shimmer-box">&nbsp;</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label class="form-label">
+                                    <span class="text-black" style="font-size: 24px;">MINE PERMIT</span><br />
+                                    <span class="text-warning-800" style="font-size: 20px; margin-top: -10px;">Access Permit Area</span>
+                                </label>
+                            </div>
+                            <div id="access_area" class="col-sm-5"></div>
+                            <div class="col-sm-7">
+                                <div class="row mb-16">
+                                    <div class="col-sm-12">
+                                        <label class="form-label fw-bold">EXPIRED DATE </label>
+                                        <div id="expired_date" class="bg-warning-gradient fw-bold px-12 py-6 radius-4 d-none">&nbsp;</div>
+                                        <div class="shimmer-box">&nbsp;</div>
+                                    </div>
+                                </div>
+                                <div class="row mb-16">
+                                    <div class="col-sm-12">
+                                        <label class="form-label fw-bold">SIMPER </label>
+                                        <div id="any_simper" class="bg-warning-gradient fw-bold px-12 py-6 radius-4 d-none">&nbsp;</div>
+                                        <div class="shimmer-box">&nbsp;</div>
+                                    </div>
+                                </div>
+                                <div class="row mb-16">
+                                    <div class="col-sm-12">
+                                        <label class="form-label fw-bold">SAFETRY VIOLATION </label>
+                                        <div id="violation_safety" class="bg-warning-gradient fw-bold px-12 py-6 radius-4 d-none"> - </div>
+                                        <div class="shimmer-box">&nbsp;</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card basic-data-table">
+    <div class="card-header">
+        <h5 class="card-title mb-0">Scan</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-sm-4 mb-20">
+                <div id="qr-reader"></div>
+                <div id="qr-reader-results"></div>
+                @* <input id="text_qr" type="text" class="form-control" placeholder="QR CODE" readonly /> *@
+                <div class="row mt-24">
+                    <button id="btn_show" type="button" class="btn btn-outline-success-400 bg-primary-success-gradient" onclick="fetchData()">Show </button>
+                    <button id="btn_loading" class="btn btn-outline-primary-600 bg-gradient-dark-start-2 d-none" type="button" disabled>
+                        <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+                        Loading...
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

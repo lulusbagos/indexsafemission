@@ -1,0 +1,18 @@
+﻿@font-face {
+    font-family: 'poppins'; /* Nama font yang akan digunakan */
+    src: url('/fonts/Poppins/Poppins-Light.woff2') format('woff2'), 
+        url('/fonts/Poppins/Poppins-Light.woff2') format('woff'), 
+        url('/fonts/Poppins/Poppins-Light.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+[class^="ri-"], [class*=" ri-"] {
+    font-family: 'poppins' !important;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+}

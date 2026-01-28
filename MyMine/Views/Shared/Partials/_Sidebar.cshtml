@@ -1,0 +1,544 @@
+﻿@{
+    dynamic session = ViewData["SessionData"]!;
+}
+<aside id="asidemenu" class="sidebar side-menu-dashboard" data-session='@Html.Raw(Json.Serialize(ViewData["SessionData"]))'>
+    <button type="button" class="sidebar-close-btn">
+        <iconify-icon icon="radix-icons:cross-2"></iconify-icon>
+    </button>
+    <div class="border-end-0 pb-10">
+        @* <a href="~/index" class="sidebar-logo">
+            <img src="~/images/logo.png" alt="site logo" class="light-logo">
+            <img src="~/images/logo-light.png" alt="site logo" class="dark-logo">
+            <img src="~/images/logo-icon.png" alt="site logo" class="logo-icon">            
+        </a> *@
+        <div class="fw-bold mx-16 mt-20"><h6 class="text-sm text-white fw-semibold mb-2">@session.Users.FullName</h6></div>
+        <div class="fw-bold mx-16"><h6 class="text-sm text-white fw-semibold mb-2 fst-italic">@ViewData["Department"]</h6></div>
+        <div class="fw-bold mx-16"><span class="text-white fw-medium text-sm">@ViewData["ActiveRoleName"]</span></div>
+    </div>
+    <div class="sidebar-menu-area">
+        <ul class="sidebar-menu" id="sidebar-menu">
+            @* <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <iconify-icon icon="solar:home-smile-angle-outline" class="menu-icon"></iconify-icon>
+                    <span>Dashboard</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/index"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> AI</a>
+                    </li>
+                    <li>
+                        <a href="~/dashboard/index2"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> CRM</a>
+                    </li>
+                    <li>
+                        <a href="~/dashboard/index3"><i class="ri-cactus-fill circle-icon text-info-main w-auto"></i> eCommerce</a>
+                    </li>
+                    <li>
+                        <a href="~/dashboard/index4"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Cryptocurrency</a>
+                    </li>
+                    <li>
+                        <a href="~/dashboard/index5"><i class="ri-cactus-fill circle-icon text-success-main w-auto"></i> Investment</a>
+                    </li>
+
+                    <li>
+                        <a href="~/dashboard/index6"><i class="ri-cactus-fill circle-icon text-purple w-auto"></i> LMS</a>
+                    </li>
+                    <li>
+                        <a href="~/dashboard/index7"><i class="ri-cactus-fill circle-icon text-info-main w-auto"></i> NFT & Gaming</a>
+                    </li>
+                    <li>
+                        <a href="~/dashboard/index8"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Medical</a>
+                    </li>
+                    <li>
+                        <a href="~/dashboard/index9"><i class="ri-cactus-fill circle-icon text-purple w-auto"></i> Analytics</a>
+                    </li>
+                    <li>
+                        <a href="~/dashboard/index10"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> POS & Inventory </a>
+                    </li>
+
+                </ul>
+            </li> *@
+            <li>
+                <a href="/Dashboard">
+                    <iconify-icon icon="hugeicons:dashboard-square-03" class="menu-icon"></iconify-icon>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            @* <li class="sidebar-menu-group-title">Application</li>
+            <li>
+                <a href="~/email">
+                    <iconify-icon icon="mage:email" class="menu-icon"></iconify-icon>
+                    <span>Email</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/chat">
+                    <iconify-icon icon="bi:chat-dots" class="menu-icon"></iconify-icon>
+                    <span>Chat</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/calendar">
+                    <iconify-icon icon="solar:calendar-outline" class="menu-icon"></iconify-icon>
+                    <span>Calendar</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/kanban">
+                    <iconify-icon icon="material-symbols:map-outline" class="menu-icon"></iconify-icon>
+                    <span>Kanban</span>
+                </a>
+            </li> *@
+            <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <iconify-icon icon="hugeicons:user-group-02" class="menu-icon"></iconify-icon>
+                    <span>Human Resource</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/Employee"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Employee</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <iconify-icon icon="prime:address-book" class="menu-icon"></iconify-icon>
+                    <span>Permit</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    @* <li>
+                        <a href="~/Material"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Material</a>
+                    </li> *@
+                    <li>
+                        <a href="~/MinePermit"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Mine Permit</a>
+                    </li>
+                    @* <li>
+                        <a href="~/Mobilisasi"><i class="ri-cactus-fill circle-icon text-info-main w-auto"></i> Mobilisasi</a>
+                    </li> *@
+                    <li id="menu_simper">
+                        <a href="~/Simper"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Simper</a>
+                    </li>
+                    @* <li>
+                        <a href="~/SpecialPermit"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Special Permit</a>
+                    </li> *@
+                </ul>
+            </li>
+            <li id="menu_commissioning" class="d-none">
+                <a href="~/Commissioning">
+                    <iconify-icon icon="tabler:car-garage" class="menu-icon"></iconify-icon>
+                    <span>Commisioning</span>
+                </a>
+            </li>
+            <li id="menu_sp" class="d-none">
+                <a href="~/SpecialPermit">
+                    <iconify-icon icon="hugeicons:credit-card-validation" class="menu-icon"></iconify-icon>
+                    <span>Special Permit</span>
+                </a>
+            </li>
+            @* <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <i class="ri-robot-2-line  text-xl me-6 d-flex w-auto"></i>
+                    <span>Ai Application</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/ai/textgenerator"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Text Generator</a>
+                    </li>
+                    <li>
+                        <a href="~/ai/codegenerator"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Code Generator</a>
+                    </li>
+                    <li>
+                        <a href="~/ai/imagegenerator"><i class="ri-cactus-fill circle-icon text-info-main w-auto"></i> Image Generator</a>
+                    </li>
+                    <li>
+                        <a href="~/ai/voicegenerator"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Voice Generator</a>
+                    </li>
+                    <li>
+                        <a href="~/ai/videogenerator"><i class="ri-cactus-fill circle-icon text-success-main w-auto"></i> Video Generator</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <i class="ri-btc-line text-xl me-6 d-flex w-auto"></i>
+                    <span>Crypto Currency</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/cryptocurrency/wallet"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Wallet</a>
+                    </li>
+                    <li>
+                        <a href="~/cryptocurrency/marketplace"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Marketplace</a>
+                    </li>
+                    <li>
+                        <a href="~/cryptocurrency/marketplacedetails"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Marketplace Details</a>
+                    </li>
+                    <li>
+                        <a href="~/cryptocurrency/portfolio"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Portfolios</a>
+                    </li>
+                </ul>
+            </li> *@
+
+            <li class="sidebar-menu-group-title">Other Feature</li>
+            @* <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <iconify-icon icon="solar:document-text-outline" class="menu-icon"></iconify-icon>
+                    <span>Components</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/components/typography"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Typography</a>
+                    </li>
+                    <li>
+                        <a href="~/components/colors"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Colors</a>
+                    </li>
+                    <li>
+                        <a href="~/components/button"><i class="ri-cactus-fill circle-icon text-success-main w-auto"></i> Button</a>
+                    </li>
+                    <li>
+                        <a href="~/components/dropdown"><i class="ri-cactus-fill circle-icon text-lilac-600 w-auto"></i> Dropdown</a>
+                    </li>
+                    <li>
+                        <a href="~/components/alerts"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Alerts</a>
+                    </li>
+                    <li>
+                        <a href="~/components/card"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Card</a>
+                    </li>
+                    <li>
+                        <a href="~/components/carousel"><i class="ri-cactus-fill circle-icon text-info-main w-auto"></i> Carousel</a>
+                    </li>
+                    <li>
+                        <a href="~/components/avatars"><i class="ri-cactus-fill circle-icon text-success-main w-auto"></i> Avatars</a>
+                    </li>
+                    <li>
+                        <a href="~/components/progressbar"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Progress bar</a>
+                    </li>
+                    <li>
+                        <a href="~/components/tabandaccordion"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Tab & Accordion</a>
+                    </li>
+                    <li>
+                        <a href="~/components/pagination"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Pagination</a>
+                    </li>
+                    <li>
+                        <a href="~/components/badges"><i class="ri-cactus-fill circle-icon text-info-main w-auto"></i> Badges</a>
+                    </li>
+                    <li>
+                        <a href="~/components/tooltip"><i class="ri-cactus-fill circle-icon text-lilac-600 w-auto"></i> Tooltip & Popover</a>
+                    </li>
+                    <li>
+                        <a href="~/components/videos"><i class="ri-cactus-fill circle-icon text-cyan w-auto"></i> Videos</a>
+                    </li>
+                    <li>
+                        <a href="~/components/starratings"><i class="ri-cactus-fill circle-icon text-indigo w-auto"></i> Star Ratings</a>
+                    </li>
+                    <li>
+                        <a href="~/components/tags"><i class="ri-cactus-fill circle-icon text-purple w-auto"></i> Tags</a>
+                    </li>
+                    <li>
+                        <a href="~/components/list"><i class="ri-cactus-fill circle-icon text-red w-auto"></i> List</a>
+                    </li>
+                    <li>
+                        <a href="~/components/calendar"><i class="ri-cactus-fill circle-icon text-yellow w-auto"></i> Calendar</a>
+                    </li>
+                    <li>
+                        <a href="~/components/radio"><i class="ri-cactus-fill circle-icon text-orange w-auto"></i> Radio</a>
+                    </li>
+                    <li>
+                        <a href="~/components/switch"><i class="ri-cactus-fill circle-icon text-pink w-auto"></i> Switch</a>
+                    </li>
+                    <li>
+                        <a href="~/components/upload"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Upload</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <iconify-icon icon="heroicons:document" class="menu-icon"></iconify-icon>
+                    <span>Forms</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/forms/inputforms"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Input Forms</a>
+                    </li>
+                    <li>
+                        <a href="~/forms/inputlayout"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Input Layout</a>
+                    </li>
+                    <li>
+                        <a href="~/forms/formvalidation"><i class="ri-cactus-fill circle-icon text-success-main w-auto"></i> Form Validation</a>
+                    </li>
+                    <li>
+                        <a href="~/forms/formwizard"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Form Wizard</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <iconify-icon icon="mingcute:storage-line" class="menu-icon"></iconify-icon>
+                    <span>Table</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/table/basictable"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Basic Table</a>
+                    </li>
+                    <li>
+                        <a href="~/table/datatable"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Data Table</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <iconify-icon icon="solar:pie-chart-outline" class="menu-icon"></iconify-icon>
+                    <span>Chart</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/chart/linechart"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Line Chart</a>
+                    </li>
+                    <li>
+                        <a href="~/chart/columnchart"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Column Chart</a>
+                    </li>
+                    <li>
+                        <a href="~/chart/piechart"><i class="ri-cactus-fill circle-icon text-success-main w-auto"></i> Pie Chart</a>
+                    </li>
+                </ul>
+            </li> *@
+            @* <li>
+                <a href="~/AccidentManagement">
+                    <iconify-icon icon="hugeicons:ambulance" class="menu-icon"></iconify-icon>
+                    <span>Accident Management</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/DocumentManagement">
+                    <iconify-icon icon="solar:inbox-archive-outline" class="menu-icon"></iconify-icon>
+                    <span>Document Management</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/IndustrialHygiene">
+                    <iconify-icon icon="iconoir:oil-industry" class="menu-icon"></iconify-icon>
+                    <span>Industrial Hygiene</span>
+                </a>
+            </li>
+            <li>
+                <a href="/InternalAudit">
+                    <iconify-icon icon="iconoir:user-badge-check" class="menu-icon"></iconify-icon>
+                    <span>Internal Audit</span>
+                </a>
+            </li>
+            <li>
+                <a href="/LogbookWaste">
+                    <iconify-icon icon="iconoir:radiation" class="menu-icon"></iconify-icon>
+                    <span>Logbook Limbah B3</span>
+                </a>
+            </li>
+            <li>
+                <a href="/PermitToWork">
+                    <iconify-icon icon="hugeicons:validation-approval" class="menu-icon"></iconify-icon>
+                    <span>Permit to Work</span>
+                </a>
+            </li>
+            <li>
+                <a href="/RiskManagement">
+                    <iconify-icon icon="solar:ferris-wheel-outline" class="menu-icon"></iconify-icon>
+                    <span>Risk Management</span>
+                </a>
+            </li>
+            <li>
+                <a href="/ViolationRegister">
+                    <iconify-icon icon="hugeicons:task-remove-02" class="menu-icon"></iconify-icon>
+                    <span>Violation Register</span>
+                </a>
+            </li> *@
+            <li id="menu_scan" class="d-none">
+                <a href="~/ScanQR">
+                    <iconify-icon icon="iconoir:scan-qr-code" class="menu-icon"></iconify-icon>
+                    <span>Scan</span>
+                </a>
+            </li>
+            <li id="menu_request_approval" class="position-relative">
+                <a href="~/RequestApproval">
+                    <iconify-icon icon="hugeicons:assignments" class="menu-icon"></iconify-icon>
+                    <span>Request Approval</span>
+                </a>
+                <span id="badge_ra" class="badge bg-danger position-absolute top-0 start-50 translate-middle rounded-pill d-none" style="margin-top: 12px; margin-left: 55px;"></span>
+            </li>
+            <li id="menu_request_approval" class="position-relrative">
+                <a href="~/ReportApproval">
+                    <iconify-icon icon="hugeicons:add-to-list" class="menu-icon"></iconify-icon>
+                    <span>Report Approval</span>
+                </a>
+                <span id="badge_ra" class="badge bg-danger position-absolute top-0 start-50 translate-middle rounded-pill d-none" style="margin-top: 12px; margin-left: 55px;"></span>
+            </li>
+            @* <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <iconify-icon icon="flowbite:users-group-outline" class="menu-icon"></iconify-icon>
+                    <span>Users</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/users/userslist"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Users List</a>
+                    </li>
+                    <li>
+                        <a href="~/users/usersgrid"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Users Grid</a>
+                    </li>
+                    <li>
+                        <a href="~/users/adduser"><i class="ri-cactus-fill circle-icon text-info-main w-auto"></i> Add User</a>
+                    </li>
+                    <li>
+                        <a href="~/users/viewprofile"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> View Profile</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <i class="ri-user-settings-line text-xl me-6 d-flex w-auto"></i>
+                    <span>Role & Access</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/rolesandaccess/roleaccess"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Role & Access</a>
+                    </li>
+                    <li>
+                        <a href="~/rolesandaccess/assignrole"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Assign Role</a>
+                    </li>
+                </ul>
+            </li> *@
+
+            <li class="sidebar-menu-group-title">Master Data</li>
+
+            <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <iconify-icon icon="hugeicons:access" class="menu-icon"></iconify-icon>
+                    <span>Authentication</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/Users"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Users</a>
+                    </li>
+                    <li>
+                        <a href="~/authentication/signin"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> User Access</a>
+                    </li>
+                    <li>
+                        <a href="~/Roles"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Roles</a>
+                    </li>
+                    <li>
+                        <a href="~/authentication/forgotpassword"><i class="ri-cactus-fill circle-icon text-info-main w-auto"></i> Roles Menu</a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="~/Workflow">
+                    <iconify-icon icon="hugeicons:workflow-square-02" class="menu-icon"></iconify-icon>
+                    <span>Workflow</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/Company">
+                    <iconify-icon icon="hugeicons:new-office" class="menu-icon"></iconify-icon>
+                    <span>Companies</span>
+                </a>
+            </li>
+            @* <li>
+                <a href="~/Location">
+                    <iconify-icon icon="solar:map-point-wave-broken" class="menu-icon"></iconify-icon>
+                    <span>Location</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/Equipment">
+                    <iconify-icon icon="hugeicons:police-car" class="menu-icon"></iconify-icon>
+                    <span>Equipment</span>
+                </a>
+            </li> *@
+            @* <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <i class="ri-news-line text-xl me-6 d-flex w-auto"></i>
+                    <span>Blog</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/blog/blog"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Blog</a>
+                    </li>
+                    <li>
+                        <a href="~/blog/blogdetails"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Blog Details</a>
+                    </li>
+                    <li>
+                        <a href="~/blog/addblog"><i class="ri-cactus-fill circle-icon text-info-main w-auto"></i> Add Blog</a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="~/testimonials">
+                    <i class="ri-star-line text-xl me-6 d-flex w-auto"></i>
+                    <span>Testimonial</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/faqs">
+                    <iconify-icon icon="mage:message-question-mark-round" class="menu-icon"></iconify-icon>
+                    <span>FAQs</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/notfound">
+                    <iconify-icon icon="streamline:straight-face" class="menu-icon"></iconify-icon>
+                    <span>404</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/termsandconditions">
+                    <iconify-icon icon="octicon:info-24" class="menu-icon"></iconify-icon>
+                    <span>Terms & Conditions</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/comingsoon">
+                    <i class="ri-rocket-line text-xl me-6 d-flex w-auto"></i>
+                    <span>Coming Soon</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/maintenance">
+                    <i class="ri-hammer-line text-xl me-6 d-flex w-auto"></i>
+                    <span>Maintenance</span>
+                </a>
+            </li>
+            <li>
+                <a href="~/blankpage">
+                    <i class="ri-checkbox-multiple-blank-line text-xl me-6 d-flex w-auto"></i>
+                    <span>Blank Page</span>
+                </a>
+            </li>
+            <li class="dropdown">
+                <a href="javascript:void(0)">
+                    <iconify-icon icon="icon-park-outline:setting-two" class="menu-icon"></iconify-icon>
+                    <span>Settings</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a href="~/settings/company"><i class="ri-cactus-fill circle-icon text-primary-600 w-auto"></i> Company</a>
+                    </li>
+                    <li>
+                        <a href="~/settings/notification"><i class="ri-cactus-fill circle-icon text-warning-main w-auto"></i> Notification</a>
+                    </li>
+                    <li>
+                        <a href="~/settings/notificationalert"><i class="ri-cactus-fill circle-icon text-info-main w-auto"></i> Notification Alert</a>
+                    </li>
+                    <li>
+                        <a href="~/settings/theme"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Theme</a>
+                    </li>
+                    <li>
+                        <a href="~/settings/currencies"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Currencies</a>
+                    </li>
+                    <li>
+                        <a href="~/settings/languages"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Languages</a>
+                    </li>
+                    <li>
+                        <a href="~/settings/paymentgetway"><i class="ri-cactus-fill circle-icon text-danger-main w-auto"></i> Payment Gateway</a>
+                    </li>
+                </ul>
+            </li> *@
+        </ul>
+    </div>
+</aside>

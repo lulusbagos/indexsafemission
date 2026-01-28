@@ -1,0 +1,52 @@
+﻿<div class="row gy-4">
+    <div id="attachmentDocument" class="border shadow-4 h-100 p-0 col-sm-12">
+        <div class="card-header border-bottom bg-base py-16 px-24">
+            <h6 class="bg-dark-success-gradient text-white px-12 py-8 my-8">Tidakan Pengendalian Lain Yang Dilakukan Untuk Mengurangi Resiko</h6>
+        </div>
+        <div class="card-body p-24">
+            <div id="uploadList">
+                <div class="row mb-2 upload-row" id="row_upload_0">
+                    <div class="col-md-3">
+                        <label class="form-label">Pengendalian</label>
+                        <input type="text" class="form-control pengendalian" name="pengendalian[]" placeholder="Pengendalian">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Keterangan</label>
+                        <input type="text" class="form-control keterangan" name="keterangan[]" placeholder="Keterangan">
+                    </div>
+                    <div class="col-md-3">
+                        @* <input type="file" class="form-control file-input" name="file[]"> *@
+                        <div class="col-sm-12 form-check-file">
+                            <div>
+                                <label class="form-label fw-semibold text-primary-light text-md mb-8">File Pendukung [pdf] <span class="text-danger-600">*</span></label>
+                            </div>
+                            <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                                <label for="upload_1" class="upload-label border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                                    <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                                    <span class="spinner-border spinner-border-sm text-info d-none" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </span>
+                                    Click to upload
+                                    <input id="upload_0" type="file" class="form-control w-auto mt-24 form-control-lg upload-input" accept=".pdf" onchange="lz.onUpload(this)" hidden />
+                                </label>
+                                <button class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none show_file">
+                                    <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-2 d-flex align-items-center justify-content-center">
+                        <button type="button" class="btn btn-success btn-add me-2 me-12" onclick="lz.addFile(this)">
+                            <iconify-icon icon="hugeicons:add-02" class="menu-icon"></iconify-icon>
+                        </button>
+                        <button type="button" class="btn btn-danger btn-remove" onclick="lz.deleteFile(this)">
+                            <iconify-icon icon="hugeicons:delete-02" class="menu-icon"></iconify-icon>
+                            @* 🗑 *@
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

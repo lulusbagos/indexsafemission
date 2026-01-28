@@ -1,0 +1,396 @@
+﻿/* --- FONT & BODY SETUP --- */
+body {
+    font-family: 'Orbitron', sans-serif;
+    background-color: #0a0a14; /* Dark blue base */
+    overflow: hidden;
+    color: #e0e0ff; /* Brighter default text */
+}
+
+/* --- VIDEO BACKGROUND --- */
+#video-bg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -4;
+    transform: translateX(-50%) translateY(-50%);
+    background-size: cover;
+}
+
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 15, 30, 0.5); /* Lighter, bluer overlay */
+    z-index: -3;
+}
+
+/* Scanlines overlay for a retro-tech look */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: repeating-linear-gradient( 0deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 4px );
+}
+
+/* --- TOP RIGHT LOGO --- */
+.top-right-logo {
+    position: absolute;
+    top: 2rem;
+    right: 2.5rem;
+    z-index: 100;
+    opacity: 0.8;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    animation: logo-fade-in 1.5s ease-out;
+}
+
+    .top-right-logo img {
+        width: 120px;
+        height: auto;
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+    }
+
+    .top-right-logo:hover {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+@keyframes logo-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 0.8;
+        transform: translateY(0);
+    }
+}
+
+/* --- COSMIC PARTICLES --- */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: #00f0ff; /* Bright cyan particles */
+    box-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff;
+    animation: float-particles 25s infinite linear;
+    z-index: -1;
+}
+
+@keyframes float-particles {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translateY(-80px) translateX(40px);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translateY(0) translateX(0);
+        opacity: 0.8;
+    }
+}
+
+/* --- LOGIN CARD STYLING --- */
+.login-card {
+    position: relative;
+    /* UPDATED: More transparent background */
+    background: rgba(20, 30, 45, 0.65);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    backdrop-filter: blur(10px); /* Increased blur for readability */
+    -webkit-backdrop-filter: blur(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    animation: pulse-shadow-light 5s infinite ease-in-out, card-enter 1s ease-out;
+}
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* UPDATED: Pulsating shadow with new bright theme */
+@keyframes pulse-shadow-light {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+        border-color: rgba(0, 240, 255, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 50px rgba(100, 150, 255, 0.3);
+        border-color: rgba(100, 150, 255, 0.5);
+    }
+}
+
+.fade-out {
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+.login-card::before, .login-card::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-color: #00f0ff; /* Bright cyan corners */
+    border-style: solid;
+    transition: all 0.3s ease;
+    animation: pulse-opacity 3s infinite ease-in-out;
+}
+
+.login-card::before {
+    top: -5px;
+    left: -5px;
+    border-width: 2px 0 0 2px;
+}
+
+.login-card::after {
+    bottom: -5px;
+    right: -5px;
+    border-width: 0 2px 2px 0;
+}
+
+@keyframes pulse-opacity {
+    0%, 100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* --- APP NAME STYLING --- */
+.app-name {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #ffffff; /* Bright white */
+    text-shadow: 0 0 5px rgba(0, 240, 255, 0.8), 0 0 10px rgba(0, 240, 255, 0.6);
+    animation: flicker 4s infinite alternate;
+}
+
+@keyframes flicker {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.9;
+    }
+}
+
+/* --- INPUT FIELD STYLING --- */
+.input-field {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    transition: all 0.3s ease;
+    color: #ffffff; /* White typed text */
+}
+
+    .input-field::placeholder {
+        color: rgba(0, 240, 255, 0.4);
+    }
+
+    .input-field:focus {
+        outline: none;
+        border-color: #00f0ff;
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+    }
+
+.relative:focus-within > i {
+    color: #00f0ff;
+    text-shadow: 0 0 10px #00f0ff;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* --- SUBMIT BUTTON --- */
+.submit-btn {
+    background-color: transparent;
+    border: 2px solid #00f0ff;
+    color: #00f0ff;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+    .submit-btn:hover {
+        color: #0a0a14;
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.7);
+    }
+
+    .submit-btn:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: #00f0ff;
+        transition: all 0.4s ease;
+    }
+
+    .submit-btn:hover:before {
+        left: 0;
+    }
+
+/* --- GLITCH & TEXT ANIMATION --- */
+.glitch {
+    position: relative;
+    background: linear-gradient(90deg, #ffffff, #c0c0ff, #ffffff);
+    background-size: 200% 200%;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: text-float 4s infinite ease-in-out, text-gradient-flow 4s infinite ease-in-out;
+}
+
+@keyframes text-gradient-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes text-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+.glitch:before, .glitch:after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 30, 45, 0.65);
+    overflow: hidden;
+    color: #e0e0ff;
+}
+
+.glitch:before {
+    left: 2px;
+    text-shadow: -1px 0 #00f0ff;
+    animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+.glitch:after {
+    left: -2px;
+    text-shadow: -1px 0 #8080ff;
+    animation: glitch-anim-2 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+    0% {
+        clip-path: inset(15% 0 86% 0);
+    }
+
+    100% {
+        clip-path: inset(80% 0 1% 0);
+    }
+}
+
+@keyframes glitch-anim-2 {
+    0% {
+        clip-path: inset(50% 0 1% 0);
+    }
+
+    100% {
+        clip-path: inset(10% 0 80% 0);
+    }
+}
+
+/* --- CUSTOM LOADING ANIMATION --- */
+.loader-grid div {
+    background-color: rgba(0, 240, 255, 0.5);
+    animation: loading-pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes loading-pulse {
+    0%, 70%, 100% {
+        transform: scale3D(1, 1, 1);
+    }
+
+    35% {
+        transform: scale3D(0, 0, 1);
+    }
+}
+
+.loader-grid div:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.loader-grid div:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.loader-grid div:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.loader-grid div:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.loader-grid div:nth-child(5) {
+    animation-delay: 0.1s;
+}
+
+.loader-grid div:nth-child(6) {
+    animation-delay: 0.2s;
+}
+
+.loader-grid div:nth-child(7) {
+    animation-delay: 0.3s;
+}
+
+.loader-grid div:nth-child(8) {
+    animation-delay: 0.4s;
+}
+
+.loader-grid div:nth-child(9) {
+    animation-delay: 0.2s;
+}
+
+.loader-grid div:nth-child(10) {
+    animation-delay: 0.3s;
+}
+
+.loader-grid div:nth-child(11) {
+    animation-delay: 0.4s;
+}
+
+.loader-grid div:nth-child(12) {
+    animation-delay: 0.5s;
+}

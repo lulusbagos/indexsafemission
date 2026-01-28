@@ -1,0 +1,193 @@
+﻿<style>
+    .is-invalid-file {
+        border-color: red !important;
+    }
+
+    .is-valid-file {
+        border-color: green !important;
+    }
+</style>
+
+<!-- Modal -->
+<div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="pdfModalLabel">Preview PDF</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <iframe id="pdfFrame" src="" width="100%" height="600px" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row gy-4">
+    <form id="formCommissioning" class="row gy-3 needs-validation" novalidate>
+        <fieldset class="shadow-4 border mt-4 px-24 py-20">
+            <div class="row mb-24">
+                <div class="col-sm-2 mb-24 is-check">
+                    <label class="form-label">Tanggal Pengajuan <span class="text-danger">*</span></label>
+                    <input id="commissiong_date" type="date" class="form-control" placeholder="Tanggal" required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+                <div class="col-sm-4 mb-24 is-check">
+                    <label class="form-label">Id <span class="text-danger">*</span></label>
+                    <input id="commissioning_id" type="text" class="form-control" placeholder="Id" value="@ViewData["ID"]" readonly required />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+                <div class="col-sm-4 mb-24">
+                    <label class="form-label">Id <span class="text-danger">*</span></label>
+                    <input id="commissioning_reqid" type="text" class="form-control" placeholder="Req Id" readonly />
+                    <div class="invalid-feedback">Harus diisi.</div>
+                </div>
+            </div>
+            <div class="row">
+                <div id="submition_type" class="col-sm-4 mb-24 form-check-radio">
+                    <label class="form-label fw-semibold text-primary-light mb-8">Jenis Commissioning <span class="text-danger">*</span> </label>
+                    <div class="d-flex align-items-center flex-wrap gap-28">
+                        <div class="form-check checked-primary d-flex align-items-center gap-2">
+                            <input class="form-check-input" type="radio" name="radioSubmitionType" id="rd_submition_baru" value="BARU" required onchange="commission_detail.onchangeRadio()" />
+                            <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="rd_submition_baru"> Baru </label>
+                        </div>
+                        <div class="form-check checked-secondary d-flex align-items-center gap-2">
+                            <input class="form-check-input" type="radio" name="radioSubmitionType" id="rd_submition_perpanjangan" value="PERPANJANGAN" required onchange="commission_detail.onchangeRadio()" />
+                            <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="rd_submition_perpanjangan"> Perpanjangan </label>
+                        </div>
+                    </div>
+                    <div class="invalid-feedback">Harus dipilih.</div>
+                </div>
+                <div id="submition_type" class="col-sm-4 mb-24 form-check-radio">
+                    <label class="form-label fw-semibold text-primary-light mb-8">Is Heavy Equipment <span class="text-danger">*</span> </label>
+                    <div class="d-flex align-items-center flex-wrap gap-28">
+                        <div class="form-check checked-primary d-flex align-items-center gap-2">
+                            <input class="form-check-input" type="radio" name="radioHeavyEquipment" id="rd_heavy_equipment" value="HEAVY_EQUIPMENT" required />
+                            <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="rd_heavy_equipment"> Heavy Equipment </label>
+                        </div>
+                        <div class="form-check checked-secondary d-flex align-items-center gap-2">
+                            <input class="form-check-input" type="radio" name="radioHeavyEquipment" id="rd_non_heavy_equipment" value="NON_HEAVY_EQUIPMENT" required />
+                            <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="rd_non_heavy_equipment"> Non Heavy Equipment </label>
+                        </div>
+                    </div>
+                    <div class="invalid-feedback">Harus dipilih.</div>
+                </div>
+                <div id="submition_type" class="col-sm-4 mb-24 form-check-radio">
+                    <label class="form-label fw-semibold text-primary-light mb-8">Area <span class="text-danger">*</span> </label>
+                    <div class="d-flex align-items-center flex-wrap gap-28">
+                        <div class="form-check checked-primary d-flex align-items-center gap-2">
+                            <input class="form-check-input" type="radio" name="radioAREA" id="rd_pit_area" value="PIT_AREA" required />
+                            <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="rd_pit_area"> PIT Area </label>
+                        </div>
+                        <div class="form-check checked-secondary d-flex align-items-center gap-2">
+                            <input class="form-check-input" type="radio" name="radioAREA" id="rd_non_pit_area" value="NON_PIT_AREA" required />
+                            <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="rd_non_pit_area"> Non PIT Area </label>
+                        </div>
+                    </div>
+                    <div class="invalid-feedback">Harus dipilih.</div>
+                </div>
+            </div>
+
+            <div id="form_rincian" style="visibility: hidden;">
+                <div class="row">
+                    <div class="col-sm-4 mb-24 is-check">
+                        <label class="form-label">Nomor Reg <span class="text-danger">*</span></label>
+                        <input id="reg_no" type="text" class="form-control" placeholder="Nomor Reg" required />
+                        <div class="invalid-feedback">Harus diisi.</div>
+                    </div>
+                </div>
+                <p class="fs-5 mt-24">Rincian Unit / Alat</p>
+                <div class="row">
+                    @* <div class="col-sm-4 mb-24 is-check">
+                    <label class="form-label">Nomor Unit / Alat <span class="text-danger">*</span></label>
+                    <input id="equipment_no" type="text" class="form-control" placeholder="Nomor Equipment" onkeyup="commission_detail.onKeyUpNomor(this)" required />
+                    <div id="autocomplete_equipment" class="autocomplete-items"></div>
+                    <div class="invalid-feedback">Harus diisi.</div>
+                    </div> *@
+                    <div class="col-sm-4 mb-24 is-check">
+                        @* <select id="xxx" class="form-control"></select> *@
+                        <label class="form-label">Nomor Unit / Alat <span class="text-danger">*</span></label>
+                        <select id="equipment_no" class="form-control" required>
+                            <option value="" selected="selected">Pilih Unit / Alat xxx</option>
+                        </select>
+                        <div class="invalid-feedback">Harus diisi.</div>
+                    </div>
+
+                    <div class="col-sm-4 mb-24 is-check">
+                        <label class="form-label">Kategori <span class="text-danger">*</span></label>
+                        <select id="equipment_category" class="form-control radius-8 form-select" placeholder="Kategori Alat" onchange="commission_detail.onChangeCategory()" required></select>
+                        <div class="invalid-feedback">Harus dipilih.</div>
+                    </div>
+                    <div class="col-sm-4 mb-24 is-check">
+                        <label class="form-label">Jenis <span class="text-danger">*</span></label>
+                        <select id="equipment_type" class="form-control radius-8 form-select" placeholder="Jenis Alat" onchange="commission_detail.onChangeType()" required></select>
+                        <div class="invalid-feedback">Harus dipilih.</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 mb-24 is-check">
+                        <label class="form-label">Merk <span class="text-danger">*</span></label>
+                        <input id="equipment_merk" type="text" class="form-control" placeholder="Merk Alat" required />
+                        <div class="invalid-feedback">Harus diisi.</div>
+                    </div>
+                    <div class="col-sm-4 mb-24 is-check">
+                        <label class="form-label">Model <span class="text-danger">*</span></label>
+                        <input id="equipment_model" type="text" class="form-control" placeholder="Model Alat" required />
+                        <div class="invalid-feedback">Harus diisi.</div>
+                    </div>
+                    <div class="col-sm-4 mb-24 is-check">
+                        <label class="form-label">Nomor Polisi <span class="text-danger">*</span></label>
+                        <input id="equipment_plate" type="text" class="form-control" placeholder="Nomor Polisi" required />
+                        <div class="invalid-feedback">Harus diisi.</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 mb-24 is-check">
+                        <label class="form-label">Nomor Rangka <span class="text-danger">*</span></label>
+                        <input id="equipment_chassis" type="text" class="form-control" placeholder="Nomor Rangka" required />
+                        <div class="invalid-feedback">Harus diisi.</div>
+                    </div>
+                    <div class="col-sm-4 mb-24 is-check">
+                        <label class="form-label">Perusahaan <span class="text-danger">*</span></label>
+                        <input id="equipment_company" type="text" class="form-control" placeholder="Perusahaan" onkeyup="commission_detail.onKeyUpCompany(this)" required />
+                        <div id="autocomplete_company" class="autocomplete-items"></div>
+                        <div class="invalid-feedback">Harus diisi.</div>
+                    </div>
+                    <div class="col-sm-4 mb-24 is-check">
+                        <label class="form-label">Tahun Pembuatan <span class="text-danger">*</span></label>
+                        <input id="equipment_year" type="text" class="form-control" placeholder="Tahun Pembuatan" required />
+                        <div class="invalid-feedback">Harus diisi.</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2 mb-24 is-check">
+                        <label class="form-label">Usia (Tahun) <span class="text-danger">*</span></label>
+                        <input id="equipment_age" type="text" class="form-control" placeholder="Usia Unit / Alat" required />
+                        <div class="invalid-feedback">Harus diisi.</div>
+                    </div>
+                    <div id="attachment_pa" class="col-md-4 d-none">
+                        <div>
+                            <label class="form-label fw-semibold text-primary-light text-md mb-8">File PA [pdf] <span class="text-danger-600">*</span></label>
+                        </div>
+                        <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                            <label for="file_PA" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                                <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                                Click to upload
+                                <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_PA" accept=".pdf" onchange="commission_detail.onUpload(this, 'PA')" required hidden />
+                            </label>
+                            <button id="show_PA" type="button" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                                <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                            </button>
+                        </div>
+                        <div id="PA" class="response-message d-none"></div>
+                    </div>
+                </div>
+                @* <div class="row">
+                <div class="col-sm-3">
+                <button id="btn_generate" type="button" class="btn btn-success" onclick="commission_detail.generatepdf()">Generate PDF</button>
+                </div>xx
+                </div> *@
+            </div>
+        </fieldset>
+    </form>
+</div>

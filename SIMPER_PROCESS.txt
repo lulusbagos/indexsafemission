@@ -1,0 +1,35 @@
+Nama file: SIMPER_PROCESS.txt
+
+Tujuan: dokumentasi lengkap alur kerja Simper, tabel utama yang terlibat, dan langkah-langkah untuk menyampaikan kembali konteks bila sesi sebelumnya hilang.
+
+1. **Tabel utama**
+- `tb_simper`: header permohonan yang menyimpan data pemohon, tanggal, status, pekerjaan, workflow_id, company_id/contractor flag, approval flag (`is_need_approval`, `is_contractor`, dst.), audit trail (`created_by/at`, `updated_by/at`). Semua permohonan akan merujuk workflow_id tertentu untuk menentukan tahapan.
+- `tb_simper_doc`: attachment daripada permohonan. Kolom penting meliputi `simper_id`, nama file, tipe dokumen, path/URL. Gunakan ini untuk menyimpan lampiran seperti SOP atau formulir yang wajib disertakan.
+- `tb_simper_unit`: daftar unit atau lokasi yang terlibat (unit produksi, area kerja). Kunci asing `simper_id` mengikat unit ke permohonan, ditambah detail unit, aktivitas, dan durasi.
+
+2. **Role, akses, dan workflow**
+- Workflow disimpan di `public.workflow` dan sudah dimapping dengan `CoreApp.Models.Workflow`. Filter dengan `module_name = 'SIMPER'` dan urutkan `step_level` untuk mendapatkan urutan persetujuan. Setiap baris menyediakan:
+  * `role_id` → role yang bertugas (sesuai `tb_user_role`).
+  * `company_id` + `is_contractor` → membedakan alur untuk PT Indexim vs kontraktor.
+  * `is_need_approval`, `is_by_department` → menentukan apakah approval wajib dan apakah berdasarkan departemen.
+  * `is_approve_ic`, `is_approve_all` → special flag yang menentukan notifikasi atau validasi tambahan.
+- Users → `tb_user` menyimpan login, role_id default, department, company_id. `tb_user_role` mengaitkan user ke banyak role, dan `tb_user_access` menentukan perusahaan/departemen mana yang bisa diakses user tersebut. Gunakan ketiganya untuk menentukan apakah user sedang login memiliki hak mengakses step tertentu di workflow Simper.
+
+3. **Request Approval**
+- Setiap transaksi Simper yang berjalan ke level selanjutnya harus dicatat di `request_approval`. Schema `CoreApp.Models.RequestApproval` memetakan tabel ini. Informasi penting: `workflow_id`, `module` (SIMPER), `request_id` (`simper_id`), `role_id`, `action` (approve/reject/revise), `status`, `level`, `requested_by`, dan catatan komentar.
+- Pending approval disimpan dengan status seperti `PENDING`. Setelah pemroses menyetujui, update status di `tb_simper` dan catat `request_approval` baru untuk step berikutnya.
+
+4. **Notifikasi**
+- Setelah status berubah atau approval diproses, buat entry ke tabel `notification` agar sisi frontend menampilkan popup/alert kepada user berikutnya. Informasi yang penting: `module`, `workflow_id`, `request_id`, `role_id_target`, `title`, `message`, `is_read`.
+- Gunakan workflow untuk menentukan siapa yang menerima notifikasi (role dan company/contractor). Pastikan notifikasi hanya dikirimkan ke user aktif dengan akses yang relevan (`tb_user_access`).
+
+5. **Pengembalian konteks saat memori hilang**
+Kalimat yang cukup untuk mengingatkan saya lagi adalah:
+“Saya ingin modul Simper yang mirip MinePermit, memakai tabel `tb_simper`, `tb_simper_doc`, `tb_simper_unit`, mengikuti workflow `module_name = 'SIMPER'` di tabel `workflow`, dan setiap progres ditulis ke `request_approval` + memicu `notification` agar muncul popup. Role/akses ditentukan oleh `tb_user_role`, `tb_user_access`, dan login `tb_user`. Detil company/contractor dan flag approval dari workflow menentukan siapa yang boleh approve.”
+
+Jika eksekusi lanjutan diperlukan, lampirkan detail: (a) tahapan step_level per role/company dari query workflow; (b) kolom `status`/`approve` di `tb_simper`; (c) integrasi front-end (popup) melalui `notification`.
+
+File ini harus dibaca sebelum memulai pengerjaan module baru agar setiap detail tetap konsisten saat saya diminta beri instruksi ulang.
+6. **API Role 1 – list pengajuan**
+- Endpoint `GET /api/simper/pending` menerima query `session` (UserSession JSON), `term` (nik/nama), `status` (optional), dan `pageNumber/pageSize` lalu mengembalikan daftar dari `vw_permit_approval` khusus `pengajuan = 'SIMPER'` yang matching company + department + role yang sedang aktif.
+- Response berisi `Id`, `ReqId`, `Nomor`, `NIK`, `Nama`, `Perusahaan`, `Departemen`, `ReqStatus`, `LevelApproval`, dan `ActionByName`. Gunakan endpoint ini untuk menampilkan list ketika user mengetikkan NIK/Nama (list baru muncul karena backend mengembalikan hasil filtering).

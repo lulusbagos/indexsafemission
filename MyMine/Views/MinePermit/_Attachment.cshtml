@@ -1,0 +1,345 @@
+﻿<style>
+    .is-invalid-file {
+        border-color: red !important;
+    }
+
+    .is-valid-file {
+        border-color: green !important;
+    }
+
+    .upload-container {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px; /* Sesuaikan jarak antara label dan tombol */
+    }
+
+    .file-container {
+        height: 640px;
+    }
+</style>
+<div class="modal modal-xl fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-modal="true">
+    <div class="modal-dialog modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalEditLabel">Attachment File</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <div id="file-container" class="file-container"></div>
+                <div class="uploaded-img d-none position-relative h-240-px w-190-px border input-form-light radius-8 overflow-hidden border-dashed bg-neutral-50">
+                    @* <button type="button" class="uploaded-img__remove position-absolute top-0 end-0 z-1 text-2xxl line-height-1 me-8 mt-8 d-flex">
+                    <iconify-icon icon="radix-icons:cross-2" class="text-xl text-danger-600"></iconify-icon>
+                    </button> *@
+                    <img id="uploaded-img__preview" class="w-100 h-100 object-fit-cover" src="~/images/user.png" alt="image">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row gy-4">
+    @* <div class="border shadow-4 h-100 p-0 col-sm-6">
+        <div class="card-header border-bottom bg-base py-16 px-24">
+            <h6 class="text-lg fw-semibold mb-0">Unggah Foto</h6>
+        </div>
+        <div class="card-body p-24">
+            <div class="upload-image-wrapper d-flex align-items-center gap-3">
+                <!-- Label Upload untuk memilih file -->
+                <label class="upload-file h-120-px w-120-px border input-form-light radius-8 overflow-hidden border-dashed bg-neutral-50 bg-hover-neutral-200 d-flex align-items-center flex-column justify-content-center gap-1" for="upload-file">
+                    <iconify-icon icon="solar:camera-outline" class="text-xl text-secondary-light"></iconify-icon>
+                    <span class="fw-semibold text-secondary-light">Upload</span>
+                    <input id="upload-file" type="file" onchange="minePermit.onUpload(this, 'FOTO')" accept=".jpg, .jpeg, .png" hidden />
+                </label>
+
+                <!-- Gambar yang sudah diunggah -->
+                <div class="uploaded-img d-none position-relative h-240-px w-190-px border input-form-light radius-8 overflow-hidden border-dashed bg-neutral-50">
+                    <button type="button" class="uploaded-img__remove position-absolute top-0 end-0 z-1 text-2xxl line-height-1 me-8 mt-8 d-flex">
+                        <iconify-icon icon="radix-icons:cross-2" class="text-xl text-danger-600"></iconify-icon>
+                    </button>
+                    <img id="uploaded-img__preview" class="w-100 h-100 object-fit-cover" src="~/images/user.png" alt="image">
+                </div>
+
+                <!-- Gambar antara upload dan image (posisikan ke kanan menggunakan ms-auto) -->
+                <div class="image-between position-relative h-240-px w-190-px border input-form-light radius-8 overflow-hidden border-dashed bg-neutral-50 ms-auto" id="contoh_foto">
+                    <img src="~/foto/contoh.jpg" alt="Image Between" class="w-100 h-100 object-fit-cover">
+                </div>
+            </div>
+        </div>
+    </div> *@
+
+    <div id="induction" class="border shadow-4 h-100 p-0 col-sm-12">
+        <div class="card-header border-bottom bg-base py-16 px-24">
+            <h6 class="text-lg fw-semibold mb-8">Link induksi</h6>
+            <div class="text-sm text-danger-700">Setiap karyawan wajib menyelesaikan induksi sebelum melanjutkan pengajuan permit dengan link di bawah ini, jika sudah menyelesaikan maka akan muncul nilai induksi.</div>
+        </div>
+        <div class="card-body">
+            <div class="row mb-8">
+                <div class="col-md-12">
+                    link <a target="_blank" rel="noopener noreferrer" id="link_induksi" href="#" class="text-primary">-</a>
+                </div>
+                <div class="col-md-12">
+                    <div class="text-secondary text-sm">Silahkan menyampaikan info link ini pada karyawan yang mengajukan permit ini</div>
+                </div>
+            </div>
+            <div class="row mb-8">
+                <div class="col-md-6">
+                    <div id="nilai_induksi"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="attachmentOneDb" class="border shadow-4 h-100 p-0 col-sm-12">
+        <div class="card-header border-bottom bg-base py-16 px-24">
+            <h6 class="text-lg fw-semibold mb-0">Dokumen OneDB</h6>
+        </div>
+        <div class="card-body">
+            <div class="row mb-8">
+                <div id="attachment_support" class="col-md-12 form-check-file"></div>
+            </div>
+            <hr />
+            <div class="row mb-8">
+                <div id="attachment_mcu" class="col-md-12 form-check-file"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="attachmentDocument" class="border shadow-4 h-100 p-0 col-sm-12">
+        <div class="card-header border-bottom bg-base py-16 px-24">
+            <h6 class="text-lg fw-semibold mb-8">Lampiran Dokumnen Pendukung untuk Perubahan / Penambahan</h6>
+            <div class="text-sm text-warning-600">Masukkan lampiran dokumen jika tidak ada di dokumen pendukung OneDB</div>
+        </div>
+        <div class="card-body">
+            <div id="row_upload_1" class="row mb-8">
+                <div class="col-md-6 form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">KTP [pdf, jpg, jpeg] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="foto_ktp" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200 is-invalid">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            <span class="spinner-border spinner-border-sm text-info d-none" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </span>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="foto_ktp" accept=".pdf, .jpg, .jpeg, .png, .avif" onchange="minePermit.onUpload(this, 'KTP')" hidden />
+                        </label>
+                        <button id="show_KTP" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>                    
+                    <div id="KTP" class="response-message d-none"></div>
+                </div>
+                <div class="col-md-6 form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Surat Kerja/Dinas/Tugas/ID Card [pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_surat_dinas" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200 is-invalid">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            <span class="spinner-border spinner-border-sm text-info d-none" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </span>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_surat_dinas" accept=".pdf" onchange="minePermit.onUpload(this, 'SURAT_DINAS')" hidden />
+                        </label>
+                        <button id="show_SURAT_DINAS" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="SURAT_DINAS" class="response-message d-none"></div>
+                </div>
+            </div>
+            <div class="row mb-8">
+                <div class="col-md-6 form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Medical Check Up / Surat Keterangan Sehat [Temporary] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_mcu" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            <span class="spinner-border spinner-border-sm text-info d-none" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </span>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_mcu" accept=".pdf" onchange="minePermit.onUpload(this, 'MCU')" hidden />
+                        </label>
+                        <button id="show_MCU" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="MCU" class="response-message d-none"></div>
+                </div>
+                <div class="col-md-6">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Vaksin Terakhir [pdf] </label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_vaksin_terakhir" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            <span class="spinner-border spinner-border-sm text-info d-none" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </span>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_vaksin_terakhir" accept=".pdf" onchange="minePermit.onUpload(this, 'VAKSIN')" hidden />
+                        </label>
+                        <button id="show_VAKSIN" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="VAKSIN" class="response-message d-none"></div>
+                </div>
+            </div>
+            <div class="row mb-8">
+                <div class="col-md-6">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Ijazah Pendidikan Terakhir [pdf]</label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_ijazah_terakhir" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            <span class="spinner-border spinner-border-sm text-info d-none" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </span>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_ijazah_terakhir" accept=".pdf" onchange="minePermit.onUpload(this, 'IJAZAH_PENDIDIKAN')" hidden />
+                        </label>
+                        <button id="show_IJAZAH_PENDIDIKAN" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>
+                    <div id="IJAZAH_PENDIDIKAN" class="response-message d-none"></div>
+                </div>
+            </div>
+            <div class="row mb-8">
+                <div id="attachment_bahan_peledak" class="col-md-6 d-none form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Product Knowledge Bahan Peledak [pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_bahan_peledak" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            <span class="spinner-border spinner-border-sm text-info d-none" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </span>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_bahan_peledak" accept=".pdf" onchange="minePermit.onUpload(this, 'SERTIFIKAT_BAHAN_PELEDAK')" hidden />
+                        </label>
+                        <button id="show_SERTIFIKAT_BAHAN_PELEDAK" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>                    
+                    <div id="SERTIFIKAT_BAHAN_PELEDAK" class="response-message d-none"></div>
+                </div>
+                <div id="attachment_foto_permit" class="col-md-6 d-none form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Fotocopy permit sebelumnya [pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_foto_permit" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            <span class="spinner-border spinner-border-sm text-info d-none" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </span>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_foto_permit" accept=".pdf" onchange="minePermit.onUpload(this, 'MINEPERMIT_LAMA')" hidden />
+                        </label>
+                        <button id="show_MINEPERMIT_LAMA" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>                    
+                    <div id="MINEPERMIT_LAMA" class="response-message d-none"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="attachment_wna" class="border shadow-4 h-100 p-0 col-sm-12 d-none">
+        <div class="card-header border-bottom bg-base py-16 px-24">
+            <h6 class="text-lg fw-semibold mb-0">Lampiran Dokumen Warga Negara Asing</h6>
+        </div>
+        <div class="card-body p-24">
+            <div class="row mb-8">
+                <div id="attachment_imtas" class="col-md-6 form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">IMTAS [image, pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_imtas" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            <span class="spinner-border spinner-border-sm text-info d-none" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </span>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_imtas" accept=".jpg, .jpeg, .png, .pdf" onchange="minePermit.onUpload(this, 'IMTAS')" hidden />
+                        </label>
+                        <button id="show_IMTAS" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>                    
+                    <div id="IMTAS" class="response-message d-none"></div>
+                </div>
+                <div id="attachment_kitas" class="col-md-6 form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">KITAS [image, pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_kitas" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            <span class="spinner-border spinner-border-sm text-info d-none" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </span>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_kitas" accept=".jpg, .jpeg, .png, .pdf" onchange="minePermit.onUpload(this, 'KITAS')" hidden />
+                        </label>
+                        <button id="show_KITAS" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>                    
+                    <div id="KITAS" class="response-message d-none"></div>
+                </div>
+            </div>
+
+            <div class="row mb-8">
+                <div id="attachment_visa" class="col-md-6 form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">VISA [image, pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_visa" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            <span class="spinner-border spinner-border-sm text-info d-none" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </span>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_visa" accept=".jpg, .jpeg, .png, .pdf" onchange="minePermit.onUpload(this, 'VISA')" hidden />
+                        </label>
+                        <button id="show_VISA" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>                    
+                    <div id="VISA" class="response-message d-none"></div>
+                </div>
+                <div id="attachment_passport" class="col-md-6 form-check-file">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-md mb-8">Passport [pdf] <span class="text-danger-600">*</span></label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <label for="file_passport" class="border border-neutral-600 fw-medium text-secondary-light px-16 py-12 radius-12 d-inline-flex align-items-center gap-2 bg-hover-neutral-200">
+                            <iconify-icon icon="solar:upload-linear" class="text-xl"></iconify-icon>
+                            <span class="spinner-border spinner-border-sm text-info d-none" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </span>
+                            Click to upload
+                            <input type="file" class="form-control w-auto mt-24 form-control-lg" id="file_passport" accept=".pdf" onchange="minePermit.onUpload(this, 'PASSPORT')" hidden />
+                        </label>
+                        <button id="show_PASSPORT" class="btn btn-outline-info-600 radius-8 p-20 w-60-px h-50-px d-flex align-items-center justify-content-center gap-2 d-none">
+                            <iconify-icon icon="solar:eye-scan-bold" class=""></iconify-icon>
+                        </button>
+                    </div>                    
+                    <div id="PASSPORT" class="response-message d-none"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

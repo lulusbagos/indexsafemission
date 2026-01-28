@@ -1,0 +1,11 @@
+.vs
+/ApiMyMine/bin/
+/ApiMyMine/obj/
+/ApiMyMine/bin/*
+/ApiMyMine/obj/*
+/MyMine/obj/
+/MyMine/bin/
+/CoreApp/obj/
+/CoreApp/bin/
+/CoreApp/obj/Debug/
+.fake

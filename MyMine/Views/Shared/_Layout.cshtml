@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<partial name="~/Views/Shared/Partials/_Head.cshtml" />
+<body>
+    <partial name="~/Views/Shared/Partials/_Sidebar.cshtml" />
+    <partial name="~/Views/Shared/Partials/_Modal.cshtml" />
+
+    <main class="dashboard-main">
+        <partial name="~/Views/Shared/Partials/_Navbar.cshtml" />
+
+        <div class="dashboard-main-body">
+            @{
+                string BreadcrumbTitle = ViewData.ContainsKey("title") ? ViewData["title"] as string ?? "" : "";
+                string BreadcrumbSubTitle = ViewData.ContainsKey("subTitle") ? ViewData["subTitle"] as string ?? "" : "";
+            }
+            <partial name="~/Views/Shared/Partials/_Breadcrumb.cshtml" view-data='new ViewDataDictionary(ViewData) {{ "BreadcrumbTitle", BreadcrumbTitle }, { "BreadcrumbSubTitle", BreadcrumbSubTitle }}' />
+            @RenderBody()
+        </div>
+
+        <partial name="~/Views/Shared/Partials/_Footer.cshtml" />
+    </main>
+    
+    <!-- FullCalendar CSS & JS -->
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css' rel='stylesheet' />
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+    
+    <partial name="~/Views/Shared/Partials/_Scripts.cshtml" />
+
+    @* Render the script if it exists in ViewData *@
+    @if (ViewData.ContainsKey("script"))
+    {
+        @Html.Raw(ViewData["script"] as string)
+    }
+
+    @* ✅ NEW: Render @section Scripts if defined *@
+    @RenderSection("Scripts", required: false)
+</body>
+
+</html>

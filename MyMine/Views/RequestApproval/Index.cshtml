@@ -1,0 +1,78 @@
+﻿@{
+    ViewData["title"] = "Request For Approval";
+    ViewData["subTitle"] = "Request For Approval";
+    ViewData["script"] = $"<script src='/app/js/requestApproval.js?v={DateTime.Now.Ticks}'></script>";
+}
+<div id="data_request" data-session='@Html.Raw(Json.Serialize(ViewData["SessionData"]))'></div>
+<div class="card basic-data-table">
+    <div class="card-header d-flex justify-content-between align-items-center bg-primary-success-gradient">
+        <h5 class="card-title mb-0">Request Approval</h5>
+        @* <a id="btn_approved" class="btn btn-outline-success-600 text-sm btn-sm px-12 py-12 radius-8 d-flex align-items-center gap-2 d-none" href="javascript:void(0)" onclick="requestApproval.onApproved()">
+            <div id="loader_approver" class="spinner-border text-success d-none" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <iconify-icon icon="solar:check-read-bold" class="icon text-xl line-height-1"></iconify-icon>
+            Approved
+        </a>
+        <a id="btn_refresh" class="btn btn-outline-success-600 text-sm btn-sm px-12 py-12 radius-8 d-flex align-items-center gap-2" href="javascript:void(0)" onclick="requestApproval.onRefresh()">
+            <div id="loader_approver" class="spinner-border text-success d-none" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <iconify-icon icon="solar:check-read-bold" class="icon text-xl line-height-1"></iconify-icon>
+            Refresh
+        </a> *@
+        <div class="ms-auto d-flex gap-2">
+            <a id="btn_approved" class="btn btn-outline-primary-600 text-sm btn-sm px-12 py-12 radius-8 d-flex align-items-center gap-2" href="javascript:void(0)" onclick="requestApproval.onApproved()">
+                <div id="loader_approver" class="spinner-border text-success d-none" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <iconify-icon icon="solar:check-read-bold" class="icon text-xl line-height-1"></iconify-icon>
+                Approved
+            </a>
+            <a id="btn_refresh" class="btn btn-outline-success-600 text-sm btn-sm px-12 py-12 radius-8 d-flex align-items-center gap-2" href="javascript:void(0)" onclick="requestApproval.onRefresh()">
+                <div id="loader_approver" class="spinner-border text-success d-none" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <iconify-icon icon="solar:refresh-square-broken" class="icon text-xl line-height-1"></iconify-icon>
+                Refresh
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row mb-12">
+            <div class="col-sm-4">
+                <label class="form-label">Status </label>
+                <select id="status" class="form-select" placeholder="Perusahaan" required>
+                    <option value="">Semua</option>
+                    <option value="PRINTED">Printed</option>
+                    <option value="READY_TO_PRINT">Ready to print</option>
+                    <option value="APPROVED">Approved</option>
+                    <option value="REJECTED">Rejected</option>
+                    <option value="WAITING">Waiting</option>
+                    <option value="DRAFT">Draft</option>
+                    <option value="REVISION">Revision</option>
+                    <option value="CANCELED">Canceled</option>
+                    <option value="CLOSED">Closed</option>
+                    
+                </select>
+            </div>
+            <div class="col-sm-4">
+                <label class="form-label">&nbsp; </label>
+                <button class="btn btn-success btn-outline-success" onclick="requestApproval.fetchTableRequest()" style="margin-top: 34px;">Find</button>
+            </div>
+        </div>
+        <table class="table bordered-table mb-0" id="dataTable" data-page-length='10'>
+            <thead>
+                <tr>
+                    <th scope="col">Action</th>
+                    <th scope="col">Module</th>
+                    <th scope="col">Request Id</th>
+                    <th scope="col">Pengajuan<br />Jenis</th>
+                    <th scope="col">Status Dokumen</th>
+                    <th scope="col">Nama Pegawai [NIK]/ Perusahaan</th>
+                    <th scope="col">Perusahaan / Departemen</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>

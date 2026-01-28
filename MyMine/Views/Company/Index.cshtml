@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["title"] = "Master";
+    ViewData["subTitle"] = "Company";
+    ViewData["script"] = $"<script src='/app/js/company.js?v={DateTime.Now.Ticks}'></script>";
+}
+<div class="card basic-data-table">
+    <div class="card-header d-flex justify-content-between align-items-center bg-primary-gradient">
+        <h5 class="card-title mb-0">Mine Permit</h5>
+        <button type="button" class="btn btn-outline-primary-400 text-sm btn-sm px-12 py-12 radius-8 d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalWorkflow">
+            <iconify-icon icon="ic:baseline-plus" class="icon text-xl line-height-1"></iconify-icon>
+            Tambah Baru
+        </button>
+    </div>
+    <div class="card-body">
+        <table class="table bordered-table mb-0" id="dataTable" data-page-length='10'>
+            <thead>
+                <tr>
+                    <th scope="col">Code</th>
+                    <th scope="col">Company Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Created By</th>
+                    <th scope="col">Updated By</th>
+                    <th scope="col">Deleted By</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>

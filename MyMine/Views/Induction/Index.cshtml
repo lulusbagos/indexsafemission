@@ -1,0 +1,143 @@
+﻿@model MyMine.Controllers.InductionStatusViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Halaman Induksi";
+}
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Induction - PT Indexim Coalindo</title>
+    <link href="~/css/induksi.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- SCRIPT UNTUK MEMBUAT URL DINAMIS -->
+    <script>
+        var updateScoreUrl = '@Url.Action("UpdateScore", "Induction")';
+    </script>
+
+    @if (Model.IsCompleted)
+    {
+        <!-- Layar Jika Induksi Sudah Selesai -->
+        <div id="completed-screen">
+            <div class="completed-content">
+                <div class="completed-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 12.17l7.59-7.59L19 6l-9 9z"></path></svg>
+                </div>
+                <h2>Induksi Telah Selesai</h2>
+                <p class="completed-name">@Model.UserName</p>
+                <p class="completed-message">
+                    Untuk periode ini, Anda sudah menyelesaikan Induksi pada tanggal 
+                    <strong>@Model.CompletionDate?.ToString("dd MMMM yyyy")</strong> 
+                    dengan nilai <strong>@Model.Score</strong>.
+                </p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Konten Induksi Normal -->
+        <div id="preloader">
+            <video class="preloader-video" autoplay muted loop playsinline><source src="~/images/induksi/opening-video.mp4" type="video/mp4"></video>
+            <div class="preloader-overlay"></div>
+            <div class="preloader-content">
+                <img src="~/images/logo indexim putih.png" alt="Logo Indexim" class="preloader-logo">
+                <div id="welcome-container" class="welcome-container">
+                    <h2 data-translate-key="welcomeMessage"></h2>
+                    <p id="welcome-name" class="welcome-name"></p>
+                    <div class="welcome-details">
+                        <span id="welcome-nik"></span> | <span id="welcome-posisi"></span> | <span id="welcome-perusahaan"></span>
+                    </div>
+                </div>
+                <div id="regulation-modal" class="regulation-modal">
+                    <h3 data-translate-key="regulationTitle"></h3>
+                    <div id="rules-content" class="rules-content">
+                        <p data-translate-key="regulationText"></p>
+                    </div>
+                    <button id="agree-button" class="start-button" disabled data-translate-key="agreeButton"></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="lang-switcher" class="lang-switcher">
+            <button data-lang="in" class="active">IND</button>
+            <button data-lang="en">ENG</button>
+        </div>
+
+        <audio id="whoosh-sound" src="~/images/induksi/whoosh.mp3" preload="auto"></audio>
+
+        <div class="main-container">
+            <div class="logo-container">
+                <img src="~/images/induksi/indexim.png" alt="Logo Kiri" class="logo left-logo">
+                <img src="~/images/induksi/logo2.png" alt="Logo Kanan" class="logo right-logo">
+            </div>
+            <div class="header">
+                <h1 id="main-title" data-translate-key="mainTitle"></h1>
+                <p id="main-subtitle" data-translate-key="mainSubtitle"></p>
+            </div>
+            <div id="video-wrapper" class="video-wrapper">
+                <video id="myVideo" controls controlslist="nodownload">
+                    <source src="~/images/induksi/induksiHD.mp4" type="video/mp4">
+                    Browser Anda tidak mendukung tag video.
+                </video>
+                <div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+                
+                <div class="quality-selector">
+                    <button class="quality-button active" data-src="@Url.Content("~/images/induksi/induksiHD.mp4")" data-translate-key="qualityStandard"></button>
+                    <button class="quality-button" data-src="@Url.Content("~/images/induksi/induksilow.mp4")" data-translate-key="qualityLow"></button>
+                </div>
+            </div>
+            <div id="quiz-container" class="quiz-container hidden">
+                <div id="user-info-container" class="user-info-container">
+                    <h3 data-translate-key="userDataTitle"></h3>
+                    <div id="user-info-loader" class="loader"></div>
+                    <div id="user-info-details" class="user-info-details hidden"></div>
+                    <p id="user-info-error" class="error-message hidden" data-translate-key="userDataError"></p>
+                </div>
+                <div id="quiz-form-wrapper">
+                    <form id="quiz-form"></form>
+                    <button id="submit-quiz-btn" class="submit-btn" data-translate-key="submitQuizButton"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pop-up dan Layar (di luar main-container) -->
+        <div id="stayWatchingModal" class="modal-overlay">
+            <div class="modal-content">
+                <h2 data-translate-key="popupStillWatchingTitle"></h2>
+                <p data-translate-key="popupStillWatchingBody"></p>
+                <button id="confirmButton" class="modal-button" data-translate-key="popupStillWatchingButton"></button>
+            </div>
+        </div>
+        <div id="success-screen" class="success-screen hidden">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg>
+            </div>
+            <h2 data-translate-key="successTitle"></h2>
+            <p data-translate-key="successMessage"></p>
+            <button id="close-button" class="submit-btn" data-translate-key="closeButton"></button>
+        </div>
+        <div id="retryModal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="retry-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12,2C6.48,2,2,6.48,2,12s4.48,10,10,10,10-4.48,10-10S17.52,2,12,2z M13,17h-2v-2h2V17z M13,13h-2V7h2V13z"></path></svg>
+                </div>
+                <h2 data-translate-key="retryTitle"></h2>
+                <p id="retryMessage"></p>
+                <button id="retry-button" class="modal-button" data-translate-key="retryButton"></button>
+            </div>
+        </div>
+        <div id="error-screen" class="error-screen hidden">
+            <div class="error-content">
+                <h2 data-translate-key="errorTitle"></h2>
+                <p data-translate-key="errorMessage"></p>
+            </div>
+        </div>
+        <script src="~/js/induksi.js"></script>
+    }
+</body>
+</html>

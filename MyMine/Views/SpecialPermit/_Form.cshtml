@@ -1,0 +1,178 @@
+﻿@{
+    var listQuestions = ViewBag.listQuestions as List<string>;
+}
+<div class="row gy-4">
+    <form id="formSpecialPermit" class="row gy-3 needs-validation" novalidate>
+        <div class="row mb-36">
+            <div class="col-sm-3 is-check">
+                <label class="form-label">Jenis <span class="text-danger">*</span></label>
+                <select id="jenis_kegiaatan" class="form-select" required>
+                    @foreach (var item in ViewBag.listActions)
+                    {
+                        <option value="@item.Value">@CoreApp.Helper.Tools.CapitalizeWords(item.Name).Replace("_", " ")</option>
+                    }
+                </select>
+                <div class="invalid-feedback">Harus dipilih.</div>
+            </div>
+            <div class="col-sm-3">
+                <label class="form-label" for="id">Id</label>
+                <input type="text" class="form-control" id="id" name="id" value="@ViewData["ID"]" />
+            </div>
+            <div class="col-sm-1">
+                <label class="form-label">Is New</label>
+                <input type="text" class="form-control" id="is_new" name="is_new" value="@ViewData["IS_NEW"]" />
+            </div>
+            <div class="col-sm-2">
+                <label class="form-label">Status</label>
+                <input type="text" class="form-control" id="status" name="status" />
+            </div>
+            <div class="col-sm-3">
+                <label class="form-label">Req Id</label>
+                <input type="text" class="form-control" id="req_id" name="req_id" />
+            </div>
+        </div>
+
+        <fieldset class="shadow-4 border mt-4 px-24 py-20">
+            <h6 class="bg-dark-success-gradient text-white px-12 py-8 my-8">Informasi Dasar (Harus Diisi Oleh Pemohon)</h6>
+            <div class="row mb-12 hantaran_listrik d-none">
+                <div class="col-sm-6">
+                    <label class="form-label" for="departemen_pemohon">Departemen Pemohon</label>
+                    <input type="text" class="form-control text-capitalize" id="departemen_pemohon" name="departemen_pemohon" />
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label" for="lokasi_kerja">Lokasi Kerja</label>
+                    <input type="text" class="form-control" id="lokasi_kerja" name="lokasi_kerja">
+                </div>
+            </div>
+
+            <div class="row mb-12 hantaran_listrik d-none">
+                <div class="col-sm-6">
+                    <label class="form-label">Nama Pemohon</label>
+                    <input type="text" class="form-control text-capitalize" Id="nama_pemohon" name="nama_pemohon" data-nik="" />
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label" for="nomor_telp">Nomor Telp</label>
+                    <input type="text" class="form-control" Id="nomor_telp" name="nomor_telp" />
+                </div>
+            </div>
+
+            <div class="row mb-12 hantaran_listrik d-none">
+                <div class="col-sm-6">
+                    <label class="form-label">PIC PT IC</label>
+                    <input type="text" class="form-control text-capitalize" Id="pic" name="pic" />
+                </div>
+            </div>
+
+            <div class="row mb-12 non_hantaran_listrik">
+                <div class="col-sm-6">
+                    <label>Departemen / Seksi</label>
+                    <input type="text" class="form-control text-capitalize" id="departemen" name="departemen" />
+                </div>
+                <div class="col-sm-6">
+                    <label>Nama Pengawas</label>
+                    <input type="text" class="form-control text-capitalize" id="pengawas" name="pengawas" />
+                </div>
+            </div>
+
+            <div class="row mb-12 non_hantaran_listrik">
+                <div class="col-sm-6">
+                    <label>Kontraktor Pelaksana</label>
+                    <input type="text" class="form-control text-capitalize" Id="kontraktor" name="kontraktor" />
+                </div>
+                <div class="col-sm-6">
+                    <label>Nama PJO</label>
+                    <input type="text" class="form-control text-capitalize" Id="pjo" name="pjo" />
+                </div>
+            </div>
+
+            <div class="row mb-12">
+                <div class="col-sm-3">
+                    <label>Tanggal Penerbitan</label>
+                    <input type="date" class="form-control" Id="tanggal_terbit" name="tanggal_terbit" />
+                </div>
+                <div class="col-sm-3">
+                    <label>Jam Penerbitan</label>
+                    <input type="time" class="form-control" Id="jam_terbit" name="jam_terbit" />
+                </div>
+                <div class="col-sm-3">
+                    <label>Lamanya Pekerjaan Mulai</label>
+                    <input type="datetime-local" class="form-control" id="mulai" name="mulai" />
+                </div>
+                <div class="col-sm-3">
+                    <label>Selesai</label>
+                    <input type="datetime-local" class="form-control" id="selesai" name="selesai" />
+                </div>
+            </div>
+
+            <div class="row mb-12">
+                <div class="col-sm-12">
+                    <label>Lokasi Pekerjaan yang tepat</label>
+                    <input type="text" class="form-control text-capitalize" id="lokasi" name="lokasi" />
+                </div>
+            </div>
+
+            <div class="row mb-12">
+                <div class="col-sm-12">
+                    <label>Deskripsi Tugas Yang Ingin/Harus Dikerjakan</label>
+                    <textarea class="form-control text-capitalize" id="deskripsi" name="deskripsi"></textarea>
+                </div>
+            </div>
+
+            <div class="row mb-12">
+                <div class="col-sm-12">
+                    <label>Nama Orang Yang Diberikan Izin Ini</label>
+                    <input type="text" class="form-control text-capitalize" id="nama_izin" name="nama_izin" />
+                </div>
+            </div>
+
+            <div class="row mb-12">
+                <div class="col-sm-12">
+                    <label>Peralatan khusus yang diperlukan</label>
+                    <input type="text" class="form-control text-capitalize" id="peralatan" name="peralatan" />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-12">
+                    <label>Bahaya Utama yang berhubungan dengan tugas</label>
+                    <textarea class="form-control text-capitalize" id="bahaya" name="bahaya"></textarea>
+                </div>
+            </div>
+        </fieldset>
+        
+        <fieldset class="shadow-4 border mt-4 px-24 py-20">
+            <h6 class="bg-dark-success-gradient text-white px-12 py-8 my-8">Persyaratan Sebelum Melakukan Pekerjaan</h6>
+            <table id="persayaratan_pekerjaan" class="table table-bordered">
+                <thead class="table-success">
+                    <tr>
+                        <th>No</th>
+                        <th>Item Yang Diperiksa</th>
+                        <th class="text-center position-relative">Dilakukan - Ya</th>
+                        <th class="text-center position-relative">Dilakukan - Tidak</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                @* <tbody>
+                    @for (int i = 0; i < listQuestions!.Count; i++)
+                    {
+                        <tr>
+                            <td>@(i + 1)</td>
+                            <td>@listQuestions[i]</td>
+                            <td class="text-center">
+                                <input type="radio" name="item_@i" value="ya">
+                            </td>
+                            <td class="text-center">
+                                <input type="radio" name="item_@i" value="tidak">
+                            </td>
+                            <td>
+                                <input type="text" class="form-control" name="keterangan_@i">
+                            </td>
+                        </tr>
+                    }
+                </tbody> *@
+            </table>
+
+        </fieldset>
+        @* <button type="submit" class="btn btn-primary">Submit</button> *@
+    </form>
+</div>
