@@ -1,0 +1,808 @@
+﻿using CoreApp.DBContext;
+using CoreApp.DTO;
+using CoreApp.Models;
+using CoreApp.DTO;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using System;
+using Newtonsoft.Json;
+using System.Collections.Generic;
+
+namespace ApiMyMine.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class SimperController : ControllerBase
+    {
+        private readonly AppDbContext _dbcontext;
+        private IConfiguration _config;
+        private readonly ILogger<SimperController> _logger;
+
+        public SimperController(AppDbContext context, IConfiguration configuration, ILogger<SimperController> logger)
+        {
+            _dbcontext = context;
+            _config = configuration;
+            _logger = logger;
+        }
+
+        [Authorize]
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<Simper>>> Gets()
+        {
+            return Ok(new { Status = StatusCodes.Status200OK, Message = "Success", Data = await _dbcontext.Simpers.ToListAsync() });
+        }
+
+        [Authorize]
+        [HttpGet("gets/page")]
+        public async Task<ActionResult<IEnumerable<Simper>>> Gets([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
+        {
+            if (pageNumber <= 0 || pageSize <= 0)
+            {
+                return BadRequest("Page number and page size must be greater than 0.");
+            }
+
+            var totalSimper = await _dbcontext.Simpers.CountAsync();
+            var simpers = await _dbcontext.Simpers
+                .Skip((pageNumber - 1) * pageSize) 
+                .Take(pageSize) 
+                .ToListAsync();
+
+            var response = new
+            {
+                TotalLocation = totalSimper,
+                TotalPages = (int)Math.Ceiling(totalSimper / (double)pageSize),
+                CurrentPage = pageNumber,
+                PageSize = pageSize,
+                Data = simpers
+            };
+
+            return Ok(new { Status = StatusCodes.Status200OK, Message = "Success", Data = response });
+        }
+
+        [Authorize]
+        [HttpGet("{id}")]
+        public async Task<ActionResult<Simper>> Get(int id)
+        {
+            var simper = await _dbcontext.Simpers.FindAsync(id);
+
+            if (simper == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(new { Status = StatusCodes.Status200OK, Message = "Success", Data = simper });
+        }
+
+        [HttpGet("file/bySimper/{simperId}/{documentName}")]
+        public async Task<IActionResult> GetFileBySimper(string simperId, string documentName)
+        {
+            try
+            {
+                // Cari data di database berdasarkan SimperId dan DocumentName
+                var simperDoc = await _dbcontext.SimperDocs
+                    .FirstOrDefaultAsync(s => s.SimperId == simperId && s.DocumentName == documentName);
+
+                if (simperDoc == null)
+                {
+                    return NotFound(new { Status = StatusCodes.Status404NotFound, Message = "Document not found." });
+                }
+
+                // Ambil FilePath dari database
+                string fullFilePath = simperDoc.FilePath;
+
+                // Pastikan hanya mengambil nama file tanpa akses path berbahaya
+                string sanitizedFilename = Path.GetFileName(fullFilePath);
+
+                // Pastikan file benar-benar ada
+                if (!System.IO.File.Exists(fullFilePath))
+                {
+                    return NotFound(new { Status = StatusCodes.Status404NotFound, Message = "File not found in storage." });
+                }
+
+                // Baca file secara async
+                var fileBytes = await System.IO.File.ReadAllBytesAsync(fullFilePath);
+
+                // Tentukan Content-Type berdasarkan ekstensi file
+                var fileExtension = Path.GetExtension(sanitizedFilename).ToLowerInvariant();
+                string contentType = fileExtension switch
+                {
+                    ".jpg" or ".jpeg" => "image/jpeg",
+                    ".png" => "image/png",
+                    ".gif" => "image/gif",
+                    ".pdf" => "application/pdf",
+                    ".doc" or ".docx" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    ".txt" => "text/plain",
+                    _ => "application/octet-stream"
+                };
+
+                // Kembalikan file dengan nama yang sesuai
+                return File(fileBytes, contentType, sanitizedFilename);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Status = StatusCodes.Status500InternalServerError, Message = ex.Message });
+            }
+        }
+
+        [Authorize]
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] SimperCreateDto request)
+        {
+            if (request == null)
+            {
+                return BadRequest("Data pengajuan harus diisi.");
+            }
+
+            var session = string.IsNullOrWhiteSpace(request.Session)
+                ? null
+                : JsonConvert.DeserializeObject<UserSession>(request.Session);
+            if (session?.Users == null)
+            {
+                return Unauthorized("Session tidak valid.");
+            }
+
+            var companyId = session.ActiveCompanyId ?? session.Users.CompanyId ?? 0;
+            var department = session.ActiveDepartmentId ?? session.Users.DepartmentId;
+            var createdBy = session.Users.EmployeeId ?? "SYSTEM";
+
+            using var tran = await _dbcontext.Database.BeginTransactionAsync();
+            try
+            {
+                var reqId = await GenerateReqIdAsync(request.JenisSimper);
+
+                var simper = new Simper
+                {
+                    Id = Guid.NewGuid().ToString(),
+                    PermitId = request.PermitId,
+                    Tanggal = request.Tanggal ?? DateTime.UtcNow,
+                    Nomor = request.Nomor,
+                    Status = request.Status,
+                    MasaBerlaku = request.MasaBerlaku,
+                    Kacamata = request.Kacamata,
+                    EmployeeId = session.Users.EmployeeId,
+                    CompanyId = companyId,
+                    Departemen = session.Users.Department,
+                    ReqId = reqId,
+                    JenisSimper = request.JenisSimper,
+                    CreatedBy = createdBy,
+                    CreatedAt = DateTime.UtcNow
+                };
+
+                _dbcontext.Simpers.Add(simper);
+                await _dbcontext.SaveChangesAsync();
+
+                var unitRecords = request.Units.Select(unit => new SimperUnit
+                {
+                    SimperId = simper.Id,
+                    ReqId = reqId,
+                    Kendaraan = unit.Kendaraan,
+                    jenis_simper = unit.JenisSimper,
+                    JamMin = unit.JamMin,
+                    JamAktual = unit.JamAktual,
+                    Akses = unit.Akses,
+                    CreatedBy = createdBy,
+                    CreatedAt = DateTime.UtcNow
+                });
+
+                await _dbcontext.SimperUnit.AddRangeAsync(unitRecords);
+
+                var docRecords = request.Documents.Select(doc => new SimperDoc
+                {
+                    SimperId = simper.Id,
+                    FileType = doc.FileType,
+                    DocumentName = doc.DocumentName,
+                    Filename = doc.FileName,
+                    FilePath = doc.FilePath,
+                    Module = string.IsNullOrEmpty(doc.Module) ? "SIMPER" : doc.Module.ToUpper(),
+                    CreatedBy = long.TryParse(session.Users.EmployeeId ?? "0", out var creator) ? creator : (long?)null,
+                    CreatedAt = DateTime.UtcNow
+                });
+
+                await _dbcontext.SimperDocs.AddRangeAsync(docRecords);
+
+                var workflow = await _dbcontext.Workflows
+                    .Where(w => w.ModuleId == Module.SIMPER)
+                    .OrderBy(w => w.Level)
+                    .FirstOrDefaultAsync();
+
+                var requestApproval = new RequestApproval
+                {
+                    ReqId = reqId,
+                    Nomor = request.Nomor,
+                    ReqTime = DateTime.UtcNow,
+                    Module = Module.GetName(Module.SIMPER),
+                    WorkflowId = workflow?.Id,
+                    EmployeeId = session.Users.EmployeeId,
+                    LevelApproval = workflow?.Level ?? 1,
+                    RequestStatus = StatusApproval.DRAFT,
+                    StatusApproval = StatusApproval.DRAFT,
+                    ActionBy = createdBy,
+                    ActionByName = session.Users.FullName,
+                    ActionTime = DateTime.UtcNow,
+                    CreatedCompanyId = companyId,
+                    CreatedDepartmentId = department,
+                    ReqRoleId = session.ActiveRoleId ?? session.Users.RoleId
+                };
+
+                await _dbcontext.RequestApprovals.AddAsync(requestApproval);
+                await _dbcontext.SaveChangesAsync();
+
+                await tran.CommitAsync();
+                return Ok(new { Status = StatusCodes.Status201Created, Message = "Pengajuan Simper berhasil disimpan.", Data = simper.Id, ReqId = reqId });
+            }
+            catch (Exception ex)
+            {
+                await tran.RollbackAsync();
+                return BadRequest(new { Status = StatusCodes.Status400BadRequest, Message = ex.Message });
+            }
+        }
+
+        [Authorize]
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] Simper request)
+        {
+            var simper = await _dbcontext.Simpers.FindAsync(id);
+            if (simper == null)
+            {
+                return NotFound();
+            }
+
+            simper.Tanggal = request.Tanggal;
+            simper.Nomor = request.Nomor;
+            simper.Status = request.Status;
+            simper.EmployeeId = request.EmployeeId;
+            simper.CompanyId = request.CompanyId;
+            simper.Kacamata = request.Kacamata;
+            simper.MasaBerlaku = request.MasaBerlaku;
+            simper.PermitId = request.PermitId;
+            simper.Departemen = request.Departemen;
+            simper.UpdatedBy = request.UpdatedBy;
+            simper.UpdatedAt = DateTime.UtcNow;
+
+            _dbcontext.Entry(simper).State = EntityState.Modified;
+            await _dbcontext.SaveChangesAsync();
+
+            return Ok(new { Status = StatusCodes.Status200OK, Message = "Success", Data = simper });
+        }
+
+        [HttpDelete("simper/{id}")]
+        public async Task<IActionResult> Delete(string id)
+        {
+            var simper = await _dbcontext.Simpers.FirstOrDefaultAsync(s => s.Id == id);
+            if (simper == null)
+            {
+                return NotFound();
+            }
+
+            _dbcontext.Simpers.Remove(simper);
+            await _dbcontext.SaveChangesAsync();
+
+            return Ok(new { Status = StatusCodes.Status200OK, Message = "Success", Data = simper });
+        }
+
+
+
+        [Authorize]
+        [HttpDelete("simper-unit/{id}")]
+        public async Task<IActionResult> DeleteUnit(string id)
+        {
+            var simperUnits = await _dbcontext.SimperUnit.Where(s => s.SimperId == id).ToListAsync();
+            if (simperUnits.Any())
+            {
+                _dbcontext.SimperUnit.RemoveRange(simperUnits); // Menghapus semua data yang sesuai
+                await _dbcontext.SaveChangesAsync(); // Simpan perubahan setelah menghapus
+            }
+
+            return Ok(new { Status = StatusCodes.Status200OK, Message = "Success", Data = simperUnits });
+        }
+
+        private async Task<string> GenerateReqIdAsync(string jenisSimper)
+        {
+            var module = Module.SIMPER;
+            var tipe = string.IsNullOrEmpty(jenisSimper)
+                ? TipePengajuan.BARU
+                : TipePengajuan.GetValue(jenisSimper.ToUpper());
+
+            if (tipe == "Unknown")
+            {
+                tipe = TipePengajuan.BARU;
+            }
+
+            var year = DateTime.Now.Year.ToString().Substring(2);
+            var month = DateTime.Now.Month.ToString("D2");
+            var prefix = $"{module}{tipe}{year}{month}";
+
+            var lastReqId = await _dbcontext.Simpers
+                .Where(s => s.ReqId != null && s.ReqId.StartsWith(prefix))
+                .OrderByDescending(s => s.CreatedAt)
+                .Select(s => s.ReqId)
+                .FirstOrDefaultAsync();
+
+            var nextSuffix = "0001";
+            if (!string.IsNullOrEmpty(lastReqId) && lastReqId.Length >= prefix.Length + 4)
+            {
+                var lastNumber = lastReqId[^4..];
+                if (int.TryParse(lastNumber, out var numeric))
+                {
+                    nextSuffix = (numeric + 1).ToString("D4");
+                }
+            }
+
+            return $"{prefix}{nextSuffix}";
+        }
+
+
+
+        [Authorize]
+        [HttpGet("simper-karyawan")]
+        public async Task<ActionResult> GetSimperWithPermit([FromQuery] PagingData pagingData)
+        {
+            try
+            {
+                var result = await (from simper in _dbcontext.Simpers
+                                    join permit in _dbcontext.Permits
+                                    on simper.PermitId equals permit.Id into permitGroup
+                                    from permit in permitGroup.DefaultIfEmpty()
+                                    where simper.Departemen == pagingData.Department
+                                    select new SimperJoin
+                                    {
+                                        Id = simper.Id,
+                                        Nomor = simper.Nomor,
+                                        Tanggal = simper.Tanggal,
+                                        Nik = permit.Nik,
+                                        Status = simper.Status,
+                                        Perusahaan = permit.Perusahaan,
+                                        Departemen = permit.Departemen,
+                                        Nama = permit.Nama,
+                                        PermitId = permit.Id,
+                                    }).ToListAsync();
+
+                return Ok(new { Status = StatusCodes.Status200OK, Message = "Success", Data = result });
+            }
+            catch (Exception ex)
+            {
+                // Logging error untuk mengetahui field mana yang bermasalah
+                var errorMessage = $"Error: {ex.Message} \n StackTrace: {ex.StackTrace}";
+                Console.WriteLine(errorMessage); // Bisa diganti dengan logger seperti Serilog atau NLog
+
+                return BadRequest(new { Status = StatusCodes.Status400BadRequest, Message = "Error occurred", ErrorDetail = ex.Message });
+            }
+        }
+
+
+        [Authorize]
+        [HttpGet("simper-unit/{id}")]
+        public async Task<ActionResult> GetSimperUnit(string id)
+        {
+            /*var query = from simper in _dbcontext.Simpers
+                        join simperUnit in _dbcontext.SimperUnit
+                        on simper.Id equals simperUnit.SimperId into simperGroup
+                        from unit in simperGroup.DefaultIfEmpty()
+                        where simper.Id == id 
+                        select new
+                        {
+                            Id = simper.Id,
+                            PermitId = simper.PermitId,
+                            Tanggal = simper.Tanggal,
+                            Nomor = simper.Nomor,
+                            Status = simper.Status,
+                            MasaBerlaku = simper.MasaBerlaku,
+                            Kacamata = simper.Kacamata,
+                            EmployeeId = simper.EmployeeId,
+                            RefId = simper.RefId,
+                            CompanyId = simper.CompanyId,
+                            Kendaraan = unit != null ? unit.Kendaraan : null,
+                            JenisSimper = unit != null ? unit.jenis_simper : null,
+                            JamMin = unit != null ? unit.JamMin : (int?)null,
+                            JamAktual = unit != null ? unit.JamAktual : (int?)null,
+                            Akses = unit != null ? unit.Akses : null
+                        };*/
+            var query = from s in _dbcontext.Simpers
+                        join su in _dbcontext.SimperUnit on s.Id equals su.SimperId
+                        where s.Id == id
+                        select new
+                        {
+                            Id = s.Id,
+                            PermitId = s.PermitId,
+                            Tanggal = s.Tanggal,
+                            Nomor = s.Nomor,
+                            Status = s.Status,
+                            MasaBerlaku = s.MasaBerlaku,
+                            Kacamata = s.Kacamata,
+                            EmployeeId = s.EmployeeId,
+                            RefId = s.RefId,
+                            ReqId = su.ReqId,
+                            CompanyId = s.CompanyId,
+                            Kendaraan = su != null ? su.Kendaraan : null,
+                            JenisSimper = su != null ? su.jenis_simper : null,
+                            JamMin = su != null ? su.JamMin : (int?)null,
+                            JamAktual = su != null ? su.JamAktual : (int?)null,
+                            Akses = su != null ? su.Akses : null
+                        };
+
+            var result = await query.ToListAsync();
+
+            return Ok(new { Status = StatusCodes.Status200OK, Message = "Success", Data = result });
+        }
+
+        [Authorize]
+        [HttpGet("pengajuan")]
+        public async Task<IActionResult> GetPengajuan([FromQuery] PagingData pagingData)
+        {
+            var session = string.IsNullOrWhiteSpace(pagingData.Session)
+                ? null
+                : JsonConvert.DeserializeObject<UserSession>(pagingData.Session);
+            var companyId = pagingData.CreatedCompanyId ?? session?.ActiveCompanyId ?? session?.Users?.CompanyId;
+            var departmentId = pagingData.CreatedDepartmentId ?? session?.ActiveDepartmentId ?? session?.Users?.DepartmentId;
+
+            var query = _dbcontext.VwPengajuanSimpers.AsQueryable();
+            if (companyId.HasValue)
+            {
+                query = query.Where(x => x.CompanyId == companyId.Value);
+            }
+            if (!string.IsNullOrEmpty(pagingData.Department))
+            {
+                query = query.Where(x => x.Departemen == pagingData.Department);
+            }
+
+            var items = await query
+                .OrderByDescending(x => x.Tanggal)
+                .Take(pagingData.PageSize > 0 ? pagingData.PageSize : 50)
+                .ToListAsync();
+
+            var reqIds = items
+                .Select(x => x.ReqId)
+                .Where(id => !string.IsNullOrEmpty(id))
+                .Distinct()
+                .ToList();
+
+            var timelineRecords = await (from ra in _dbcontext.RequestApprovals
+                                         join wf in _dbcontext.Workflows on ra.WorkflowId equals wf.Id into wfGroup
+                                         from wf in wfGroup.DefaultIfEmpty()
+                                         where reqIds.Contains(ra.ReqId)
+                                         orderby ra.LevelApproval
+                                         select new SimperTimelineDto
+                                         {
+                                             ReqId = ra.ReqId,
+                                             Level = ra.LevelApproval,
+                                             Status = ra.StatusApproval ?? ra.RequestStatus,
+                                             ActionBy = ra.ActionBy,
+                                             ActionByName = ra.ActionByName,
+                                             ActionTime = ra.ActionTime,
+                                             Notes = ra.Notes,
+                                             WorkflowName = wf.WorkflowName
+                                         }).ToListAsync();
+
+            var timelineLookup = timelineRecords
+                .GroupBy(t => t.ReqId ?? string.Empty)
+                .ToDictionary(g => g.Key, g => g.ToList());
+
+            var result = items.Select(item =>
+            {
+                var dto = new PengajuanSimperDto
+                {
+                    Id = item.Id,
+                    ReqId = item.ReqId,
+                    PermitId = item.PermitId,
+                    Nomor = item.Nomor,
+                    Tanggal = item.Tanggal,
+                    Status = item.Status,
+                    JenisSimper = item.JenisSimper,
+                    Departemen = item.Departemen,
+                    Kendaraan = item.Kendaraan,
+                    Akses = item.Akses,
+                    CurrentLevel = item.CurrentLevel,
+                    CurrentStatus = item.CurrentStatus,
+                    IsRejected = item.IsRejected,
+                    LastActionBy = item.LastActionBy,
+                    LastActionByName = item.LastActionByName,
+                    LastActionTime = item.LastActionTime,
+                    LastActionNotes = item.LastActionNotes,
+                    WorkflowName = item.WorkflowName,
+                    NotificationTime = item.NotificationTime,
+                    NotificationTitle = item.NotificationTitle,
+                    NotificationDescription = item.NotificationDescription,
+                    Timeline = timelineLookup.TryGetValue(item.ReqId ?? string.Empty, out var list) ? list : new List<SimperTimelineDto>()
+                };
+                return dto;
+            }).ToList();
+
+            var summary = new
+            {
+                total = result.Count,
+                pending = result.Count(r => string.Equals(r.CurrentStatus, "pending", StringComparison.OrdinalIgnoreCase)),
+                approved = result.Count(r => string.Equals(r.CurrentStatus, "approved", StringComparison.OrdinalIgnoreCase)),
+                rejected = result.Count(r => r.IsRejected == true)
+            };
+
+            return Ok(new
+            {
+                Status = StatusCodes.Status200OK,
+                Message = "Success",
+                Summary = summary,
+                Data = result
+            });
+        }
+
+
+
+        [Authorize]
+        [HttpPost("simper-unit")]
+        public async Task<ActionResult<Simper>> Create([FromBody] SimperUnit request)
+        {
+            try
+            {
+                // save to request approval as draft
+                string reqId = "";
+                string module = CoreApp.Models.Module.SIMPER;
+                string tipe = CoreApp.Models.TipePengajuan.GetValue(request.jenis_simper!.ToUpper());
+                string find = $"{module}{tipe}{DateTime.Now.Year.ToString().Substring(2)}{DateTime.Now.Month.ToString("D2")}";
+                // mengambil nomor terakhir
+                var cariNomor = _dbcontext.Simpers.Where(o => o.ReqId!.Contains(find)).OrderByDescending(f => f.Id).FirstOrDefaultAsync().Result;
+                if (cariNomor == null)
+                {
+                    reqId = $"{module}{tipe}{DateTime.Now.Year.ToString().Substring(2)}{DateTime.Now.Month.ToString("D2")}0001";
+                }
+                else
+                {
+                    int no = int.Parse(cariNomor.ReqId!.Substring(cariNomor.ReqId.ToString().Length - 4)) + 1;
+                    reqId = $"{module}{tipe}{DateTime.Now.Year.ToString().Substring(2)}{DateTime.Now.Month.ToString("D2")}{no.ToString("D4")}"; ;
+                }
+
+                var simper = await _dbcontext.Simpers.Where(o => o.Id == request.SimperId).FirstOrDefaultAsync();
+                if (simper != null) { 
+                    simper.ReqId = reqId;
+
+                    _dbcontext.Entry(simper).State = EntityState.Modified;
+                    await _dbcontext.SaveChangesAsync();
+                }
+
+                var wf = await _dbcontext.Workflows.Where(o => o.ModuleId == CoreApp.Models.Module.SIMPER).OrderBy(o => o.Level).FirstOrDefaultAsync();
+                var result = new RequestApproval
+                {
+                    ReqId = reqId,
+                    WorkflowId = wf!.Id,
+                    RequestStatus = StatusApproval.DRAFT,
+                    Module = CoreApp.Models.Module.GetName(Module.SIMPER),
+                    EmployeeId = request.EmployeeId,
+                    LevelApproval = wf.Level ?? 0,
+                    IsCurrentDocument = true,
+                    Nomor = request.Nomor,
+                    ActionBy = request.CreatedBy,
+                    ActionTime = DateTime.Now,
+                    ReqTime = DateTime.Now,
+                };
+
+                _dbcontext.RequestApprovals.Add(result);
+                await _dbcontext.SaveChangesAsync();
+                // ======================================= //
+
+                request.ReqId = reqId;
+                _dbcontext.SimperUnit.Add(request);
+                await _dbcontext.SaveChangesAsync();
+
+                var res = CreatedAtAction(nameof(Get), new { id = request.Id }, request);
+                return simper!;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return BadRequest(ex.Message);
+            }
+        }
+
+
+        [Authorize]
+        [HttpPost("Dokumen")]
+        public async Task<ActionResult<SimperDoc>> ReceiveDokumen([FromBody] SimperDoc simperDoc)
+        {
+            if (simperDoc == null)
+            {
+                return BadRequest(new { Status = StatusCodes.Status400BadRequest, Message = "Data tidak boleh kosong" });
+            }
+
+            try
+            {
+                _dbcontext.SimperDocs.Add(simperDoc);
+                await _dbcontext.SaveChangesAsync();
+
+                return Ok(new { Status = StatusCodes.Status200OK, Message = "Data berhasil diterima", Data = simperDoc });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { Status = StatusCodes.Status500InternalServerError, Message = ex.Message });
+            }
+        }
+
+        [Authorize]
+        [HttpGet("view")]
+        public async Task<IActionResult> GetView([FromQuery] string? session, [FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 15, [FromQuery] string? search = null)
+        {
+            if (string.IsNullOrWhiteSpace(session))
+            {
+                return BadRequest("Session diperlukan");
+            }
+
+            var userSession = JsonConvert.DeserializeObject<UserSession>(session);
+            if (userSession?.Users == null)
+            {
+                return Unauthorized();
+            }
+
+            var query = _dbcontext.VwMSimpers.AsQueryable();
+            if (userSession.ActiveCompanyId.HasValue)
+            {
+                query = query.Where(q => q.CompanyId == userSession.ActiveCompanyId.Value);
+            }
+
+            if (!string.IsNullOrWhiteSpace(userSession.Users.Department))
+            {
+                query = query.Where(q => q.Departemen == userSession.Users.Department);
+            }
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                var lower = search.ToLower();
+                query = query.Where(q =>
+                    (q.Nomor ?? string.Empty).ToLower().Contains(lower) ||
+                    (q.EmployeeId ?? string.Empty).ToLower().Contains(lower) ||
+                    (q.Status ?? string.Empty).ToLower().Contains(lower));
+            }
+
+            var total = await query.CountAsync();
+            var data = await query
+                .OrderByDescending(q => q.ReqTime)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            return Ok(new
+            {
+                Status = StatusCodes.Status200OK,
+                Message = "Success",
+                Data = new
+                {
+                    TotalRecords = total,
+                    PageNumber = pageNumber,
+                    PageSize = pageSize,
+                    Items = data
+                }
+            });
+        }
+
+        [Authorize]
+        [HttpGet("pending")]
+        public async Task<IActionResult> GetPending([FromQuery] SimperPendingRequest request)
+        {
+            if (request == null || string.IsNullOrWhiteSpace(request.Session))
+            {
+                return BadRequest("Session diperlukan");
+            }
+
+            var userSession = JsonConvert.DeserializeObject<UserSession>(request.Session);
+            if (userSession?.Users == null)
+            {
+                return Unauthorized();
+            }
+
+            var companyId = userSession.ActiveCompanyId ?? userSession.Users.CompanyId;
+            var departmentName = !string.IsNullOrWhiteSpace(userSession.Users.Department)
+                ? userSession.Users.Department
+                : null;
+
+            _logger.LogInformation("Pending SIMPER search started. term={term} status={status} user={user} company={company} department={department}",
+                request.Term, request.Status, userSession.Users.Email ?? userSession.Users.EmployeeId, companyId, departmentName);
+
+            var query = _dbcontext.VwReportApprovals.AsQueryable();
+            if (companyId.HasValue)
+            {
+                query = query.Where(q => q.CreatedCompanyId == companyId.Value);
+            }
+
+            if (!string.IsNullOrWhiteSpace(departmentName))
+            {
+                query = query.Where(q => q.Departemen == departmentName);
+            }
+
+            query = query.Where(q => q.Pengajuan == "SIMPER");
+
+            var allowedRoleIds = new List<int?>();
+            if (userSession.ActiveRoleId.HasValue)
+            {
+                allowedRoleIds.Add(userSession.ActiveRoleId);
+            }
+            if (userSession.Roles != null)
+            {
+                allowedRoleIds.AddRange(userSession.Roles.Where(r => r.RoleId.HasValue).Select(r => r.RoleId));
+            }
+
+            var normalizedRoleIds = allowedRoleIds
+                .Where(id => id.HasValue)
+                .Select(id => id!.Value)
+                .Distinct()
+                .ToList();
+
+            if (normalizedRoleIds.Any())
+            {
+                query = query.Where(q => q.ReqRoleId.HasValue && normalizedRoleIds.Contains(q.ReqRoleId.Value));
+            }
+            else
+            {
+                _logger.LogWarning("Pending SIMPER search does not have any applicable role IDs for user {userId}", userSession.Users.Id);
+            }
+
+            if (!string.IsNullOrWhiteSpace(request.Status))
+            {
+                query = query.Where(q => q.ReqStatus == request.Status);
+            }
+
+            if (!string.IsNullOrWhiteSpace(request.Term))
+            {
+                var lowerTerm = request.Term.Trim().ToLower();
+                query = query.Where(q =>
+                    ((q.NIK ?? string.Empty).ToLower().Contains(lowerTerm)) ||
+                    ((q.Nama ?? string.Empty).ToLower().Contains(lowerTerm)));
+            }
+
+            var pageNumber = request.PageNumber <= 0 ? 1 : request.PageNumber;
+            var pageSize = request.PageSize <= 0 ? 15 : Math.Min(request.PageSize, 100);
+
+            var totalRecords = await query.CountAsync();
+            var items = await query
+                .OrderByDescending(q => q.ReqTime)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .Select(q => new SimperPendingItemDto
+                {
+                    Id = q.Id,
+                    ReqId = q.ReqId,
+                    Nomor = q.Nomor,
+                    NIK = q.NIK,
+                    Nama = q.Nama,
+                    Perusahaan = q.Perusahaan,
+                    Departemen = q.Departemen,
+                    ReqStatus = q.ReqStatus,
+                    ReqTime = q.ReqTime,
+                    LevelApproval = q.LevelApproval,
+                    Notes = q.Notes,
+                    ActionByName = q.ActionByName
+                })
+                .ToListAsync();
+
+            _logger.LogInformation("Pending SIMPER results count={count} for term={term}", items.Count, request.Term);
+
+            return Ok(new
+            {
+                Status = StatusCodes.Status200OK,
+                Message = "Success",
+                Data = new
+                {
+                    TotalRecords = totalRecords,
+                    PageNumber = pageNumber,
+                    PageSize = pageSize,
+                    Items = items
+                }
+            });
+        }
+
+        [Authorize]
+        [HttpGet("approval-flow")]
+        public async Task<IActionResult> GetApprovalFlow([FromQuery] string reqId)
+        {
+            if (string.IsNullOrWhiteSpace(reqId))
+            {
+                return BadRequest("ReqId harus diisi");
+            }
+
+            var flow = await _dbcontext.VwRSimperApprovalFlows
+                .Where(x => x.ReqId == reqId)
+                .OrderBy(x => x.WorkflowLevel)
+                .ToListAsync();
+
+            return Ok(new { Status = StatusCodes.Status200OK, Message = "Success", Data = flow });
+        }
+    }
+    }

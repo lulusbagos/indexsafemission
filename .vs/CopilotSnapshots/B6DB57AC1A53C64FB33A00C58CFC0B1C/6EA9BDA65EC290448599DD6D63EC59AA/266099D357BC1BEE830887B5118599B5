@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["title"] = "Simper";
+    ViewData["subTitle"] = "Create";
+}
+<style>
+    .select2 {
+        width: 100% !important;
+    }
+</style>
+
+<div class="card mb-3">
+    <div class="card-header fw-bold text-dark" style="border-bottom: 3px solid red;">
+        <b style="color:blue">Simper</b> bisa diajukan setelah <strong style="color:blue">MinePermit</strong> selesai.
+    </div>
+</div>
+<div class="card p-0 overflow-hidden position-relative radius-12 h-100">
+    <div class="card-header pt-16 px-24 bg-base border border-end-0 border-start-0 border-top-0 pb-0 d-flex align-items-center flex-wrap justify-content-between">
+        <ul class="nav border-gradient-tab nav-pills mb-20 d-inline-flex mt-16" id="pills-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link px-16 py-10 active" id="pills-personaldata-tab" data-bs-toggle="pill" data-bs-target="#pills-personaldata" type="button" role="tab" aria-controls="pills-personaldata" aria-selected="true">
+                    Personal Data
+                </button>
+            </li>
+        </ul>
+        <div class="d-flex gap-3">
+            <button id="btn_send_request" type="button" class="btn btn-sm btn-success-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="onSendRequest()">
+                <iconify-icon icon="mynaui:send" class="text-xl"></iconify-icon> Kirim Pengajuan
+            </button>
+            <div id="div_status_action" class="d-flex gap-3 d-none"></div>
+            <button type="button" class="btn btn-sm btn-outline-secondary-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="window.location.href='/Simper#index'">
+                <iconify-icon icon="lineicons:arrow-left" class="text-xl"></iconify-icon> Kembali
+            </button>
+        </div>
+    </div>
+    <div class="card-body p-24 pt-10">
+        <div class="tab-content p-24" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-personaldata" role="tabpanel" aria-labelledby="pills-personaldata-tab" tabindex="0">
+                <div>
+                    <partial name="~/Views/Simper/PersonalData.cshtml" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/app/js/simper.js"></script>
+    <script src="~/app/js/simper-personaldata.js"></script>
+}

@@ -1,0 +1,287 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v8.0
+build_property.RootNamespace = MyMine
+build_property.RootNamespace = MyMine
+build_property.ProjectDir = D:\4. PROJECT\2. Web\indexsafe-2.0-new\MyMine\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\4. PROJECT\2. Web\indexsafe-2.0-new\MyMine
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/AccidentManagement/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjaWRlbnRNYW5hZ2VtZW50XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Auth/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Auth/Loginold.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxMb2dpbm9sZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Auth/Login_.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxMb2dpbl8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Commissioning/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tbWlzc2lvbmluZ1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Commissioning/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tbWlzc2lvbmluZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Commissioning/_Attachment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tbWlzc2lvbmluZ1xfQXR0YWNobWVudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Commissioning/_Information.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tbWlzc2lvbmluZ1xfSW5mb3JtYXRpb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Company/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Dashboard/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/DocumentManagement/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9jdW1lbnRNYW5hZ2VtZW50XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Employee/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wbG95ZWVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Equipment/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXF1aXBtZW50XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Induction/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5kdWN0aW9uXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/IndustrialHygiene/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5kdXN0cmlhbEh5Z2llbmVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/InternalAudit/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW50ZXJuYWxBdWRpdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Location/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9jYXRpb25cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/LogbookWaste/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9nYm9va1dhc3RlXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Material/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWF0ZXJpYWxcaW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/MinePermit/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWluZVBlcm1pdFxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/MinePermit/CreateOther.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWluZVBlcm1pdFxDcmVhdGVPdGhlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/MinePermit/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWluZVBlcm1pdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/MinePermit/_Attachment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWluZVBlcm1pdFxfQXR0YWNobWVudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/MinePermit/_Identitas.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWluZVBlcm1pdFxfSWRlbnRpdGFzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/MinePermit/_Personal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWluZVBlcm1pdFxfUGVyc29uYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/MinePermit/_Perusahaan.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWluZVBlcm1pdFxfUGVydXNhaGFhbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Mobilisasi/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9iaWxpc2FzaVxpbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/PermitToWork/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGVybWl0VG9Xb3JrXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/ReportApproval/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwb3J0QXBwcm92YWxcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/RequestApproval/Detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVxdWVzdEFwcHJvdmFsXERldGFpbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/RequestApproval/DetailCommissioning.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVxdWVzdEFwcHJvdmFsXERldGFpbENvbW1pc3Npb25pbmcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/RequestApproval/DetailSpecialPermit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVxdWVzdEFwcHJvdmFsXERldGFpbFNwZWNpYWxQZXJtaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/RequestApproval/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVxdWVzdEFwcHJvdmFsXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/RiskManagement/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmlza01hbmFnZW1lbnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Roles/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUm9sZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/ScanQR/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2NhblFSXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Shared/Partials/_Breadcrumb.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9CcmVhZGNydW1iLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Shared/Partials/_Footer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9Gb290ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Shared/Partials/_Head.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9IZWFkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Shared/Partials/_Modal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9Nb2RhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Shared/Partials/_Navbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9OYXZiYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Shared/Partials/_Scripts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9TY3JpcHRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Shared/Partials/_Sidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9TaWRlYmFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Shared/_Layout2.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Shared/_Layout2_.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQyXy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Simper/Approval.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltcGVyXEFwcHJvdmFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Simper/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltcGVyXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Simper/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltcGVyXGluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Simper/PersonalData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltcGVyXFBlcnNvbmFsRGF0YS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/SpecialPermit/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3BlY2lhbFBlcm1pdFxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/SpecialPermit/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3BlY2lhbFBlcm1pdFxpbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/SpecialPermit/_Attachment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3BlY2lhbFBlcm1pdFxfQXR0YWNobWVudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/SpecialPermit/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3BlY2lhbFBlcm1pdFxfRm9ybS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Unit/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVW5pdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Users/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlcnNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/ViolationRegister/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmlvbGF0aW9uUmVnaXN0ZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Workflow/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV29ya2Zsb3dcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/4. PROJECT/2. Web/indexsafe-2.0-new/MyMine/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-4tcshfktgp

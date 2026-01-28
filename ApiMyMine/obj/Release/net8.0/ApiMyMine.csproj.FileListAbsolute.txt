@@ -1,0 +1,349 @@
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\CoreApp.deps.json
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\CoreApp.runtimeconfig.json
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\CoreApp.exe
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\appsettings.Development.json
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\appsettings.json
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ApiMyMine.exe
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ApiMyMine.deps.json
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ApiMyMine.runtimeconfig.json
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ApiMyMine.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ApiMyMine.pdb
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\BCrypt.Net-Next.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\BouncyCastle.Cryptography.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\DinkToPdf.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Humanizer.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\MailKit.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Build.Locator.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.CodeAnalysis.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.CodeAnalysis.CSharp.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.CodeAnalysis.Workspaces.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Relational.Design.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Caching.Memory.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.DependencyModel.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Logging.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Options.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Primitives.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.OpenApi.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\MimeKit.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Mono.TextTemplating.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\MySqlConnector.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Newtonsoft.Json.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Npgsql.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Npgsql.EntityFrameworkCore.PostgreSQL.Design.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Pomelo.EntityFrameworkCore.MySql.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\RestSharp.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.CodeDom.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Composition.AttributedModel.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Composition.Convention.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Composition.Hosting.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Composition.Runtime.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Composition.TypedParts.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Diagnostics.DiagnosticSource.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Formats.Asn1.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.IO.Pipelines.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Text.Encodings.Web.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Text.Json.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\cs\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\de\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\es\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\fr\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\it\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ja\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ko\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pl\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ru\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\tr\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\CoreApp.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\CoreApp.pdb
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.csproj.AssemblyReference.cache
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.GeneratedMSBuildEditorConfig.editorconfig
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.AssemblyInfoInputs.cache
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.AssemblyInfo.cs
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.csproj.CoreCompileInputs.cache
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.MvcApplicationPartsAssemblyInfo.cs
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.MvcApplicationPartsAssemblyInfo.cache
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.sourcelink.json
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\staticwebassets.build.json
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\staticwebassets.development.json
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\staticwebassets\msbuild.ApiMyMine.Microsoft.AspNetCore.StaticWebAssets.props
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\staticwebassets\msbuild.build.ApiMyMine.props
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\staticwebassets\msbuild.buildMultiTargeting.ApiMyMine.props
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\staticwebassets\msbuild.buildTransitive.ApiMyMine.props
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\staticwebassets.pack.json
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\scopedcss\bundle\ApiMyMine.styles.css
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.csproj.Up2Date
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\refint\ApiMyMine.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.pdb
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.genruntimeconfig.cache
+D:\Project\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ref\ApiMyMine.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\AutoMapper.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\FluentFTP.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ClosedXML.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ClosedXML.Parser.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\DocumentFormat.OpenXml.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\DocumentFormat.OpenXml.Framework.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ExcelNumberFormat.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\RBush.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\SixLabors.Fonts.dll
+D:\Project\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.IO.Packaging.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\CoreApp.deps.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\CoreApp.runtimeconfig.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\CoreApp.staticwebassets.endpoints.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\CoreApp.exe
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\appsettings.Development.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\appsettings.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ApiMyMine.staticwebassets.endpoints.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ApiMyMine.exe
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ApiMyMine.deps.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ApiMyMine.runtimeconfig.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ApiMyMine.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ApiMyMine.pdb
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\AutoMapper.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\BCrypt.Net-Next.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\BouncyCastle.Cryptography.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ClosedXML.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ClosedXML.Parser.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\DinkToPdf.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\DocumentFormat.OpenXml.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\DocumentFormat.OpenXml.Framework.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ExcelNumberFormat.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\FluentFTP.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Humanizer.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\MailKit.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Build.Locator.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.CodeAnalysis.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.CodeAnalysis.CSharp.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.CodeAnalysis.Workspaces.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Relational.Design.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Caching.Memory.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.DependencyModel.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Logging.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Options.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.Extensions.Primitives.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Microsoft.OpenApi.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\MimeKit.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Mono.TextTemplating.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\MySqlConnector.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Newtonsoft.Json.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Npgsql.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Npgsql.EntityFrameworkCore.PostgreSQL.Design.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Pomelo.EntityFrameworkCore.MySql.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\RBush.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\RestSharp.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\SixLabors.Fonts.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.CodeDom.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Composition.AttributedModel.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Composition.Convention.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Composition.Hosting.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Composition.Runtime.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Composition.TypedParts.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Diagnostics.DiagnosticSource.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.IO.Packaging.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.IO.Pipelines.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Text.Encodings.Web.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\System.Text.Json.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\cs\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\de\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\es\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\fr\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\it\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ja\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ko\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pl\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ru\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\tr\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\CoreApp.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\bin\Release\net8.0\CoreApp.pdb
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.csproj.AssemblyReference.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\rpswa.dswa.cache.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.GeneratedMSBuildEditorConfig.editorconfig
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.AssemblyInfoInputs.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.AssemblyInfo.cs
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.csproj.CoreCompileInputs.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.MvcApplicationPartsAssemblyInfo.cs
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.MvcApplicationPartsAssemblyInfo.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\rjimswa.dswa.cache.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\rjsmrazor.dswa.cache.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\rjsmcshtml.dswa.cache.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\scopedcss\bundle\ApiMyMine.styles.css
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\staticwebassets.build.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\staticwebassets.build.json.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\staticwebassets.development.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\staticwebassets.build.endpoints.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\swae.build.ex.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\staticwebassets.upToDateCheck.txt
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.csproj.Up2Date
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\refint\ApiMyMine.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.pdb
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.genruntimeconfig.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ref\ApiMyMine.dll

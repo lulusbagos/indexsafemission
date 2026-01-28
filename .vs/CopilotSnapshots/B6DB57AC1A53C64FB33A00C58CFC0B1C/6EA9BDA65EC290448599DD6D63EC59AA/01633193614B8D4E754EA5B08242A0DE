@@ -1,0 +1,551 @@
+﻿@{
+    ViewData["title"] = "Management SIMPER";
+}
+
+<style>
+    .simper-form .section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--bs-body-color);
+    }
+
+    .simper-form .section-subtitle {
+        font-size: .875rem;
+        color: var(--bs-secondary-color);
+    }
+
+    .simper-form .search-results-dropdown {
+        position: absolute;
+        top: calc(100% + .25rem);
+        left: 0;
+        right: 0;
+        z-index: 15;
+        background: #fff;
+        border: 1px solid var(--bs-border-color);
+        border-radius: .75rem;
+        box-shadow: 0 1rem 2rem rgba(15, 23, 42, .1);
+        max-height: 280px;
+        overflow-y: auto;
+        display: none;
+    }
+
+    .simper-form .search-results-dropdown.active {
+        display: block;
+    }
+
+    .simper-form .search-item {
+        padding: .65rem .95rem;
+        border-bottom: 1px solid var(--bs-border-color);
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        cursor: pointer;
+    }
+
+    .simper-form .search-item:last-child {
+        border-bottom: 0;
+    }
+
+    .simper-form .search-item:hover {
+        background: var(--bs-light-bg-subtle);
+    }
+
+    .simper-form .avatar-char {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--bs-secondary-bg);
+        font-weight: 600;
+        color: var(--bs-body-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .simper-form .vehicle-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .simper-form .vehicle-item {
+        flex: 0 0 calc(20% - .8rem);
+        min-width: 160px;
+    }
+
+    .simper-form .vehicle-item input {
+        display: none;
+    }
+
+    .simper-form .vehicle-box {
+        border: 1px solid var(--bs-border-color);
+        border-radius: .75rem;
+        padding: 1rem;
+        text-align: center;
+        background: var(--bs-body-bg);
+        transition: all .2s ease;
+    }
+
+    .simper-form .vehicle-box i {
+        font-size: 1.5rem;
+        color: var(--bs-secondary-color);
+    }
+
+    .simper-form .vehicle-box span {
+        display: block;
+        margin-top: .5rem;
+        font-weight: 600;
+        color: var(--bs-secondary-color);
+    }
+
+    .simper-form .vehicle-item input:checked + .vehicle-box {
+        border-color: var(--bs-primary);
+        background: var(--bs-primary-bg-subtle);
+        color: var(--bs-primary);
+    }
+
+    .simper-form .vehicle-item input:checked + .vehicle-box span,
+    .simper-form .vehicle-item input:checked + .vehicle-box i {
+        color: var(--bs-primary);
+    }
+
+    .simper-form .radio-tabs {
+        display: inline-flex;
+        background: var(--bs-light-bg-subtle);
+        border-radius: 999px;
+        padding: .25rem;
+        gap: .25rem;
+    }
+
+    .simper-form .radio-tab-item input {
+        display: none;
+    }
+
+    .simper-form .radio-tab-label {
+        padding: .4rem 1rem;
+        border-radius: 999px;
+        font-weight: 600;
+        color: var(--bs-secondary-color);
+        cursor: pointer;
+    }
+
+    .simper-form .radio-tab-item input:checked + .radio-tab-label {
+        background: #fff;
+        color: var(--bs-primary);
+        box-shadow: 0 .25rem .65rem rgba(15, 23, 42, .08);
+    }
+
+    .simper-form .upload-area {
+        border: 1px dashed var(--bs-border-color);
+        border-radius: .75rem;
+        padding: 1.25rem;
+        text-align: center;
+        background: var(--bs-body-bg);
+        position: relative;
+        cursor: pointer;
+        transition: border-color .2s ease;
+    }
+
+    .simper-form .upload-area.active {
+        border-style: solid;
+        border-color: var(--bs-primary);
+        background: var(--bs-primary-bg-subtle);
+    }
+
+    .simper-form .upload-area input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    #masa_aktif_remaining {
+        min-width: 90px;
+        text-align: center;
+    }
+
+    .timeline-card .timeline-items {
+        max-height: 420px;
+        overflow-y: auto;
+    }
+
+    .timeline-card .timeline-item {
+        position: relative;
+        padding-left: 1.5rem;
+        margin-bottom: 1rem;
+        border-left: 2px solid var(--bs-border-color);
+    }
+
+    .timeline-card .timeline-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .timeline-card .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -7px;
+        top: 6px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--bs-primary);
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, .15);
+    }
+
+    .timeline-card .timeline-item .badge {
+        font-size: .7rem;
+    }
+
+</style>
+
+<div class="simper-form">
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body d-flex align-items-center flex-wrap gap-3">
+            <div class="p-3 rounded-circle bg-primary bg-opacity-10 text-primary">
+                <i class="fa-solid fa-id-card-clip fa-lg"></i>
+            </div>
+            <div>
+                <div class="section-title mb-1">Management SIMPER</div>
+                <p class="section-subtitle mb-0">Formulir pengajuan akses unit mengikuti gaya input lainnya.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-none">
+        <span id="displayId">@Context.Request.Query["id"]</span>
+        <span id="displayPermitId">@Context.Request.Query["permitId"]</span>
+        <input type="hidden" id="employee_id">
+        <input type="hidden" id="permit_id">
+        <input type="hidden" id="company_id">
+        <input type="hidden" id="req_id">
+        <input type="hidden" id="id">
+        <input type="hidden" id="nik" name="nik">
+        <input type="hidden" id="masa_aktif">
+        <input type="hidden" id="tanggal">
+        <input type="hidden" id="perusahaan">
+        <input type="hidden" id="status_simper" value="WAITING">
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-8">
+            <div id="formBS" class="d-flex flex-column gap-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-transparent border-0 pt-4 pb-0">
+                        <div class="section-title">Data Personal</div>
+                        <p class="section-subtitle">Cari karyawan lalu data Mine Permit akan terisi otomatis.</p>
+                    </div>
+                    <div class="card-body pt-3">
+                        <div class="row g-3">
+                            <div class="col-md-5">
+                                <label class="form-label">NIK / Nama Pegawai <span class="text-danger">*</span></label>
+                                <div class="position-relative input-wrapper">
+                                    <i class="fa-solid fa-magnifying-glass position-absolute top-50 translate-middle-y text-secondary" style="left: .85rem;"></i>
+                                    <input type="text" id="nik-search" class="form-control ps-5" placeholder="Cari NIK atau nama..." autocomplete="off">
+                                    <div id="custom-search-results" class="search-results-dropdown"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Nama Lengkap</label>
+                                <input type="text" id="nama" class="form-control" readonly placeholder="Otomatis">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Departemen</label>
+                                <input type="text" id="departemen" class="form-control" readonly placeholder="Otomatis">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nomor Permit</label>
+                                <input type="text" id="nomor" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Masa Aktif MinePermit</label>
+                                <div class="d-flex align-items-center gap-3">
+                                    <input type="text" id="masa_aktif_display" class="form-control" readonly value="-">
+                                    <span id="masa_aktif_remaining" class="badge bg-danger-subtle text-danger fw-semibold">- Hari</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-transparent border-0 pt-4 pb-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <div class="section-title">Konfigurasi Operasional</div>
+                            <p class="section-subtitle mb-0">Atur tipe pengajuan serta kendaraannya.</p>
+                        </div>
+                        <label class="form-check form-switch m-0">
+                            <input class="form-check-input" type="checkbox" id="kacamata" name="kacamata" value="true">
+                            <span class="form-check-label fw-semibold">Menggunakan kacamata</span>
+                        </label>
+                    </div>
+                    <div class="card-body pt-3">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Tanggal Pengajuan</label>
+                                <input type="date" id="tanggal_pengajuan" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Nomor SIM <span class="text-danger">*</span></label>
+                                <input type="text" id="nomor_sim" class="form-control" placeholder="Nomor SIM Polisi">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Masa Berlaku SIM <span class="text-danger">*</span></label>
+                                <input type="date" id="masa_berlaku_sim" class="form-control">
+                            </div>
+                        </div>
+                        
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-5">
+                                <label class="form-label">Jenis Pengajuan</label>
+                                <div class="radio-tabs mt-1">
+                                    <label class="radio-tab-item">
+                                        <input type="radio" name="jenis_simper" value="Baru" id="radioBaru">
+                                        <span class="radio-tab-label">Baru</span>
+                                    </label>
+                                    <label class="radio-tab-item">
+                                        <input type="radio" name="jenis_simper" value="Perpanjangan" id="radioPerpanjang">
+                                        <span class="radio-tab-label">Perpanjang</span>
+                                    </label>
+                                    <label class="radio-tab-item">
+                                        <input type="radio" name="jenis_simper" value="SkillUp" id="radioSkill">
+                                        <span class="radio-tab-label">Skill Up</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label class="form-label">Unit Operasional</label>
+                            <div class="vehicle-grid">
+                                <label class="vehicle-item">
+                                    <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Light Vehicle">
+                                    <div class="vehicle-box">
+                                        <i class="fa-solid fa-car-side"></i>
+                                        <span>Light Vehicle</span>
+                                    </div>
+                                </label>
+                                <label class="vehicle-item">
+                                    <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Light Truck">
+                                    <div class="vehicle-box">
+                                        <i class="fa-solid fa-truck-pickup"></i>
+                                        <span>Light Truck</span>
+                                    </div>
+                                </label>
+                                <label class="vehicle-item">
+                                    <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Bus">
+                                    <div class="vehicle-box">
+                                        <i class="fa-solid fa-bus-simple"></i>
+                                        <span>Bus</span>
+                                    </div>
+                                </label>
+                                <label class="vehicle-item">
+                                    <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Heavy Equipment">
+                                    <div class="vehicle-box">
+                                        <i class="fa-solid fa-truck-monster"></i>
+                                        <span>Heavy Equipment</span>
+                                    </div>
+                                </label>
+                                <label class="vehicle-item">
+                                    <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Miscellaneous">
+                                    <div class="vehicle-box">
+                                        <i class="fa-solid fa-layer-group"></i>
+                                        <span>Miscellaneous</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="jenis-simper" class="bg-light bg-opacity-50 border rounded-3 p-3 mt-4" style="display: none;">
+                            <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+                                <span class="badge text-bg-success">Full</span>
+                                <span class="badge text-bg-warning">Restricted</span>
+                                <span class="badge text-bg-danger">Probation</span>
+                            </div>
+                            <div class="row g-3">
+                                <div id="simper-lv" class="col-md-4 simper-options" style="display:none;">
+                                    <label class="form-label">Light Vehicle</label>
+                                    <select class="form-select" onchange="mapSelectToCheckbox(this, 'lv')">
+                                        <option value="" selected disabled>Pilih level...</option>
+                                        <option value="lv-full">Full Access</option>
+                                        <option value="lv-restricted">Restricted</option>
+                                        <option value="lv-probation">Probation</option>
+                                    </select>
+                                    <div class="d-none">
+                                        <input type="checkbox" name="simper[]" value="lv-full" id="lv-full">
+                                        <input type="checkbox" name="simper[]" value="lv-restricted" id="lv-restricted">
+                                        <input type="checkbox" name="simper[]" value="lv-probation" id="lv-probation">
+                                    </div>
+                                </div>
+                                <div id="simper-lt" class="col-md-4 simper-options" style="display:none;">
+                                    <label class="form-label">Light Truck</label>
+                                    <select class="form-select" onchange="mapSelectToCheckbox(this, 'lt')">
+                                        <option value="" selected disabled>Pilih level...</option>
+                                        <option value="lt-full">Full Access</option>
+                                        <option value="lt-restricted">Restricted</option>
+                                        <option value="lt-probation">Probation</option>
+                                    </select>
+                                    <div class="d-none">
+                                        <input type="checkbox" name="simper[]" value="lt-full" id="lt-full">
+                                        <input type="checkbox" name="simper[]" value="lt-restricted" id="lt-restricted">
+                                        <input type="checkbox" name="simper[]" value="lt-probation" id="lt-probation">
+                                    </div>
+                                </div>
+                                <div id="simper-bus" class="col-md-4 simper-options" style="display:none;">
+                                    <label class="form-label">Bus</label>
+                                    <select class="form-select" onchange="mapSelectToCheckbox(this, 'bs')">
+                                        <option value="" selected disabled>Pilih level...</option>
+                                        <option value="bs-full">Full Access</option>
+                                        <option value="bs-restricted">Restricted</option>
+                                        <option value="bs-probation">Probation</option>
+                                    </select>
+                                    <div class="d-none">
+                                        <input type="checkbox" name="simper[]" value="bs-full" id="bs-full">
+                                        <input type="checkbox" name="simper[]" value="bs-restricted" id="bs-restricted">
+                                        <input type="checkbox" name="simper[]" value="bs-probation" id="bs-probation">
+                                    </div>
+                                </div>
+                                <div id="simper-he" class="col-md-4 simper-options" style="display:none;">
+                                    <label class="form-label">Heavy Equipment</label>
+                                    <select class="form-select" onchange="mapSelectToCheckbox(this, 'he')">
+                                        <option value="" selected disabled>Pilih level...</option>
+                                        <option value="he-full">Full Access</option>
+                                        <option value="he-restricted">Restricted</option>
+                                        <option value="he-probation">Probation</option>
+                                    </select>
+                                    <div class="d-none">
+                                        <input type="checkbox" name="simper[]" value="he-full" id="he-full">
+                                        <input type="checkbox" name="simper[]" value="he-restricted" id="he-restricted">
+                                        <input type="checkbox" name="simper[]" value="he-probation" id="he-probation">
+                                    </div>
+                                </div>
+                                <div id="simper-misc" class="col-md-4 simper-options" style="display:none;">
+                                    <label class="form-label">Miscellaneous</label>
+                                    <select class="form-select" onchange="mapSelectToCheckbox(this, 'mi')">
+                                        <option value="" selected disabled>Pilih level...</option>
+                                        <option value="mi-full">Full Access</option>
+                                        <option value="mi-restricted">Restricted</option>
+                                        <option value="mi-probation">Probation</option>
+                                    </select>
+                                    <div class="d-none">
+                                        <input type="checkbox" name="simper[]" value="mi-full" id="mi-full">
+                                        <input type="checkbox" name="simper[]" value="mi-restricted" id="mi-restricted">
+                                        <input type="checkbox" name="simper[]" value="mi-probation" id="mi-probation">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-4">
+                                <label class="form-label">Jam Operasional (Min)</label>
+                                <input type="number" class="form-control" id="jam_min" name="jam_min" placeholder="0">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Jam Operasional (Actual)</label>
+                                <input type="number" class="form-control" id="jam_aktual" name="jam_aktual" placeholder="0">
+                            </div>
+                            <div class="col-md-4" id="masa-berlaku-sio-container" style="display:none;">
+                                <label class="form-label">Masa Berlaku SIO</label>
+                                <input type="date" class="form-control" id="masa_berlaku_sio" name="masa_berlaku_sio">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-transparent border-0 pt-4 pb-0">
+                        <div class="section-title">Dokumen Pendukung</div>
+                        <p class="section-subtitle mb-0">Unggah bukti sesuai kebutuhan tipe kendaraan.</p>
+                    </div>
+                    <div class="card-body pt-3">
+                        <div class="row g-3">
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">SIM Polisi (JPG) <span class="text-danger">*</span></label>
+                                <div class="upload-area" id="simUploader">
+                                    <i class="fa-solid fa-cloud-arrow-up fa-2x text-secondary mb-2"></i>
+                                    <div class="fw-semibold">Upload File</div>
+                                    <small class="text-muted d-block" id="simPreview">Wajib JPG</small>
+                                    <input type="file" id="sim" name="sim" accept=".jpg,.jpeg">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Sertifikat (Full)</label>
+                                <div class="upload-area" id="fullUploader">
+                                    <i class="fa-solid fa-file-pdf fa-2x text-secondary mb-2"></i>
+                                    <div class="fw-semibold">Upload PDF</div>
+                                    <small class="text-muted d-block" id="fullPreview">Opsional</small>
+                                    <input type="file" id="Full" name="Full" accept=".pdf">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">SIO <span class="text-danger">*</span></label>
+                                <div class="upload-area" id="sioUploader">
+                                    <i class="fa-solid fa-file-shield fa-2x text-secondary mb-2"></i>
+                                    <div class="fw-semibold">Upload Dokumen</div>
+                                    <small class="text-muted d-block" id="sioPreview">Wajib untuk HE</small>
+                                    <input type="file" id="sio" name="sio" accept=".pdf">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Sertifikat (Restricted)</label>
+                                <div class="upload-area" id="restrictedUploader">
+                                    <i class="fa-solid fa-file-contract fa-2x text-secondary mb-2"></i>
+                                    <div class="fw-semibold">Upload PDF</div>
+                                    <small class="text-muted d-block" id="restrictedPreview">Opsional</small>
+                                    <input type="file" id="Restricted" name="Restricted" accept=".pdf">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Ketentuan Jalan Hauling</label>
+                                <div class="upload-area" id="ketentuanUploader">
+                                    <i class="fa-solid fa-road fa-2x text-secondary mb-2"></i>
+                                    <div class="fw-semibold">Upload PDF</div>
+                                    <small class="text-muted d-block" id="ketentuanPreview">Opsional</small>
+                                    <input type="file" id="ketentuan" name="ketentuan" accept=".pdf">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Hasil Probation</label>
+                                <div class="upload-area" id="probationUploader">
+                                    <i class="fa-solid fa-award fa-2x text-secondary mb-2"></i>
+                                    <div class="fw-semibold">Upload PDF</div>
+                                    <small class="text-muted d-block" id="probationPreview">Opsional</small>
+                                    <input type="file" id="Probation" name="Probation" accept=".pdf">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 timeline-card">
+                <div class="card-header bg-transparent border-0 pt-4 pb-0">
+                    <div class="section-title mb-0">Timeline Approval</div>
+                    <p class="section-subtitle mb-0">Pantau status pengajuan SIMPER.</p>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <span id="timeline-status-badge" class="badge text-bg-secondary">Belum diajukan</span>
+                        <div id="timeline-status-text" class="text-muted small mt-2">Proses persetujuan belum dimulai.</div>
+                    </div>
+                    <div id="timeline-items" class="timeline-items">
+                        <div class="text-muted small py-2">Belum ada timeline.</div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="text-muted small">Catatan terakhir</div>
+                        <p id="timeline-last-remark" class="mb-0 fw-semibold text-danger small">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/app/js/simper.js"></script>
+    <script src="~/app/js/simper-debug.js"></script>
+    <script src="~/app/js/simper-personaldata.js"></script>
+}

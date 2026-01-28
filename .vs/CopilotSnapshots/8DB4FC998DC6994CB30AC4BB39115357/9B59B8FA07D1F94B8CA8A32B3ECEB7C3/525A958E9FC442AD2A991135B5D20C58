@@ -1,0 +1,1069 @@
+﻿@{
+    ViewData["title"] = "Management SIMPER";
+}
+
+<style>
+    .simper-form .section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--bs-body-color);
+    }
+
+    .simper-form .section-subtitle {
+        font-size: .875rem;
+        color: var(--bs-secondary-color);
+    }
+
+    .simper-form .search-results-dropdown {
+        position: absolute;
+        top: calc(100% + .25rem);
+        left: 0;
+        right: 0;
+        z-index: 15;
+        background: #fff;
+        border: 1px solid var(--bs-border-color);
+        border-radius: .75rem;
+        box-shadow: 0 1rem 2rem rgba(15, 23, 42, .1);
+        max-height: 280px;
+        overflow-y: auto;
+        display: none;
+    }
+
+    .simper-form .search-results-dropdown.active {
+        display: block;
+    }
+
+    .simper-form .search-item {
+        padding: .65rem .95rem;
+        border-bottom: 1px solid var(--bs-border-color);
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        cursor: pointer;
+    }
+
+    .simper-form .search-item:last-child {
+        border-bottom: 0;
+    }
+
+    .simper-form .search-item:hover {
+        background: var(--bs-light-bg-subtle);
+    }
+
+    .simper-form .avatar-char {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--bs-secondary-bg);
+        font-weight: 600;
+        color: var(--bs-body-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .simper-form .vehicle-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .simper-form .vehicle-item {
+        flex: 0 0 calc(20% - .8rem);
+        min-width: 160px;
+    }
+
+    .simper-form .vehicle-item input {
+        display: none;
+    }
+
+    .simper-form .vehicle-box {
+        border: 1px solid var(--bs-border-color);
+        border-radius: .75rem;
+        padding: 1rem;
+        text-align: center;
+        background: var(--bs-body-bg);
+        transition: all .2s ease;
+    }
+
+    .simper-form .vehicle-box i {
+        font-size: 1.5rem;
+        color: var(--bs-secondary-color);
+    }
+
+    .simper-form .vehicle-box span {
+        display: block;
+        margin-top: .5rem;
+        font-weight: 600;
+        color: var(--bs-secondary-color);
+    }
+
+    .simper-form .vehicle-item input:checked + .vehicle-box {
+        border-color: var(--bs-primary);
+        background: var(--bs-primary-bg-subtle);
+        color: var(--bs-primary);
+    }
+
+    .simper-form .vehicle-item input:checked + .vehicle-box span,
+    .simper-form .vehicle-item input:checked + .vehicle-box i {
+        color: var(--bs-primary);
+    }
+
+    .simper-form .radio-tabs {
+        display: inline-flex;
+        background: var(--bs-light-bg-subtle);
+        border-radius: 999px;
+        padding: .25rem;
+        gap: .25rem;
+    }
+
+    .simper-form .radio-tab-item input {
+        display: none;
+    }
+
+    .simper-form .radio-tab-label {
+        padding: .4rem 1rem;
+        border-radius: 999px;
+        font-weight: 600;
+        color: var(--bs-secondary-color);
+        cursor: pointer;
+    }
+
+    .simper-form .radio-tab-item input:checked + .radio-tab-label {
+        background: #fff;
+        color: var(--bs-primary);
+        box-shadow: 0 .25rem .65rem rgba(15, 23, 42, .08);
+    }
+
+    .simper-form .upload-area {
+        border: 1px dashed var(--bs-border-color);
+        border-radius: .75rem;
+        padding: 1.25rem;
+        text-align: center;
+        background: var(--bs-body-bg);
+        position: relative;
+        cursor: pointer;
+        transition: border-color .2s ease;
+    }
+
+    .simper-form .upload-area.active {
+        border-style: solid;
+        border-color: var(--bs-primary);
+        background: var(--bs-primary-bg-subtle);
+    }
+
+    .simper-form .upload-area input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    #masa_aktif_remaining {
+        min-width: 90px;
+        text-align: center;
+    }
+
+    @media (max-width: 991px) {
+        .simper-form .vehicle-item {
+            flex: 1 1 calc(50% - .75rem);
+        }
+    }
+</style>
+
+<div class="simper-form">
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body d-flex align-items-center flex-wrap gap-3">
+            <div class="p-3 rounded-circle bg-primary bg-opacity-10 text-primary">
+                <i class="fa-solid fa-id-card-clip fa-lg"></i>
+            </div>
+            <div>
+                <div class="section-title mb-1">Management SIMPER</div>
+                <p class="section-subtitle mb-0">Formulir pengajuan akses unit mengikuti gaya input lainnya.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-none">
+        <span id="displayId">@Context.Request.Query["id"]</span>
+        <span id="displayPermitId">@Context.Request.Query["permitId"]</span>
+        <input type="hidden" id="employee_id">
+        <input type="hidden" id="permit_id">
+        <input type="hidden" id="company_id">
+        <input type="hidden" id="req_id">
+        <input type="hidden" id="id">
+        <input type="hidden" id="nik" name="nik">
+        <input type="hidden" id="masa_aktif">
+        <input type="hidden" id="tanggal">
+        <input type="hidden" id="perusahaan">
+    </div>
+
+    <div id="formBS" class="d-flex flex-column gap-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent border-0 pt-4 pb-0">
+                <div class="section-title">Data Personal</div>
+                <p class="section-subtitle">Cari karyawan lalu data Mine Permit akan terisi otomatis.</p>
+            </div>
+            <div class="card-body pt-3">
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <label class="form-label">NIK / Nama Pegawai <span class="text-danger">*</span></label>
+                        <div class="position-relative input-wrapper">
+                            <input type="text" id="nik-search" class="form-control" placeholder="Cari NIK atau nama..." autocomplete="off">
+                            <i class="fa-solid fa-magnifying-glass position-absolute top-50 translate-middle-y text-secondary" style="left: .85rem;"></i>
+                            <div id="custom-search-results" class="search-results-dropdown"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Nama Lengkap</label>
+                        <input type="text" id="nama" class="form-control" readonly placeholder="Otomatis">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Departemen</label>
+                        <input type="text" id="departemen" class="form-control" readonly placeholder="Otomatis">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Nomor Permit</label>
+                        <input type="text" id="nomor" class="form-control" readonly>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Masa Aktif MinePermit</label>
+                        <div class="d-flex align-items-center gap-3">
+                            <input type="text" id="masa_aktif_display" class="form-control" readonly value="-">
+                            <span id="masa_aktif_remaining" class="badge bg-danger-subtle text-danger fw-semibold">- Hari</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent border-0 pt-4 pb-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <div class="section-title">Konfigurasi Operasional</div>
+                    <p class="section-subtitle mb-0">Atur tipe pengajuan serta kendaraannya.</p>
+                </div>
+                <label class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" id="kacamata" name="kacamata" value="true">
+                    <span class="form-check-label fw-semibold">Menggunakan kacamata</span>
+                </label>
+            </div>
+            <div class="card-body pt-3">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Tanggal Pengajuan</label>
+                        <input type="date" id="tanggal_pengajuan" class="form-control" readonly>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label">Jenis Pengajuan</label>
+                        <div class="radio-tabs mt-1">
+                            <label class="radio-tab-item">
+                                <input type="radio" name="jenis_simper" value="Baru" id="radioBaru">
+                                <span class="radio-tab-label">Baru</span>
+                            </label>
+                            <label class="radio-tab-item">
+                                <input type="radio" name="jenis_simper" value="Perpanjangan" id="radioPerpanjang">
+                                <span class="radio-tab-label">Perpanjang</span>
+                            </label>
+                            <label class="radio-tab-item">
+                                <input type="radio" name="jenis_simper" value="SkillUp" id="radioSkill">
+                                <span class="radio-tab-label">Skill Up</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <label class="form-label">Unit Operasional</label>
+                    <div class="vehicle-grid">
+                        <label class="vehicle-item">
+                            <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Light Vehicle">
+                            <div class="vehicle-box">
+                                <i class="fa-solid fa-car-side"></i>
+                                <span>Light Vehicle</span>
+                            </div>
+                        </label>
+                        <label class="vehicle-item">
+                            <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Light Truck">
+                            <div class="vehicle-box">
+                                <i class="fa-solid fa-truck-pickup"></i>
+                                <span>Light Truck</span>
+                            </div>
+                        </label>
+                        <label class="vehicle-item">
+                            <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Bus">
+                            <div class="vehicle-box">
+                                <i class="fa-solid fa-bus-simple"></i>
+                                <span>Bus</span>
+                            </div>
+                        </label>
+                        <label class="vehicle-item">
+                            <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Heavy Equipment">
+                            <div sebuah class="vehicle-box">
+                                <i class="fa-solid fa-truck-monster"></i>
+                                <span>Heavy Equipment</span>
+                            </div>
+                        </label>
+                        <label class="vehicle-item">
+                            <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Miscellaneous">
+                            <div class="vehicle-box">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span>Miscellaneous</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="jenis-simper" class="bg-light bg-opacity-50 border rounded-3 p-3 mt-4" style="display: none;">
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+                        <span class="badge text-bg-success">Full</span>
+                        <span class="badge text-bg-warning">Restricted</span>
+                        <span class="badge text-bg-danger">Probation</span>
+                    </div>
+                    <div class="row g-3">
+                        <div id="simper-lv" class="col-md-4 simper-options" style="display:none;">
+                            <label class="form-label">Light Vehicle</label>
+                            <select class="form-select" onchange="mapSelectToCheckbox(this, 'lv')">
+                                <option value="" selected disabled>Pilih level...</option>
+                                <option value="lv-full">Full Access</option>
+                                <option value="lv-restricted">Restricted</option>
+                                <option value="lv-probation">Probation</option>
+                            </select>
+                            <div class="d-none">
+                                <input type="checkbox" name="simper[]" value="lv-full" id="lv-full">
+                                <input type="checkbox" name="simper[]" value="lv-restricted" id="lv-restricted">
+                                <input type="checkbox" name="simper[]" value="lv-probation" id="lv-probation">
+                            </div>
+                        </div>
+                        <div id="simper-lt" class="col-md-4 simper-options" style="display:none;">
+                            <label class="form-label">Light Truck</label>
+                            <select class="form-select" onchange="mapSelectToCheckbox(this, 'lt')">
+                                <option value="" selected disabled>Pilih level...</option>
+                                <option value="lt-full">Full Access</option>
+                                <option value="lt-restricted">Restricted</option>
+                                <option value="lt-probation">Probation</option>
+                            </select>
+                            <div class="d-none">
+                                <input type="checkbox" name="simper[]" value="lt-full" id="lt-full">
+                                <input type="checkbox" name="simper[]" value="lt-restricted" id="lt-restricted">
+                                <input type="checkbox" name="simper[]" value="lt-probation" id="lt-probation">
+                            </div>
+                        </div>
+                        <div id="simper-bus" class="col-md-4 simper-options" style="display:none;">
+                            <label class="form-label">Bus</label>
+                            <select class="form-select" onchange="mapSelectToCheckbox(this, 'bs')">
+                                <option value="" selected disabled>Pilih level...</option>
+                                <option value="bs-full">Full Access</option>
+                                <option value="bs-restricted">Restricted</option>
+                                <option value="bs-probation">Probation</option>
+                            </select>
+                            <div class="d-none">
+                                <input type="checkbox" name="simper[]" value="bs-full" id="bs-full">
+                                <input type="checkbox" name="simper[]" value="bs-restricted" id="bs-restricted">
+                                <input type="checkbox" name="simper[]" value="bs-probation" id="bs-probation">
+                            </div>
+                        </div>
+                        <div id="simper-he" class="col-md-4 simper-options" style="display:none;">
+                            <label class="form-label">Heavy Equipment</label>
+                            <select class="form-select" onchange="mapSelectToCheckbox(this, 'he')">
+                                <option value="" selected disabled>Pilih level...</option>
+                                <option value="he-full">Full Access</option>
+
+    .toggle-thumb {
+        width: 18px;
+        height: 18px;
+        background: white;
+        border-radius: 50%;
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        transition: var(--transition);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .custom-toggle input:checked + .toggle-track {
+        background: var(--primary);
+    }
+
+        .custom-toggle input:checked + .toggle-track .toggle-thumb {
+            transform: translateX(20px);
+        }
+
+</style>
+
+<div class="container-fluid px-0">
+
+    <div class="d-flex align-items-center gap-3 mb-4 animate-in">
+        <div class="bg-white p-3 rounded-3 shadow-sm border">
+            <i class="fa-solid fa-id-card-clip fa-2x text-success"></i>
+        </div>
+        <div>
+            <h2 class="fw-bold m-0 text-dark">Management SIMPER</h2>
+            <p class="text-muted m-0 small">Formulir pengajuan akses unit (Full Layout)</p>
+        </div>
+    </div>
+
+    <div hidden>
+        <span id="displayId">@Context.Request.Query["id"]</span>
+        <span id="displayPermitId">@Context.Request.Query["permitId"]</span>
+        <input type="hidden" id="employee_id">
+        <input type="hidden" id="permit_id">
+        <input type="hidden" id="company_id">
+        <input type="hidden" id="req_id">
+        <input type="hidden" id="id">
+        <input type="hidden" id="nik" name="nik">
+        <input type="hidden" id="masa_aktif">
+        <input type="hidden" id="tanggal">
+        <input type="hidden" id="perusahaan">
+    </div>
+
+    <div id="formBS">
+
+        <div class="animate-in delay-1 mb-5">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fa-solid fa-user-check"></i> Data Personal
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="form-group">
+                        <label class="form-label">NIK / Nama Pegawai <span class="text-danger">*</span></label>
+                        <div class="input-wrapper">
+                            <input type="text" class="form-control-modern" id="nik-search" placeholder="Cari NIK atau Nama..." autocomplete="off">
+                            <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                            <div id="custom-search-results" class="search-results-dropdown"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="form-label">Nama Lengkap</label>
+                        <div class="input-wrapper">
+                            <input type="text" class="form-control-modern" id="nama" readonly placeholder="Otomatis">
+                            <i class="fa-regular fa-user input-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="form-label">Departemen</label>
+                        <div class="input-wrapper">
+                            <input type="text" class="form-control-modern" id="departemen" readonly placeholder="Auto">
+                            <i class="fa-solid fa-building-user input-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="form-label">Nomor Permit</label>
+                        <div class="input-wrapper">
+                            <input type="text" class="form-control-modern" id="nomor" readonly>
+                            <i class="fa-solid fa-hashtag input-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="form-label">Masa Aktif MinePermit</label>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="input-wrapper flex-grow-1">
+                                <input type="text" class="form-control-modern" id="masa_aktif_display" readonly value="-">
+                                <i class="fa-regular fa-calendar-check input-icon"></i>
+                            </div>
+                            <small id="masa_aktif_remaining" class="fw-bold text-danger bg-danger bg-opacity-10 px-3 py-2 rounded-3 text-nowrap">
+                                - Hari
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="animate-in delay-2 mb-5">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fa-solid fa-sliders"></i> Konfigurasi Operasional
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label">Tanggal Pengajuan</label>
+                    <div class="input-wrapper">
+                        <input type="date" class="form-control-modern" id="tanggal_pengajuan" readonly>
+                        <i class="fa-regular fa-calendar input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <label class="form-label">Jenis Pengajuan</label>
+                    <div class="radio-tabs">
+                        <label class="radio-tab-item">
+                            <input type="radio" name="jenis_simper" value="Baru" id="radioBaru">
+                            <span class="radio-tab-label">Baru</span>
+                        </label>
+                        <label class="radio-tab-item">
+                            <input type="radio" name="jenis_simper" value="Perpanjangan" id="radioPerpanjang">
+                            <span class="radio-tab-label">Perpanjangan</span>
+                        </label>
+                        <label class="radio-tab-item">
+                            <input type="radio" name="jenis_simper" value="SkillUp" id="radioSkill">
+                            <span class="radio-tab-label">Skill Up</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end justify-content-end pb-2">
+                    <label class="custom-toggle">
+                        <input type="checkbox" id="kacamata" name="kacamata" value="true" style="display:none;">
+                        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                        <span class="fw-bold small">Menggunakan Kacamata?</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label mb-3">Unit Operasional (Multiple)</label>
+                <div class="vehicle-grid">
+                    <label class="vehicle-item">
+                        <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Light Vehicle">
+                        <div class="vehicle-box">
+                            <i class="fa-solid fa-car-side"></i>
+                            <span>LV</span>
+                        </div>
+                    </label>
+                    <label class="vehicle-item">
+                        <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Light Truck">
+                        <div class="vehicle-box">
+                            <i class="fa-solid fa-truck-pickup"></i>
+                            <span>Light Truck</span>
+                        </div>
+                    </label>
+                    <label class="vehicle-item">
+                        <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Bus">
+                        <div class="vehicle-box">
+                            <i class="fa-solid fa-bus-simple"></i>
+                            <span>Bus</span>
+                        </div>
+                    </label>
+                    <label class="vehicle-item">
+                        <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Heavy Equipment">
+                        <div class="vehicle-box">
+                            <i class="fa-solid fa-truck-monster"></i>
+                            <span>Heavy Equipment</span>
+                        </div>
+                    </label>
+                    <label class="vehicle-item">
+                        <input type="checkbox" class="jenis-kendaraan" name="jenis_kendaraan[]" value="Miscellaneous">
+                        <div class="vehicle-box">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>Misc</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div id="jenis-simper" class="bg-light border border-dashed rounded-3 p-4 mb-4" style="display: none;">
+                <h6 class="text-primary fw-bold mb-3 small text-uppercase">Detail Akses Level</h6>
+                <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+                    <span class="access-badge full">Full Access</span>
+                    <span class="access-badge restricted">Restricted</span>
+                    <span class="access-badge probation">Probation</span>
+                </div>
+                <div class="row g-3">
+                    <div id="simper-lv" class="col-md-3 simper-options" style="display:none;">
+                        <label class="form-label small">Light Vehicle</label>
+                        <select class="form-control-modern" onchange="mapSelectToCheckbox(this, 'lv')">
+                            <option value="" selected disabled>Pilih Level...</option>
+                            <option class="access-option-full" value="lv-full">Full Access</option>
+                            <option class="access-option-restricted" value="lv-restricted">Restricted</option>
+                            <option class="access-option-probation" value="lv-probation">Probation</option>
+                        </select>
+                        <div class="d-none">
+                            <input type="checkbox" name="simper[]" value="lv-full" id="lv-full">
+                            <input type="checkbox" name="simper[]" value="lv-restricted" id="lv-restricted">
+                            <input type="checkbox" name="simper[]" value="lv-probation" id="lv-probation">
+                        </div>
+                    </div>
+
+                    <div id="simper-lt" class="col-md-3 simper-options" style="display:none;">
+                        <label class="form-label small">Light Truck</label>
+                        <select class="form-control-modern" onchange="mapSelectToCheckbox(this, 'lt')">
+                            <option value="" selected disabled>Pilih Level...</option>
+                            <option class="access-option-full" value="lt-full">Full Access</option>
+                            <option class="access-option-restricted" value="lt-restricted">Restricted</option>
+                            <option class="access-option-probation" value="lt-probation">Probation</option>
+                        </select>
+                        <div class="d-none">
+                            <input type="checkbox" name="simper[]" value="lt-full" id="lt-full">
+                            <input type="checkbox" name="simper[]" value="lt-restricted" id="lt-restricted">
+                            <input type="checkbox" name="simper[]" value="lt-probation" id="lt-probation">
+                        </div>
+                    </div>
+
+                    <div id="simper-bus" class="col-md-3 simper-options" style="display:none;">
+                        <label class="form-label small">Bus</label>
+                        <select class="form-control-modern" onchange="mapSelectToCheckbox(this, 'bs')">
+                            <option value="" selected disabled>Pilih Level...</option>
+                            <option class="access-option-full" value="bs-full">Full Access</option>
+                            <option class="access-option-restricted" value="bs-restricted">Restricted</option>
+                            <option class="access-option-probation" value="bs-probation">Probation</option>
+                        </select>
+                        <div class="d-none">
+                            <input type="checkbox" name="simper[]" value="bs-full" id="bs-full">
+                            <input type="checkbox" name="simper[]" value="bs-restricted" id="bs-restricted">
+                            <input type="checkbox" name="simper[]" value="bs-probation" id="bs-probation">
+                        </div>
+                    </div>
+
+                    <div id="simper-he" class="col-md-3 simper-options" style="display:none;">
+                        <label class="form-label small">Heavy Equipment</label>
+                        <select class="form-control-modern" onchange="mapSelectToCheckbox(this, 'he')">
+                            <option value="" selected disabled>Pilih Level...</option>
+                            <option class="access-option-full" value="he-full">Full Access</option>
+                            <option class="access-option-restricted" value="he-restricted">Restricted</option>
+                            <option class="access-option-probation" value="he-probation">Probation</option>
+                        </select>
+                        <div class="d-none">
+                            <input type="checkbox" name="simper[]" value="he-full" id="he-full">
+                            <input type="checkbox" name="simper[]" value="he-restricted" id="he-restricted">
+                            <input type="checkbox" name="simper[]" value="he-probation" id="he-probation">
+                        </div>
+                    </div>
+
+                    <div id="simper-misc" class="col-md-3 simper-options" style="display:none;">
+                        <label class="form-label small">Miscellaneous</label>
+                        <select class="form-control-modern" onchange="mapSelectToCheckbox(this, 'mi')">
+                            <option value="" selected disabled>Pilih Level...</option>
+                            <option class="access-option-full" value="mi-full">Full Access</option>
+                            <option class="access-option-restricted" value="mi-restricted">Restricted</option>
+                            <option class="access-option-probation" value="mi-probation">Probation</option>
+                        </select>
+                        <div class="d-none">
+                            <input type="checkbox" name="simper[]" value="mi-full" id="mi-full">
+                            <input type="checkbox" name="simper[]" value="mi-restricted" id="mi-restricted">
+                            <input type="checkbox" name="simper[]" value="mi-probation" id="mi-probation">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <label class="form-label">Jam Operasional (Min)</label>
+                    <div class="input-wrapper">
+                        <input type="number" class="form-control-modern" id="jam_min" name="jam_min" placeholder="0">
+                        <i class="fa-regular fa-clock input-icon"></i>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Jam Operasional (Actual)</label>
+                    <div class="input-wrapper">
+                        <input type="number" class="form-control-modern" id="jam_aktual" name="jam_aktual" placeholder="0">
+                        <i class="fa-solid fa-clock-rotate-left input-icon"></i>
+                    </div>
+                </div>
+                <div class="col-md-4" id="masa-berlaku-sio-container" style="display: none;">
+                    <label class="form-label text-danger">Masa Berlaku SIO</label>
+                    <div class="input-wrapper">
+                        <input type="date" class="form-control-modern border-danger text-danger" id="masa_berlaku_sio" name="masa_berlaku_sio">
+                        <i class="fa-regular fa-calendar-xmark input-icon text-danger"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="animate-in delay-3 mb-5">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fa-solid fa-folder-tree"></i> Dokumen Pendukung
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <label class="form-label">SIM Polisi (JPG) <span class="text-danger">*</span></label>
+                    <div class="upload-area" id="simUploader">
+                        <i class="fa-solid fa-cloud-arrow-up fa-2x text-muted mb-2"></i>
+                        <div class="fw-bold small text-dark">Upload File</div>
+                        <small class="text-muted d-block" id="simPreview">Wajib diisi</small>
+                        <input type="file" id="sim" name="sim" accept=".jpg, .jpeg">
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <label class="form-label text-success">Sertifikat (Full)</label>
+                    <div class="upload-area" id="fullUploader">
+                        <i class="fa-solid fa-file-pdf fa-2x text-muted mb-2"></i>
+                        <div class="fw-bold small text-dark">Upload PDF</div>
+                        <small class="text-muted d-block" id="fullPreview">Opsional</small>
+                        <input type="file" id="Full" name="Full" accept=".pdf">
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <label class="form-label">SIO <span class="text-danger">*</span></label>
+                    <div class="upload-area" id="sioUploader">
+                        <i class="fa-solid fa-file-shield fa-2x text-muted mb-2"></i>
+                        <div class="fw-bold small text-dark">Upload SIO</div>
+                        <small class="text-muted d-block" id="sioPreview">Wajib untuk HE</small>
+                        <input type="file" id="sio" name="sio" accept=".pdf">
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <label class="form-label text-warning">Sertifikat (Restricted)</label>
+                    <div class="upload-area" id="restrictedUploader">
+                        <i class="fa-solid fa-file-contract fa-2x text-muted mb-2"></i>
+                        <div class="fw-bold small text-dark">Upload PDF</div>
+                        <small class="text-muted d-block" id="restrictedPreview">Format PDF</small>
+                        <input type="file" id="Restricted" name="Restricted" accept=".pdf">
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <label class="form-label">Ketentuan Jalan Hauling</label>
+                    <div class="upload-area" id="ketentuanUploader">
+                        <i class="fa-solid fa-road fa-2x text-muted mb-2"></i>
+                        <div class="fw-bold small text-dark">Upload PDF</div>
+                        <small class="text-muted d-block" id="ketentuanPreview">Format PDF</small>
+                        <input type="file" id="ketentuan" name="ketentuan" accept=".pdf">
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <label class="form-label text-danger">Hasil Probation</label>
+                    <div class="upload-area" id="probationUploader">
+                        <i class="fa-solid fa-award fa-2x text-muted mb-2"></i>
+                        <div class="fw-bold small text-dark">Upload PDF</div>
+                        <small class="text-muted d-block" id="probationPreview">Format PDF</small>
+                        <input type="file" id="Probation" name="Probation" accept=".pdf">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var baseLink = "/Controller/Function";
+
+    $(document).ready(function () {
+        // --- Init Uploaders ---
+        setupUploader('sim', 'simUploader', 'simPreview');
+        setupUploader('Full', 'fullUploader', 'fullPreview');
+        setupUploader('sio', 'sioUploader', 'sioPreview');
+        setupUploader('Restricted', 'restrictedUploader', 'restrictedPreview');
+        setupUploader('ketentuan', 'ketentuanUploader', 'ketentuanPreview');
+        setupUploader('Probation', 'probationUploader', 'probationPreview');
+
+        // --- Logic Visibility ---
+        $("input[name='jenis_kendaraan[]']").on('change', function() {
+            updateVisibility();
+            updateSimperVisibility();
+        });
+
+        // --- Initial Load ---
+        updateVisibility();
+        updateSimperVisibility();
+        getId();
+        getSimper();
+
+        // --- 🌟 SEARCH LOGIC 🌟 ---
+        const searchInput = $('#nik-search');
+        const searchResults = $('#custom-search-results');
+        let currentSearchRequest = null;
+
+        searchInput.on('input', function () {
+            const query = $(this).val().trim();
+            if (!query || query.length < 2) {
+                searchResults.removeClass('active');
+                return;
+            }
+
+            if (currentSearchRequest) currentSearchRequest.abort();
+
+            currentSearchRequest = $.ajax({
+                url: `/Simper/FindEmployees`,
+                method: "GET",
+                data: { q: query },
+                dataType: "json",
+                beforeSend() {
+                    searchResults.html('<div class="p-2 text-center text-muted small"><i class="fa-solid fa-spinner fa-spin"></i></div>').addClass('active');
+                }
+            })
+            .done(function (result) {
+                renderResults(result?.data ?? []);
+            })
+            .fail(function () { renderResults([]); })
+            .always(function () { currentSearchRequest = null; });
+        });
+
+        // Hide when click outside
+        $(document).on('click', function (e) {
+            if (!$(e.target).closest('.input-wrapper').length) {
+                searchResults.removeClass('active');
+            }
+        });
+
+        searchResults.on('click', '.search-item', function () {
+            const item = $(this).data('employee');
+            if (item) selectEmployee(item);
+        });
+
+        function renderResults(data) {
+            searchResults.empty();
+            if (!data || data.length === 0) {
+                searchResults.append('<div class="p-2 text-center text-muted small">Tidak ditemukan</div>');
+            } else {
+                data.forEach(item => {
+                    const nik = item.nik || item.NIK;
+                    const nama = item.nama || item.Nama;
+                    const dept = item.departemen || item.Departemen || '-';
+                    const initials = nama.substring(0,2).toUpperCase();
+
+                    const el = $(`
+                        <div class="search-item">
+                            <div class="avatar-char">${initials}</div>
+                            <div>
+                                <div class="fw-bold text-dark" style="font-size:0.9rem;">${nama}</div>
+                                <div class="text-muted small">${nik} - ${dept}</div>
+                            </div>
+                        </div>
+                    `);
+                    el.data('employee', item);
+                    searchResults.append(el);
+                });
+            }
+            searchResults.addClass('active');
+        }
+    });
+
+    // --- HELPER FUNCTIONS ---
+
+    function selectEmployee(employee) {
+        const nik = employee.nik || employee.NIK;
+        const nama = employee.nama || employee.Nama;
+
+        $('#nik-search').val(`${nik} - ${nama}`);
+        $('#nik').val(nik);
+        $('#nama').val(nama);
+        $('#departemen').val(employee.departemen || employee.Departemen);
+        $('#custom-search-results').removeClass('active');
+        $('#nik').trigger('change');
+
+        if (window.simper && typeof window.simper.populateData === 'function') {
+            window.simper.populateData(employee);
+        }
+    }
+
+    function setupUploader(inputId, zoneId, previewId) {
+        const input = document.getElementById(inputId);
+        const zone = document.getElementById(zoneId);
+        const preview = document.getElementById(previewId);
+        const icon = zone.querySelector('i');
+
+        input.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                zone.classList.add('active');
+                preview.textContent = this.files[0].name;
+                preview.className = 'text-success fw-bold small d-block';
+                icon.className = 'fa-solid fa-check fa-2x text-success mb-2';
+            } else {
+                zone.classList.remove('active');
+                preview.textContent = 'Belum ada file';
+                preview.className = 'text-muted small d-block';
+                // Reset icon based on type logic if needed, simplify here
+                icon.className = 'fa-solid fa-cloud-arrow-up fa-2x text-muted mb-2';
+            }
+        });
+    }
+
+    function mapSelectToCheckbox(selectEl, prefix) {
+        var val = selectEl.value;
+        $(`#${prefix}-full, #${prefix}-restricted, #${prefix}-probation`).prop('checked', false);
+        if(val) $(`#${val}`).prop('checked', true);
+    }
+
+    function updateVisibility() {
+        const selectedValues = $("input[name='jenis_kendaraan[]']:checked").map(function () { return $(this).val(); }).get();
+        const needsSio = selectedValues.some(val => val !== "Light Vehicle");
+        const sioUploaderColumn = $('#sioUploader').closest('.col-md-6');
+
+        if (needsSio) {
+            $('#masa-berlaku-sio-container').fadeIn();
+            sioUploaderColumn.fadeIn();
+        } else {
+            $('#masa-berlaku-sio-container').fadeOut();
+            sioUploaderColumn.fadeOut();
+        }
+    }
+
+    function updateSimperVisibility() {
+        const selectedVehicles = $(".jenis-kendaraan:checked").map(function () { return $(this).val(); }).get();
+        $("#jenis-simper").hide();
+        $(".simper-options").hide();
+        if (selectedVehicles.length > 0) {
+            $("#jenis-simper").fadeIn();
+            selectedVehicles.forEach((vehicle) => {
+                switch (vehicle) {
+                    case "Light Vehicle": $("#simper-lv").fadeIn(); break;
+                    case "Light Truck": $("#simper-lt").fadeIn(); break;
+                    case "Bus": $("#simper-bus").fadeIn(); break;
+                    case "Heavy Equipment": $("#simper-he").fadeIn(); break;
+                    case "Miscellaneous": $("#simper-misc").fadeIn(); break;
+                }
+            });
+        }
+    }
+
+    function getId() {
+        var permitId = $('#displayPermitId').text().trim();
+        if (!permitId || permitId === "0") return;
+
+        $.ajax({
+            url: `/MinePermit/GetId/${permitId}`,
+            type: 'GET',
+            dataType: 'json',
+            success: function (response) {
+                if (response.success && response.permitData) {
+                    var data = response.permitData;
+                    if(data.nik && data.nama) $('#nik-search').val(`${data.nik} - ${data.nama}`);
+
+                    $('#nik').val(data.nik || "");
+                    $('#nama').val(data.nama || "");
+                    $('#nomor').val(data.nomor || "");
+                    $('#perusahaan').val(data.perusahaan || "");
+                    $('#departemen').val(data.departemen || "");
+                    $('#permit_id').val(data.id || "");
+                    $('#employee_id').val(data.employeeId || "");
+                    $('#company_id').val(data.companyId || "");
+                    $('#tanggal').val(data.tanggal ? data.tanggal.split('T')[0] : '');
+                    updateMasaAktifFromPermitDate(data.tanggal);
+                    $('#tanggal_pengajuan').val(data.createdAt?.split('T')[0]);
+                }
+            }
+        });
+    }
+
+    function getSimper() {
+        var simperId = $('#displayId').text().trim();
+        if (!simperId || simperId === "0") return;
+
+        $("#btn_save_draft").addClass("d-none");
+        $("#btn_send_request").removeClass('d-none');
+
+        $.ajax({
+            url: `/Simper/GetSimperUnit/${simperId}`,
+            type: 'GET',
+            dataType: 'json',
+            success: function (response) {
+                if (response.status === 200 && response.data && response.data.length > 0) {
+                    var data = response.data[0];
+                    $('#id').val(data.id || "");
+                    $('#employee_id').val(data.employeeId || "");
+                    $('#req_id').val(data.reqId || "");
+
+                    $(".jenis-kendaraan").prop("checked", false);
+                    if (data.kendaraan) {
+                        data.kendaraan.split(", ").forEach(k => {
+                            $(`.jenis-kendaraan[value='${k}']`).prop("checked", true);
+                        });
+                    }
+
+                    $("input[name='simper[]']").prop("checked", false);
+                    if (data.akses) {
+                        data.akses.split(", ").map(s => s.trim()).forEach(s => {
+                            $(`input[name='simper[]'][value='${s}']`).prop("checked", true);
+                            let prefix = s.split('-')[0];
+                            $(`select[onchange*="'${prefix}'"]`).val(s);
+                        });
+                    }
+
+                    if (data.jenisSimper) {
+                         $(`input[name='jenis_simper'][value='${data.jenisSimper.trim()}']`).prop("checked", true);
+                    }
+
+                    $('#kacamata').prop("checked", (data.kacamata === true || data.kacamata === "true"));
+                    $("#jam_min").val(data.jamMin);
+                    $("#jam_aktual").val(data.jamAktual);
+
+                    updateVisibility();
+                    updateSimperVisibility();
+                }
+            }
+        });
+    }
+
+    function whenSimperReady(callback) {
+        if (window.simper) { callback(window.simper); return; }
+        const handler = () => { document.removeEventListener('simperReady', handler); callback(window.simper); };
+        document.addEventListener('simperReady', handler);
+    }
+
+    function updateMasaAktifFromPermitDate(dateValue) {
+        whenSimperReady(simperInstance => {
+            if (typeof simperInstance.setMinePermitDate === 'function') {
+                simperInstance.setMinePermitDate(dateValue);
+            }
+        });
+    }
+
+    function insertData(status) {
+        var link = "/Simper/Insert";
+        var jenisKendaraan = $('.jenis-kendaraan:checked').map(function(){return $(this).val();}).get();
+        var simper = $('input[name="simper[]"]:checked').map(function(){return $(this).val();}).get();
+        var jenis_simper = $('input[name="jenis_simper"]:checked').val() || '';
+
+        if (simper.length === 0) {
+            Swal.fire("Perhatian", "Harap pilih setidaknya satu jenis akses SIMPER.", "warning");
+            return;
+        }
+
+        var formData = {
+            Tanggal: $('#tanggal_pengajuan').val() || '',
+            Nomor: $('#nomor').val() || '',
+            Status: status,
+            Kacamata: $('#kacamata').is(':checked'),
+            EmployeeId: $('#employee_id').val(),
+            Departemen: $("#departemen").val(),
+            Kendaraan: jenisKendaraan.join(", "),
+            Akses: simper.join(", "),
+            jenis_simper: jenis_simper,
+            PermitId: $('#permit_id').val() || 0,
+            RefId: 0,
+            CompanyId: $('#company_id').val() || 0,
+            DeletedAt: null,
+            JamAktual: $('#jam_aktual').val() || 0,
+            JamMin: $('#jam_min').val() || 0,
+        };
+
+        $.ajax({
+            type: "POST",
+            url: link,
+            contentType: "application/json",
+            data: JSON.stringify(formData),
+            success: function (data) {
+                if (data.success) {
+                    Swal.fire("Sukses", data.message, "success");
+                    $("#id").val(data.data.id);
+                } else {
+                    Swal.fire("Gagal", data.message, "error");
+                }
+            },
+            error: function (xhr) {
+                Swal.fire("Error", "Terjadi kesalahan sistem", "error");
+            }
+        });
+    }
+
+    function handleSubmit(status) {
+         insertData(status);
+    }
+</script>

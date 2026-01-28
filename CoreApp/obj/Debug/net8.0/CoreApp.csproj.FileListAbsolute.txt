@@ -1,0 +1,264 @@
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\appsettings.Development.json
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\appsettings.json
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\CoreApp.exe
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\CoreApp.deps.json
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\CoreApp.runtimeconfig.json
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\CoreApp.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\CoreApp.pdb
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Humanizer.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.Build.Locator.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.CodeAnalysis.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.CodeAnalysis.Workspaces.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Caching.Memory.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.DependencyModel.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Logging.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Options.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\Mono.TextTemplating.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\RestSharp.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\System.CodeDom.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\System.Composition.AttributedModel.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\System.Composition.Convention.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\System.Composition.Hosting.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\System.Composition.Runtime.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\System.Composition.TypedParts.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\System.Diagnostics.DiagnosticSource.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\System.IO.Pipelines.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\System.Text.Encodings.Web.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\System.Text.Json.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\Project\MyMine\CoreApp\bin\Debug\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\CoreApp.csproj.AssemblyReference.cache
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\CoreApp.GeneratedMSBuildEditorConfig.editorconfig
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\CoreApp.AssemblyInfoInputs.cache
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\CoreApp.AssemblyInfo.cs
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\CoreApp.csproj.CoreCompileInputs.cache
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\CoreApp.MvcApplicationPartsAssemblyInfo.cache
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\staticwebassets.build.json
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\staticwebassets.development.json
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\staticwebassets\msbuild.CoreApp.Microsoft.AspNetCore.StaticWebAssets.props
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\staticwebassets\msbuild.build.CoreApp.props
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.CoreApp.props
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.CoreApp.props
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\staticwebassets.pack.json
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\scopedcss\bundle\CoreApp.styles.css
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\CoreApp.csproj.Up2Date
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\CoreApp.dll
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\refint\CoreApp.dll
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\CoreApp.pdb
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\CoreApp.genruntimeconfig.cache
+D:\Project\MyMine\CoreApp\obj\Debug\net8.0\ref\CoreApp.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\CoreApp.staticwebassets.endpoints.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\CoreApp.exe
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\CoreApp.deps.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\CoreApp.runtimeconfig.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\CoreApp.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\CoreApp.pdb
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\BouncyCastle.Cryptography.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\FluentFTP.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Humanizer.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\MailKit.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.Build.Locator.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.CodeAnalysis.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.CodeAnalysis.Workspaces.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Caching.Memory.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.DependencyModel.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Logging.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Options.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\MimeKit.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Mono.TextTemplating.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\Newtonsoft.Json.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\RestSharp.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\System.CodeDom.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\System.Composition.AttributedModel.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\System.Composition.Convention.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\System.Composition.Hosting.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\System.Composition.Runtime.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\System.Composition.TypedParts.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\System.Diagnostics.DiagnosticSource.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\System.IO.Pipelines.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\System.Text.Encodings.Web.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\System.Text.Json.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\bin\Debug\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\CoreApp.csproj.AssemblyReference.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\rpswa.dswa.cache.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\CoreApp.GeneratedMSBuildEditorConfig.editorconfig
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\CoreApp.AssemblyInfoInputs.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\CoreApp.AssemblyInfo.cs
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\CoreApp.csproj.CoreCompileInputs.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\CoreApp.MvcApplicationPartsAssemblyInfo.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\rjimswa.dswa.cache.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\scopedcss\bundle\CoreApp.styles.css
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\staticwebassets.build.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\staticwebassets.build.json.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\staticwebassets.development.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\CoreApp.csproj.Up2Date
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\CoreApp.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\refint\CoreApp.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\CoreApp.pdb
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\CoreApp.genruntimeconfig.cache
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\ref\CoreApp.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Debug\net8.0\swae.build.ex.cache

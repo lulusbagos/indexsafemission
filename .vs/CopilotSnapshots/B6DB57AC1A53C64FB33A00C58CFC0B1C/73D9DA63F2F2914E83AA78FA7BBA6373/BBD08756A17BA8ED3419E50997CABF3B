@@ -1,0 +1,979 @@
+﻿@{
+    ViewData["title"] = "Simper";
+    ViewData["subTitle"] = "PersonalData";
+    ViewData["script"] = "<script src='/app/js/simper.js?v=@DateTime.Now.Ticks'></script >";
+}
+
+<!-- CSS Alertify -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs/build/css/alertify.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs/build/css/themes/default.min.css">
+
+<!-- JavaScript Alertify -->
+<script src="https://cdn.jsdelivr.net/npm/alertifyjs/build/alertify.min.js"></script>
+
+<style>
+    .status-icon {
+        font-size: 1.5rem;
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        line-height: 24px;
+    }
+
+        .status-icon.loading::after {
+            content: '⏳'; /* Animasi loading */
+            color: orange;
+        }
+
+        .status-icon.success::after {
+            content: '✔'; /* Centang */
+            color: green;
+        }
+
+        .status-icon.error::after {
+            content: 'Pastikan Permite sudah selesai'; /* Ikon peringatan */
+            color: red;
+        }
+
+    .status-icon {
+        font-size: 1.5rem;
+        width: 30px;
+        height: 30px;
+        display: inline-block;
+    }
+
+    .row.align-items-center {
+        align-items: center; /* Ratakan konten vertikal */
+    }
+
+    .d-flex {
+        display: flex;
+    }
+
+    .align-items-center {
+        align-items: center; /* Vertikal */
+    }
+
+    .justify-content-center {
+        justify-content: center; /* Horizontal */
+    }
+
+    .is-invalid-file {
+        border-color: red !important;
+    }
+
+    .is-valid-file {
+        border-color: green !important;
+    }
+
+    .file-preview {
+        margin-left: 10px;
+        color: #28a745;
+        display: inline-block;
+    }
+
+    .dm-uploader {
+        position: relative;
+        border: 2px dashed #ccc;
+        padding: 10px;
+        border-radius: 5px;
+        text-align: center;
+        cursor: pointer;
+        background-color: #f9f9f9;
+        display: flex;
+        align-items: center;
+    }
+
+        .dm-uploader input[type="file"] {
+            display: none;
+        }
+
+    .checkmark {
+        display: none;
+        color: green;
+        font-size: 20px;
+        margin-left: 10px;
+    }
+
+        .checkmark.show {
+            display: inline;
+        }
+
+    .file-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .file-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+    .img-thumbnail {
+        transition: opacity 0.3s ease;
+    }
+
+        .img-thumbnail:hover {
+            opacity: 0.8;
+        }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+</style>
+
+<div class="modal fade" id="rejectedModal" tabindex="-1" aria-labelledby="rejectedModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Reason Rejected </h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24">
+                <form action="#">
+                    <div class="row">
+                        <div class="col-12 mb-20">
+                            <label for="name" class="form-label fw-semibold text-primary-light text-sm mb-8">Reason Rejected <span class="text-danger">*</span></label>
+                            <textarea id="notes" name="#0" class="form-control" rows="4" cols="50" placeholder="Enter a description..."></textarea>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-center gap-3">
+                            @* <button type="button" class="btn btn-sm border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-16 radius-8" onclick="reqAppDetail.onSendReject()">
+                                <iconify-icon icon="mynaui:send" class="text-xl"></iconify-icon> send rejection
+                            </button> *@
+                            <button type="button" class="btn rounded-pill btn-outline-danger-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" onclick="onSendReject()">
+                                <iconify-icon icon="mynaui:send" class="text-xl"></iconify-icon> Send rejection
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center bg-primary-success-gradient">
+        <h5 class="card-title mb-0">Mine Permit</h5>
+        @* <a href="~/MinePermit/Create" class="btn btn-sm btn-primary-600"><i class="ri-add-line"></i> Pengajuan Baru</a> *@
+        <div id="div_button_action" class="d-none">
+            <div class="btn-group" role="group">
+                <div class="btn-group" role="group">
+                    <button id="btn_status" type="button" class="btn btn-sm btn-outline-lilac-600 radius-12 px-20 py-12 d-flex align-items-center gap-2 dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        Status
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="btn_status" onclick="onChangeStatus(event)">
+                        <li><a class="dropdown-item" href="#" id="approved" data-status="APPROVED">Approved</a></li>
+                        <li><a class="dropdown-item" href="#" id="rejected" data-status="REJECTED">Rejected</a></li>
+                    </ul>
+                </div>
+                <button id="btn_send_request" type="button" class="btn btn-sm btn-outline-success-600 radius-12 px-20 py-12 d-flex align-items-center gap-2" onclick="onSendAction()">
+                    <iconify-icon icon="mynaui:send" class="text-xl"></iconify-icon> Konfirmasi
+                </button>
+            </div>
+        </div>
+        <div id="div_status_action" class="d-flex gap-3 d-none"></div>
+    </div>
+    <div class="card-body">
+        <p hidden>ID Simper: <span id="displayId">@Context.Request.Query["id"]</span></p>
+        <p hidden>ID Permit: <span id="displayPermitId">@Context.Request.Query["permitId"]</span></p>
+        <form id="formBS">
+            <div class="row">
+                <!-- Gambar -->
+                <div class="col-md-4">
+                    <img src="~/template/depan.png" style="width: 80%; height: auto;" />
+                </div>
+
+                <!-- Form -->
+                <div class="col-md-8">
+                    <!-- Hidden Row -->
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-md-3">
+                            <label for="employee_id" class="form-label">Employee ID <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="employee_id" name="employee_id" readonly>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="id" class="form-label">ID</label>
+                            <input type="text" class="form-control" id="id" name="id" readonly>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="permit_id" class="form-label">Permit ID</label>
+                            <input type="text" class="form-control" id="permit_id" name="permit_id" readonly>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="req_id" class="form-label">Request ID <span class="text-danger"></span></label>
+                            <input type="text" class="form-control" id="req_id" name="req_id" placeholder="" readonly>
+                        </div>
+                    </div>
+
+                    <!-- NIK & Info Pekerja -->
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-md-3">
+                            <label for="nik_pegawai" class="form-label">NIK / NRP Pegawai <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nik" name="nik" placeholder="No Pegawai" required>
+                        </div>
+                        <div class="col-md-3 text-center d-flex align-items-center justify-content-center">
+                            <span id="nik-status" class="status-icon"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="nama" class="form-label">Nama Pekerja</label>
+                            <input type="text" class="form-control" id="nama" name="nama" placeholder="Nama Pekerja" readonly>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="nomor" class="form-label">Nomor Permit</label>
+                            <input type="text" class="form-control" id="nomor" name="nomor" placeholder="Nomor" readonly>
+                        </div>
+                    </div>
+
+                    <!-- Tanggal & Masa Aktif -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="tanggal" class="form-label">Tanggal MinePermit <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="tanggal" name="tanggal" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="masa_aktif" class="form-label">Masa Aktif Mine Permit <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="masa_aktif" name="masa_aktif" style="color: yellow; font-weight: bold;" readonly>
+                        </div>
+                    </div>
+
+                    <!-- Perusahaan & Departemen -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="perusahaan" class="form-label">Perusahaan</label>
+                            <input type="text" class="form-control" id="perusahaan" name="perusahaan" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="departemen" class="form-label">Departemen</label>
+                            <input type="text" class="form-control" id="departemen" name="departemen" readonly>
+                        </div>
+                    </div>
+
+                    <!-- Jabatan & Email -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="jabatan" class="form-label">Jabatan</label>
+                            <input type="text" class="form-control" id="jabatan" name="jabatan" maxlength="45" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" readonly>
+                        </div>
+                    </div>
+
+                    <!-- Header -->
+                    <div class="card-header fw-bold" style="border-bottom: 2px solid gray; color: black;"></div>
+
+                    <!-- Kendaraan -->
+                    <div class="card mb-3">
+                        <div class="card-header fw-bold" style="border-bottom: 2px solid gray; color: black;">
+                            Kendaraan yang Boleh Dioperasikan oleh yang Bersangkutan
+                        </div>
+                    </div>
+
+                    <!-- Tanggal Pengajuan & Jenis Pengajuan -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="tanggal_pengajuan" class="form-label">Tgl. Pengajuan <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="tanggal_pengajuan" name="tanggal_pengajuan" readonly>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Jenis Pengajuan <span class="text-danger">*</span></label>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="jenis_simper" value="Baru">
+                                    <label class="form-check-label">Pembuatan SIMPER</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="jenis_simper" value="Perpanjangan">
+                                    <label class="form-check-label">Perpanjangan SIMPER</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="jenis_simper" value="SkillUp">
+                                    <label class="form-check-label">Skill UP</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="kacamata" class="form-label">Menggunakan Kacamata</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="true" name="kacamata" id="kacamata">
+                                <label class="form-check-label" for="kacamata">Ya</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Jenis Kendaraan <span class="text-danger">*</span></label>
+                            <div class="d-flex flex-wrap gap-3">
+                                <div class="form-check">
+                                    <input class="form-check-input jenis-kendaraan" type="checkbox" name="jenis_kendaraan[]" value="Light Vehicle" id="lv">
+                                    <label class="form-check-label" for="lv">Light Vehicle</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input jenis-kendaraan" type="checkbox" name="jenis_kendaraan[]" value="Light Truck" id="lt">
+                                    <label class="form-check-label" for="lt">Light Truck</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input jenis-kendaraan" type="checkbox" name="jenis_kendaraan[]" value="Bus" id="bus">
+                                    <label class="form-check-label" for="bus">Bus</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input jenis-kendaraan" type="checkbox" name="jenis_kendaraan[]" value="Heavy Equipment" id="he">
+                                    <label class="form-check-label" for="he">Heavy Equipment</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input jenis-kendaraan" type="checkbox" name="jenis_kendaraan[]" value="Miscellaneous" id="misc">
+                                    <label class="form-check-label" for="misc">Miscellaneous</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Row 6: Tipe Kendaraan & Jenis SIMPER -->
+            <div class="row mb-3" id="form-container">
+                <div id="jenis-simper" class="row mb-3" style="display: none;" readonly>
+                    <div class="col-md-12">
+                        <label class="form-label"><span class="text-danger"> Pilih salah satu jenis simper</span></label>
+                        <div class="row">
+                            <!-- SIMPER Light Vehicle -->
+                            <div id="simper-lv" class="col-md-2 simper-options" style="display: none;">
+                                <label class="form-label">SIMPER Light Vehicle</label>
+                                <div class="d-flex flex-column gap-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="lv-full">
+                                        <label class="form-check-label" style="color: green; font-weight: bold;">Full (Akses Penuh)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="lv-restricted">
+                                        <label class="form-check-label" style="color: orange; font-weight: bold;">Restricted (terbatas)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="lv-probation">
+                                        <label class="form-check-label" style="color: red; font-weight: bold;">Probation (percobaan)</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SIMPER Light Truck -->
+                            <div id="simper-lt" class="col-md-2 simper-options" style="display: none;">
+                                <label class="form-label">SIMPER Light Truck</label>
+                                <div class="d-flex flex-column gap-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="lt-full">
+                                        <label class="form-check-label" style="color: green; font-weight: bold;">Full (Akses Penuh)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="lt-restricted">
+                                        <label class="form-check-label" style="color: orange; font-weight: bold;">Restricted (terbatas)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="lt-probation">
+                                        <label class="form-check-label" style="color: red; font-weight: bold;">Probation (percobaan)</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SIMPER Bus -->
+                            <div id="simper-bus" class="col-md-2 simper-options" style="display: none;">
+                                <label class="form-label">SIMPER Bus</label>
+                                <div class="d-flex flex-column gap-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="bs-full">
+                                        <label class="form-check-label" style="color: green; font-weight: bold;">Full (Akses Penuh)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="bs-restricted">
+                                        <label class="form-check-label" style="color: orange; font-weight: bold;">Restricted (terbatas)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="bs-probation">
+                                        <label class="form-check-label" style="color: red; font-weight: bold;">Probation (percobaan)</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SIMPER Heavy Equipment -->
+                            <div id="simper-he" class="col-md-2 simper-options" style="display: none;">
+                                <label class="form-label">SIMPER Heavy Equipment</label>
+                                <div class="d-flex flex-column gap-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="he-full">
+                                        <label class="form-check-label" style="color: green; font-weight: bold;">Full (Akses Penuh)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="he-restricted">
+                                        <label class="form-check-label" style="color: orange; font-weight: bold;">Restricted (terbatas)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="he-probation">
+                                        <label class="form-check-label" style="color: red; font-weight: bold;">Probation (percobaan)</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SIMPER Miscellaneous -->
+                            <div id="simper-misc" class="col-md-2 simper-options" style="display: none;">
+                                <label class="form-label">SIMPER Miscellaneous</label>
+                                <div class="d-flex flex-column gap-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="mi-full">
+                                        <label class="form-check-label" style="color: green; font-weight: bold;">Full (Akses Penuh)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="mi-restricted">
+                                        <label class="form-check-label" style="color: orange; font-weight: bold;">Restricted (terbatas)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="simper[]" value="mi-probation">
+                                        <label class="form-check-label" style="color: red; font-weight: bold;">Probation (percobaan)</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="jam_min" class="form-label">Jam Operasional (Standart Minimum) <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" id="jam_min" name="jam_min" placeholder="Standart Minimum" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="jam_aktual" class="form-label">Jam Operasional (Actual) <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" id="jam_aktual" name="jam_aktual" placeholder="Actual" required>
+                </div>
+                <div class="col-md-3" id="masa-berlaku-sio-container" style="display: none;">
+                    <label for="masa_berlaku_sio" class="form-label">Masa Berlaku SIO <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" id="masa_berlaku_sio" name="masa_berlaku_sio">
+                </div>
+
+                <div class="card-header fw-bold" style="border-bottom: 2px solid gray; color: black;">
+                </div>
+                <div class="card-header fw-bold" style="border-bottom: 2px solid gray; color: black;">
+                    Lampiran dokumen
+                </div>
+                <div class="card-body">
+                    <div class="container mt-4">
+                        <div class="row row-cols-1 row-cols-md-3 g-4" id="file-container">
+                            <!-- Dokumen Cards akan di-generate oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                <div class="card-header fw-bold" style="border-bottom: 2px solid gray; color: black;">
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<script>
+    var baseLink = '@Url.Action("Function", "Controller")';
+
+    $(document).ready(function () {
+
+        $(".simper-options input[type='checkbox']").on("change", function () {
+            // Cari parent .simper-options dari checkbox yang sedang dipilih
+            var parent = $(this).closest(".simper-options");
+
+            // Jika checkbox saat ini dicentang, hapus centang dari checkbox lain dalam kategori yang sama
+            if ($(this).is(":checked")) {
+                parent.find("input[type='checkbox']").not(this).prop("checked", false);
+            }
+        });
+        $("input[name='jenis_kendaraan[]']").on('change', updateVisibility);
+        $(".jenis-kendaraan").on('change', updateSimperVisibility);
+
+        $("#kacamata").on("change", function () {
+            if ($(this).is(":checked")) {
+                $("#icon-kacamata").show().css({ "font-size": "70px", "width": "70px", "height": "70px" });
+            } else {
+                $("#icon-kacamata").hide();
+            }
+        });
+        updateVisibility();
+        updateSimperVisibility();
+        getId();
+        getSimper();
+        GetSimperDoc()
+    });
+
+    function GetSimperDoc() {
+        var baseUrl = baseLink.replace("Controller", "Simper").replace("Function", "Doc");
+        var simperId = $('#displayId').text().trim();
+        console.log("Simper ID:", simperId);
+
+        if (!simperId || simperId === "0") {
+            console.warn("Simper ID tidak valid atau kosong.");
+            return;
+        }
+
+        var documents = ["sim", "Restricted", "ketentuan", "Probation", "Full"];
+        var fileContainer = $("#file-container");
+        fileContainer.empty();
+
+        documents.forEach(function (documentName) {
+            var apiUrl = `${baseUrl}/${simperId}/${documentName}`;
+
+            $.ajax({
+                url: apiUrl,
+                method: 'GET',
+                xhrFields: {
+                    responseType: 'blob'
+                },
+                success: function (response, status, xhr) {
+                    var contentType = xhr.getResponseHeader("Content-Type");
+                    var blob = new Blob([response], { type: contentType });
+                    var objectUrl = URL.createObjectURL(blob);
+                    var fileCard = '';
+
+                    if (contentType.startsWith("image/")) {
+                        fileCard = `
+                                <div class="col">
+                                    <div class="file-card text-center p-3 border rounded-3 bg-white shadow-sm">
+                                        <img src="${objectUrl}" class="file-preview img-thumbnail rounded" style="width: 100%; height: 300px; object-fit: cover;" />
+                                        <div class="file-name mt-3">
+                                            <h6 class="fw-bold text-dark">${documentName}</h6>
+                                            <a href="${objectUrl}" target="_blank" class="btn btn-sm btn-primary mt-2">
+                                                <i class="fa fa-eye"></i> Lihat Dokumen
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>`;
+                    } else if (contentType === "application/pdf") {
+                        fileCard = `
+                                <div class="col">
+                                    <div class="file-card text-center p-3 border rounded-3 bg-white shadow-sm">
+                                        <iframe src="${objectUrl}" class="file-preview" style="width: 100%; height: 300px; border: none;"></iframe>
+                                        <div class="file-name mt-3">
+                                            <h6 class="fw-bold text-dark">${documentName}</h6>
+                                            <a href="${objectUrl}" target="_blank" class="btn btn-sm btn-primary mt-2">
+                                                <i class="fa fa-eye"></i> Lihat Dokumen
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>`;
+                    } else {
+                        console.warn(`File ${documentName} memiliki tipe yang tidak didukung: ${contentType}`);
+                    }
+
+                    fileContainer.append(fileCard);
+                },
+                error: function (xhr, status, error) {
+                    console.error(`Error loading ${documentName}:`, error);
+                }
+            });
+        });
+    }
+    function insertData(status) {
+        var link = "/Simper/Insert";
+
+        var jenisKendaraan = [];
+        $('.jenis-kendaraan:checked').each(function () {
+            jenisKendaraan.push($(this).val());
+        });
+
+        var simper = [];
+        $('input[name="simper[]"]:checked').each(function () {
+            simper.push($(this).val());
+        });
+
+        var jenis_simper = $('input[name="jenis_simper"]:checked').val() || '';
+
+        if (simper.length === 0) {
+            alertify.notify('Harap pilih setidaknya satu jenis SIMPER.', 'error', 5);
+            return;
+        }
+
+        var formData = {
+            tanggal: $('#tanggal_pengajuan').val() || '',
+            Nomor: $('#nomor').val() || '',
+            status: status,
+            kacamata: $('#kacamata').is(':checked') ? true : false,
+            EmployeeId: $('#employee_id').val() || 0,
+            Kendaraan: jenisKendaraan.join(", "),
+            Akses: simper.join(", "),
+            jenis_simper: jenis_simper,
+            PermitId: $('#id').val() || 0,
+            refId: 0,
+            CompanyId: $('#company_id').val() || 0,
+            deletedAt: null,
+            JamAktual: $('#jam_aktual').val() || 0,
+            JamMin: $('#jam_min').val() || 0,
+        };
+
+        console.log("Data yang akan dikirim:", formData);
+
+        $.ajax({
+            type: "POST",
+            url: link,
+            contentType: "application/json",
+            dataType: "json", // Expect JSON response
+            data: JSON.stringify(formData),
+            success: function (data) {
+                console.log("Server Response:", data);
+                if (data.success) {
+                    alertify.notify(data.message, 'success', 5);
+                    setTimeout(function () {
+                        location.reload();
+                    }, 2000);
+                } else {
+                    alert(data.message);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("AJAX Error:", xhr.responseText);
+                alert('Terjadi kesalahan: ' + error);
+            }
+        });
+    }
+
+    function initializeFileUpload(inputId, checkId, previewId) {
+        const input = document.getElementById(inputId);
+        const checkmark = document.getElementById(checkId);
+        const preview = document.getElementById(previewId);
+
+        input.parentElement.addEventListener('click', function () {
+            input.click();
+        });
+
+        input.addEventListener('change', function () {
+            const file = input.files[0];
+
+            if (file) {
+                checkmark.classList.add('show');
+                preview.textContent = file.name;
+                input.classList.add('is-valid-file');
+            } else {
+                checkmark.classList.remove('show');
+                preview.textContent = '';
+                input.classList.remove('is-valid-file');
+            }
+        });
+    }
+
+    function updateVisibility() {
+        const selectedValues = $("input[name='jenis_kendaraan[]']:checked").map(function () {
+            return $(this).val();
+        }).get();
+
+        const showElements = selectedValues.some(
+            (value) => value !== "Light Vehicle" && value !== "Bus"
+        );
+
+        if (showElements) {
+            $('#masa-berlaku-sio-container').show();
+            $('#sio').parent().show();
+        } else {
+            $('#masa-berlaku-sio-container').hide();
+            $('#sio').parent().hide();
+        }
+    }
+
+    function updateSimperVisibility() {
+        const selectedVehicles = $(".jenis-kendaraan:checked").map(function () {
+            return $(this).val();
+        }).get();
+
+        $("#jenis-simper").hide();
+        $(".simper-options").hide();
+        if (selectedVehicles.length > 0) {
+            $("#jenis-simper").show();
+            selectedVehicles.forEach((vehicle) => {
+                switch (vehicle) {
+                    case "Light Vehicle":
+                        $("#simper-lv").show();
+                        break;
+                    case "Bus":
+                        $("#simper-bus").show();
+                        break;
+                    case "Light Truck":
+                        $("#simper-lt").show();
+                        break;
+                    case "Heavy Equipment":
+                        $("#simper-he").show();
+                        break;
+                    case "Miscellaneous":
+                        $("#simper-misc").show();
+                        break;
+                    default:
+                        break;
+                }
+            });
+        }
+    }
+
+    function getId() {
+        var permitId = $('#displayPermitId').text().trim();
+        if (!permitId || permitId === "0") {
+            return;
+        }
+
+        $.ajax({
+            url: `/MinePermit/GetId/${permitId}`,
+            type: 'GET',
+            dataType: 'json',
+            success: function (response) {
+                if (response.success && response.permitData) {
+                    var data = response.permitData;
+                    console.log("Permit Data:", data);
+                    $('#nik').val(data.nik || "").prop('readonly', true);
+                    $('#nama').val(data.nama || "");
+                    $('#nomor').val(data.nomor || "");
+                    $('#perusahaan').val(data.perusahaan || "");
+                    $('#departemen').val(data.departemen || "");
+                    $('#jabatan').val(data.jabatan || "");
+                    $('#email').val(data.email || "");
+                    $('#permit_id').val(data.id || "");
+                    // $('#employee_id').val(data.employeeId || "");
+                    // $('#id').val(data.id || "");
+                    $('#company_id').val(data.companyId || "");
+                    simper.setMinePermitDate(data.tanggal);
+                    $('#tanggal_pengajuan').val(data.createdAt?.split('T')[0]);
+
+                } else {
+                    console.log("No data found for the provided Permit ID.");
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching permit data:", status, error);
+                console.log("Response text:", xhr.responseText);
+            }
+        });
+
+    }
+
+    function getSimper() {
+        var simperId = $('#displayId').text().trim();
+        if (!simperId || simperId === "0") {
+
+            return;
+        }
+
+        $.ajax({
+            url: `/Simper/GetSimperUnit/${simperId}`,
+            type: 'GET',
+            dataType: 'json',
+            success: function (response) {
+                // console.log("Full API Response:", response);
+
+                if (response.status === 200 && response.data && response.data.length > 0) {
+                    var data = response.data[0];
+                    console.log("Simper Data:", data);
+                    $('#id').val(data.id || "");
+                    $('#employee_id').val(data.employeeId || "");
+                    $('#req_id').val(data.reqId || "");
+                    $("#div_status_action").html(data.status)
+                    if (data.status == "WAITING") {
+                        $("#div_button_action").removeClass("d-none");
+                        $("#div_status_action").addClass("d-none");
+                    } else {
+                        let el = statusColor.find(x => x.name == req.request.requestStatus);
+                        $("#div_button_action").addClass("d-none");
+                        $("#div_status_action").removeClass("d-none");
+                        $("#div_status_action").text(helper.capitalizeWord(req.request.requestStatus.replaceAll("_", " ")) + " approval").addClass(el.class);
+                    }
+
+                    // Reset semua checkbox kendaraan
+                    $(".jenis-kendaraan").prop("checked", false);
+                    if (data.kendaraan && typeof data.kendaraan === "string") {
+                        let kendaraanList = data.kendaraan.split(", ");
+                        kendaraanList.forEach(function (kendaraan) {
+                            let kendaraanCheckbox = $(`.jenis-kendaraan[value='${kendaraan}']`);
+                            if (kendaraanCheckbox.length) {
+                                kendaraanCheckbox.prop("checked", true);
+                            }
+                        });
+                    }
+
+
+                    $("input[name='simper[]']").prop("checked", false); // Reset semua checkbox SIMPER
+
+                    if (data.akses && typeof data.akses === "string") {
+                        let simperList = data.akses.split(", ").map(item => item.trim()); // Pastikan tidak ada spasi berlebih
+
+                        simperList.forEach(function (simper) {
+                            let simperCheckbox = $(`input[name='simper[]'][value='${simper}']`);
+                            if (simperCheckbox.length > 0) {
+                                simperCheckbox.prop("checked", true);
+                                simperCheckbox.closest(".simper-options").show(); // Tampilkan kategori jika ada akses
+                            } else {
+                                console.warn("SIMPER tidak ditemukan:", simper);
+                            }
+                        });
+
+                        // Tampilkan div utama hanya jika ada akses yang dicentang
+                        if (simperList.length > 0) {
+                            $("#jenis-simper").show();
+                        } else {
+                            $("#jenis-simper").hide();
+                        }
+                    } else {
+                        console.warn("Data SIMPER tidak tersedia atau tidak valid:", data.akses);
+                    }
+
+
+                    $("input[name='jenis_simper']").prop("checked", false); // Reset semua pilihan
+
+                    // Cek apakah jenisSimper ada dalam data
+                    if (data.jenisSimper && typeof data.jenisSimper === "string") {
+                        let jenisSimperValue = data.jenisSimper.trim();
+                        let jenisSimperRadio = $(`input[name='jenis_simper'][value='${jenisSimperValue}']`);
+
+                        if (jenisSimperRadio.length > 0) {
+                            jenisSimperRadio.prop("checked", true);
+                        } else {
+                            console.warn("Jenis Pengajuan tidak ditemukan:", jenisSimperValue);
+                        }
+                    } else {
+                        console.warn("Data jenisSimper tidak tersedia atau tidak valid:", data.jenisSimper);
+                    }
+
+
+                    // Perbaikan input kacamata
+                    if (data.kacamata !== undefined) {
+                        let isKacamataChecked = (data.kacamata === true || data.kacamata === "true" || data.kacamata === 1 || data.kacamata === "1");
+                        $('#kacamata').prop("checked", isKacamataChecked);
+                    }
+
+                    // Set nilai Jam Operasional Standar Minimum dan Aktual
+                    if (data.jamMin !== undefined && data.jamMin !== null) {
+                        $("#jam_min").val(data.jamMin);
+                    } else {
+                        console.warn("Data jamMin tidak tersedia atau tidak valid:", data.jamMin);
+                    }
+
+                    if (data.jamAktual !== undefined && data.jamAktual !== null) {
+                        $("#jam_aktual").val(data.jamAktual);
+                    } else {
+                        console.warn("Data jamAktual tidak tersedia atau tidak valid:", data.jamAktual);
+                    }
+
+                    // Pastikan update visibilitas setelah data dimuat
+                    updateSimperVisibility();
+
+                } else {
+                    console.log("No data found for the provided Simper ID.");
+                    alertify.notify('Tidak ada data untuk SIMPER ini.', 'warning', 5);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching permit data:", status, error);
+                console.log("Response text:", xhr.responseText);
+            }
+        });
+    }
+
+    async function onChangeStatus(event) {
+        if ($(event.target).hasClass('dropdown-item')) {
+            statusSelected = $(event.target).data('status');
+            $('#btn_status').text($(event.target).text()); // Menyesuaikan teks dengan item yang dipilih
+            $('#btn_status').attr("data-status", statusSelected);
+        }
+    }
+
+    let reqStatus = "";
+    let notes = "";
+    async function onSendAction() {
+        reqStatus = $("#btn_status").attr("data-status");
+        if (reqStatus) {
+            if (reqStatus == 'REJECTED') {
+                await $("#rejectedModal").modal('show');
+            } else {
+                await onSendRequest();
+            }
+        } else {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Please change status approve!!!",
+                //footer: '<a href="#">Why do I have this issue?</a>'
+            });
+        }
+    }
+    // send request if reject
+    async function onSendReject() {
+        reqStatus = $("#btn_status").attr("data-status");
+        notes = $("#notes").val();
+        await onSendRequest();
+    }
+        // send request if approve
+    async function onSendRequest() {
+        let id = $("#permit_id").val();
+        let data = {
+            DocIdString: $("#id").val(),
+            Nomor: $("#nomor").val(),
+            ReqId: $("#req_id").val(),
+            EmployeeId: $("#nik").val(),
+            Module: "SIMPER",
+            RequestStatus: "COMPLETE",
+        };
+        console.log("data:", id, data)
+        
+        fetch("/RequestApproval/Request/Create/" + id, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(async data => {
+                console.log('Success send request:', data.data);
+                await sendNotification(data.data.value.id, data.data.value.reqRoleId, data.data.value.module);
+                Swal.fire({
+                    title: "Good job!",
+                    text: "Terimakasih atas respon pengajuan yang telah dikirim!!!",
+                    icon: "success"
+                });
+                let el = statusColor.find(x => x.name == data.data.value.requestStatus);
+                $("#div_button_action").addClass("d-none");
+                $("#div_status_action").removeClass("d-none");
+                $("#div_status_action").text(helper.capitalizeWord(data.data.value.requestStatus.replaceAll("_", " ")) + " ").addClass(el.class);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    }
+        // send
+    async function sendNotification(id, roleId, modul) {
+        let param = {
+            reqAppovalId: id,
+            roleId: roleId,
+            module: modul,
+        }
+        console.log("param notif: ", param);
+        fetch("/Notification/Create", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(param)
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Success:', data);
+                Swal.fire({
+                    title: "Good job!",
+                    text: "Terimakasih atas respon pengajuan yang telah dikirim!!!",
+                    icon: "success"
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    }
+</script>

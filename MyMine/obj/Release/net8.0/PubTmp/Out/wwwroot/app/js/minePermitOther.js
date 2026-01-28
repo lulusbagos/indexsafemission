@@ -1,0 +1,855 @@
+﻿const minePermit = {
+    data: {
+        session: {},
+        permit: {},
+        empty_element: [],
+    },
+    init: async () => {
+        var sessionData = JSON.parse(document.getElementById('form_permit').getAttribute('data-session'));
+        if (sessionData) {
+            console.log("sessionData: ", sessionData);
+            minePermit.data.session = sessionData;
+        }
+
+        await minePermit.fetchLocation();
+        var elementData = document.getElementById('data_permit').getAttribute('data-permit');
+        if (elementData != "null") {
+            var permitData = JSON.parse(elementData);
+            console.log("permitData:", permitData);
+            minePermit.data.permit = permitData;
+            if (elementData) {
+                await minePermit.fetchPermit(permitData);
+                await minePermit.fetchDocument(permitData);
+                $("#btn_send_request").removeClass("d-none");
+                if (permitData.status == "DRAFT") {
+                    $("#div_button_action").removeClass("d-none");
+                    $("#div_status_action").addClass("d-none");
+                } else {
+                    let el = statusColor.find(x => x.name == permitData.status);
+                    $("#div_button_action").addClass("d-none");
+                    $("#div_status_action").removeClass("d-none");
+                    $("#div_status_action").text(helper.capitalizeWord(permitData.status) + " approval").addClass(el.class);
+                }
+            }
+        } else {
+            $("#div_button_action").removeClass("d-none");
+        }
+    },
+    fetchPermit: async (permit) => {
+        console.log("fetch permit:", permit);
+        $('#pills-attachment-tab').removeClass('disabled');
+        $("#type_permit").removeClass("d-none");
+        $("#permit_id").val(permit.id);
+        $("#nomor").val(permit.nomor);
+        $("#reqid").val(permit.reqId);
+        helper.setRadiosChecked("radioRequest", permit.pengajuan);
+        helper.setRadiosChecked("radioMinePermit", permit.tipePengajuan);
+        $("#employee_company").val(permit.perusahaan);
+        $("#employee_nik").val(permit.nik)
+        $("#employee_name").val(permit.nama);
+        $("#employee_department").val(permit.departemen);
+        $("#employee_level").val(permit.jabatan);
+        $("#employee_position").val(permit.posisi);
+        $("#employee_email").val(permit.email);
+        $("#work_start_date").val(helper.format_yyyy_mm_dd(permit.mulaiKerja));
+        $("#nik_ktp").val(permit.ktp);
+        $("#birth_place").val(permit.tmpLahir);
+        $("#birth_date").val(helper.format_yyyy_mm_dd(permit.tglLahir));
+        $("#religion").val(permit.agama);
+        helper.setRadiosChecked("radioGender", permit.kelamin);
+        $("#marital_status").val(permit.pernikahan);
+        $("#citizen").val(permit.warganegara);
+        $("#country").val(permit.negara);
+        $("#blood_type").val(permit.darah);
+        $("#last_education").val(permit.pendidikan);
+        $("#address").val(permit.alamat);
+        $("#city").val(permit.kabupaten);
+        $("#subdistrict").val(permit.kecamatan);
+        $("#village").val(permit.kelurahan);
+        $("#province").val(permit.provinsi);
+        $("#phone_number").val(permit.noHp);
+        $("#whatsapp").val(permit.noWa);
+        $("#private_email").val(permit.emailPribadi);
+        $("#emergency_phone").val(permit.kontakDarurat);
+        $("#emergency_name").val(permit.kontakNama);
+        $("#emergency_relation").val(permit.kontakHubungan);
+        $("#work_end_date").val(permit.akhirKerja ? helper.format_yyyy_mm_dd(permit.akhirKerja) : null);
+        helper.setCheckboxesChecked("checkAccess", permit.aksesLokasi.split(","));
+        if (permit.nilaiInduksi) {
+            $("#nilai_induksi").text(`hasil nilai induksi: ${permit.nilaiInduksi}`);
+            if (permit.nilaiInduksi <= 50) {
+                $("#nilai_induksi").addClass("text-danger")
+            } else if (permit.nilaiInduksi <= 70) {
+                $("#nilai_induksi").addClass("text-warning-700")
+            } else {
+                $("#nilai_induksi").addClass("text-success-700")
+            }
+        }
+
+        if (permit.nomor) {
+            $("#identity_register").removeClass("d-none");
+        }
+
+        if (permit.aksesLokasi.includes("GHND") || permit.aksesLokasi.includes("BLAST")) {
+            $('#attachment_bahan_peledak').removeClass("d-none");
+        } else {
+            $('#attachment_bahan_peledak').addClass("d-none");
+        }
+
+        if (permit.tipePengajuan == "PERPANJANGAN") {
+            $('#attachment_foto_permit').removeClass('d-none');
+        } else {
+            $('#attachment_foto_permit').addClass('d-none');
+        }
+
+        if (permit.warganegara == "WNA") {
+            $("#attachment_wna").removeClass("d-none");
+        }
+
+        if (permit.oneDbMcus && permit.oneDbMcus.length > 0) {
+            //alert("mcu")
+            let html = ``;
+            permit.oneDbMcus.forEach((x) => {
+                html = `<div id="attachment_mcu_${x.idMcu}" class="d-flex gap-20 my-12">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-sm mb-8">
+                        <div class="my-8">Tanggal MCU: ${helper.format_date_fullmonth_witout_time(new Date(x.tglMcu))} - <span class="fst-italic">${x.hasilMcu}</span></div>
+                        <div>Keterangan: ${x.ketMcu}</div>
+                        </label >
+                    </div>
+                    <div class="mb-8 upload-container">
+                        <button id="btn_${x.idMcu}" class="btn btn-sm btn-outline-success-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" data-url="${x.urlFilePath}" onclick="minePermit.onShowOndb(this)">
+                            <iconify-icon icon="solar:download-outline" class="text-xl icon"></iconify-icon> 
+                            <iconify-icon icon="svg-spinners:blocks-shuffle-3" class="text-xl loader_file d-none"></iconify-icon> 
+                            Unduh File
+                        </button>
+                    </div>
+                </div>`
+                $("#attachment_mcu").append(html);
+            });
+        }
+
+        if (permit.oneDbEmployee) {
+            let html = `<div class=" d-inline-flex align-items-center gap-20">
+                    <div>
+                        <label for="logo" class="form-label fw-semibold text-primary-light text-sm mb-8">Pendukung [pdf] </label>
+                    </div>
+                    <div class="mb-8 upload-container d-inline-flex align-items-center gap-3">
+                        <button id="btn_support" class="btn btn-sm btn-outline-success-600 radius-8 px-20 py-11 d-flex align-items-center gap-2" data-url="${permit.oneDbEmployee.urlFilePath}" onclick="minePermit.onShowOndb(this)">
+                            <iconify-icon icon="solar:download-outline" class="text-xl icon"></iconify-icon> 
+                            <iconify-icon icon="svg-spinners:blocks-shuffle-3" class="text-xl loader_file d-none"></iconify-icon> 
+                            Unduh File
+                        </button>
+                    </div>
+                </div>`;
+            $("#attachment_support").html(html)
+        }
+
+        /*setTimeout(() => {
+            $("#employee_company").val(permit.companyId);
+            $('#employee_company').trigger('change');
+        }, 300)
+
+        setTimeout(() => {
+            $("#employee_level").val(permit.idJabatan);
+            $('#employee_level').trigger('change');
+        }, 1000);*/
+        $("#link_induksi").attr("href", permit.inductionLink).text(permit.inductionLink);
+    },
+    fetchDocument: async (permitData) => {
+        const response = await fetch("/MinePermit/Documents/" + permitData.id, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            },
+        });
+        if (response.ok) {
+            const result = await response.json();
+            if (result.status == 200) {
+                result.data.forEach(function (d) {
+                    let filePath = d.filePath.replace(/\\/g, '~');
+                    if (d.documentName == "FOTO") {
+                        $.ajax({
+                            // url: '/MinePermit/File/ById/' + d.id, // Endpoint yang mengembalikan file
+                            url: '/Attachment/File/ByFilename/' + filePath,
+                            type: 'GET',
+                            xhrFields: {
+                                responseType: 'blob'  // Menetapkan tipe respons sebagai 'blob'
+                            },
+                            success: function (response, status, xhr) {
+                                // Mendapatkan nama file dari header atau respons (misalnya jika file di-download)
+                                var filename = xhr.getResponseHeader('Content-Disposition')
+                                    ? xhr.getResponseHeader('Content-Disposition').split('filename=')[1].replace(/"/g, '')
+                                    : 'file';  // Nama default jika tidak ditemukan di header
+
+                                // Mendapatkan Content-Type dari header respons
+                                var contentType = xhr.getResponseHeader('Content-Type');
+
+                                if (contentType && contentType.startsWith('image')) {
+                                    var imgBlob = response;  // File biner gambar
+                                    var imgUrl = URL.createObjectURL(imgBlob);
+                                    $('#uploaded-img__preview').attr('src', imgUrl); // Menampilkan gambar
+                                    $('.uploaded-img').removeClass('d-none'); // Menampilkan elemen gambar
+                                }
+                                // Menangani file PDF
+                                /*else if (contentType === 'application/pdf') {
+                                    var pdfBlob = response;  // File biner PDF
+                                    var pdfUrl = URL.createObjectURL(pdfBlob);
+                                    var pdfViewer = $('<object>')
+                                        .attr('data', pdfUrl)
+                                        .attr('type', contentType)
+                                        .attr('width', '100%')
+                                        .attr('height', '500px');
+                                    $('#file-container').empty().append(pdfViewer); // Menampilkan PDF
+                                    $('.uploaded-img').removeClass('d-none'); // Menampilkan elemen PDF
+                                } else
+                                {
+                                    console.log("contentType:", contentType)
+                                    console.log("contentType:", contentType)
+                                    alert('Unsupported file type.');
+                                }*/
+                            },
+                            error: function (xhr, status, error) {
+                                // Log status dan error untuk debugging
+                                //console.error("AJAX Error Status:", status);
+                                //console.error("AJAX Error Response Text:", xhr.responseText); // Jika ada pesan dari server
+                                console.error("AJAX Error Code:", xhr.status); // Kode status HTTP
+                                //console.error("AJAX Error Text:", error); // Pesan error spesifik
+
+                                // Jika status error 404, beri informasi bahwa file tidak ditemukan
+                                if (xhr.status === 404) {
+                                    Swal.fire({
+                                        icon: "error",
+                                        title: "Oops...",
+                                        text: "File not found. Please check the filename of " + d.filename,
+                                        //footer: '<a href="#">Why do I have this issue?</a>'
+                                    });
+                                } else if (xhr.status === 500) {
+                                    Swal.fire({
+                                        icon: "error",
+                                        title: "Oops...",
+                                        text: "Server error occurred. Please try again later.",
+                                        //footer: '<a href="#">Why do I have this issue?</a>'
+                                    });
+                                } else {
+                                    Swal.fire({
+                                        icon: "error",
+                                        title: "Oops...",
+                                        text: "Error loading file: " + error,
+                                        //footer: '<a href="#">Why do I have this issue?</a>'
+                                    });
+                                }
+                            }
+                        });
+                    }
+                    $('#' + d.documentName).removeClass("d-none").addClass('text-success').text("File uploaded successfully.");
+                    $('#show_' + d.documentName).attr('onclick', 'minePermit.onShowFile("' + filePath + '")').removeClass("d-none");
+                });
+            }
+        }
+    },
+    fetchLocation: async () => {
+        const response = await fetch("/Location/Gets", {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            },
+        });
+        if (response.ok) {
+            const result = await response.json();
+            if (result.status == 200) {
+                let location_type = $("#location_type");
+                result.data.forEach(function (d, i) {
+                    location_type.append(`<div class="d-flex align-items-center gap-10 fw-medium">
+                        <div class="form-check style-check d-flex align-items-center">
+                            <input class="form-check-input radius-4 border border-neutral-500" type="checkbox" name="checkAccess" id="${d.code}" value="${d.code}" required />
+                        </div>
+                        <label for="${d.code}" class="form-label fw-medium text-primary-light mb-0">${d.locationName}</label>
+                    </div>`);
+                });
+            }
+        }
+    },
+    onValidateSave: () => {
+        // Reset validasi sebelumnya
+        minePermit.data.empty_element = [];
+        $('#formCompany .form-control, #formCompany .form-select, #formCompany .form-check-input').removeClass('is-invalid');
+        $('#formIdentity .form-control, #formIdentity .form-select, #formIdentity .form-check-input').removeClass('is-invalid');
+        $('#formCompany .invalid-feedback').hide();
+        $('#formIdentity .invalid-feedback').hide();
+
+        var isValid = true;
+        // Fungsi untuk memvalidasi format email menggunakan regex
+        function validateEmail(email) {
+            var re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return re.test(String(email).toLowerCase());
+        }
+
+        // Iterasi seluruh elemen dalam form yang memiliki attribute "required"
+        // $('#formCompany [required], #formIdentity [required], #attachmentDocument input[type="file"]').each(function () {
+        $('#formCompany [required], #formIdentity [required]').each(function () {
+            var $this = $(this);
+
+            // Cek apakah elemen input kosong
+            if ($this.is(':radio') || $this.is(':checkbox')) {
+                // Jika radio atau checkbox, periksa apakah ada yang dipilih
+                if ($('input[name="' + $this.attr('name') + '"]:checked').length === 0) {
+                    $this.closest('.form-check-radio').find('.invalid-feedback').show();
+                    $this.closest('.form-checkbox').find('.invalid-feedback').show();
+                    $this.closest('.form-check').addClass('is-invalid');
+                    isValid = false;
+                    minePermit.data.empty_element.push($this.attr("name"));
+                }
+            }
+            else {
+                // Untuk input selain radio dan checkbox, pastikan elemen tersebut ada nilai
+                if ($this.val() === '' || $this.val() === null) {
+                    $this.addClass('is-invalid');
+                    $this.closest('.is-check').find('.invalid-feedback').show();
+                    isValid = false;
+                    minePermit.data.empty_element.push($this.attr("placeholder"));
+                }
+
+                // Validasi email
+                if ($this.attr('type') === 'email' && !validateEmail($this.val())) {
+                    $this.addClass('is-invalid');
+                    $this.closest('.is-check').find('.invalid-feedback').text('Harus diisi dengan email yang valid.').show();
+                    isValid = false;
+                    //minePermit.data.empty_element.push($(this).attr("placeholder"));
+                }
+            }
+        });
+
+        // Jika form valid
+        if (isValid) {
+            return true;
+        } else {
+            return false;
+        }
+    },
+    onValidateApproval: () => {
+        // Reset validasi sebelumnya
+        $('#formCompany .form-control, #formCompany .form-select, #formCompany .form-check-input').removeClass('is-invalid');
+        $('#formIdentity .form-control, #formIdentity .form-select, #formIdentity .form-check-input').removeClass('is-invalid');
+        $('#formCompany .invalid-feedback').hide();
+        $('#formIdentity .invalid-feedback').hide();
+
+        let isValid = true;
+        // Fungsi untuk memvalidasi format email menggunakan regex
+        function validateEmail(email) {
+            var re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return re.test(String(email).toLowerCase());
+        }
+
+        // Iterasi seluruh elemen dalam form yang memiliki attribute "required"
+        $('#formCompany [required], #formIdentity [required], #attachmentDocument input[type="file"]').each(function () {
+            var $this = $(this);
+
+            // Cek apakah elemen input kosong
+            if ($this.is(':radio') || $this.is(':checkbox')) {
+                // Jika radio atau checkbox, periksa apakah ada yang dipilih
+                if ($('input[name="' + $this.attr('name') + '"]:checked').length === 0) {
+                    $this.closest('.form-check-radio').find('.invalid-feedback').show();
+                    $this.closest('.form-checkbox').find('.invalid-feedback').show();
+                    $this.closest('.form-check').addClass('is-invalid');
+                    isValid = false;
+                }
+            } else if ($this.is(':file')) {
+                var $label = $this.closest('label');
+                var element = $this.closest('.form-check-file:not(.d-none)').find('button');  // mencari element class form-check-file tapi tidak ada d-none
+                //if (this.files.length > 0) {
+                if (!element.hasClass('d-none')) {  // cek element ini tidak ada class d-none
+                    //console.log("ok:", element.attr("id"))
+                    // Jika ada file yang dipilih, hapus kelas is-invalid
+                    $label.removeClass('is-invalid-file');
+                    $label.addClass('is-valid-file'); // Menambahkan kelas is-valid (opsional)
+
+                    // Menampilkan nama file yang dipilih
+                    //$label.text("File: " + this.files[0].name);
+                    $this.closest('.form-check-file').find('.invalid-feedback').hide();
+                } else {
+                    //console.log("not ok:", element.attr("id"))
+                    // Jika tidak ada file yang dipilih, tambahkan kelas is-invalid
+                    $label.addClass('is-invalid-file');
+                    $label.removeClass('is-valid-file'); // Menghapus kelas is-valid
+                    $this.closest('.form-check-file').find('.invalid-feedback').show();
+                    // Mengatur ulang teks label
+                    //$label.text("Click to upload");
+                    isValid = false;
+                }
+            } else {
+                // Untuk input selain radio dan checkbox, pastikan elemen tersebut ada nilai
+                if ($this.val() === '' || $this.val() === null) {
+                    $this.addClass('is-invalid');
+                    $this.closest('.is-check').find('.invalid-feedback').show();
+                    isValid = false;
+                }
+
+                // Validasi email
+                if ($this.attr('type') === 'email' && !validateEmail($this.val())) {
+                    $this.addClass('is-invalid');
+                    $this.closest('.is-check').find('.invalid-feedback').text('Harus diisi dengan email yang valid.').show();
+                    isValid = false;
+                }
+            }
+        });
+
+        // Jika form valid
+        if (isValid) {
+            return true;
+        } else {
+            return false;
+        }
+    },
+    onChangeWork: (el) => {
+        $("#work_end_date").val("");
+        if ($("input[name='radioRequest']:checked").val() == "MINE_PERMIT_TEMPORARY") {
+            let max = helper.dateAddMonth(new Date($(el).val()), 3);
+            $("#work_end_date").attr("max", helper.format_yyyy_mm_dd(new Date(max)));
+        } else if ($("input[name='radioRequest']:checked").val() == "MINE_PERMIT_VISITOR") {
+            let max = helper.dateAddDay(new Date($(el).val()), 7);
+            $("#work_end_date").attr("max", helper.format_yyyy_mm_dd(new Date(max)));
+        }
+    },
+    onSave: () => {
+        $("#icon_save").addClass("d-none");
+        $("#loading_save").removeClass("d-none");
+
+        var accessArea = [];
+        $('input[name="checkAccess"]:checked').each(function () {
+            accessArea.push($(this).val());
+        });
+
+        // cek validasi
+        let isValid = minePermit.onValidateSave();
+        let empty_element_clean = minePermit.data.empty_element.filter(item => item !== "").filter(Boolean);
+        //console.log("empty_element_clean:", empty_element_clean);
+        empty_element_clean = [...new Set(empty_element_clean)];
+        empty_element_clean = empty_element_clean.map(item => item === "checkAccess" ? "Akses Lokasi" : item);
+        empty_element_clean = empty_element_clean.map(item => item === "radioMinePermit" ? "Jenis Mine Permit" : item);
+
+        isValid = true;
+        // Jika form valid
+        if (isValid) {
+            // Data yang akan dikirim
+            let data = {
+                Id: $("#permit_id").val() == "" ? 0 : $("#permit_id").val(),
+                Nomor: $("#nomor").val(),
+                reqId: $("#reqid").val(),
+                Pengajuan: $("input[name='radioRequest']:checked").val(),
+                // TipePengajuan: $("input[name='radioMinePermit']:checked").val().toUpperCase(),
+                CompanyId: minePermit.data.session.activeCompanyId,
+                IdPerusahaan: minePermit.data.session.activeCompanyId,
+                Perusahaan: $('#employee_company').val().toUpperCase(),
+                Nik: $('#employee_nik').val(),
+                Nama: $('#employee_name').val().toUpperCase(),
+                IdDepartemen: minePermit.data.session.activeDepartmentId,
+                Departemen: $('#employee_department').val().toUpperCase(),
+                IdJabatan: 0,
+                Jabatan: $('#employee_level').val().toUpperCase(),
+                Posisi: $('#employee_position').val().toUpperCase(),
+                Email: $('#employee_email').val(),
+                EmailPribadi: $('#private_email').val(),
+                MulaiKerja: $('#work_start_date').val() || null,
+                AkhirKerja: $('#work_end_date').val() || null,
+
+                Ktp: $('#nik_ktp').val(),
+                Kelamin: $("input[name='radioGender']:checked").val().toUpperCase(),
+                TglLahir: $('#birth_date').val() || null,
+                TmpLahir: $('#birth_place').val(),
+                Agama: $('#religion').val().toUpperCase().toUpperCase(),
+                Pernikahan: $('#marital_status').val().toUpperCase(),
+                Warganegara: $('#citizen').val().toUpperCase(),
+                Negara: $('#country').val().toUpperCase(),
+                Darah: $('#blood_type').val(),
+                Pendidikan: $('#last_education').val(),
+                Alamat: $('#address').val().toUpperCase(),
+                Kelurahan: $('#village').val().toUpperCase(),
+                Kecamatan: $('#subdistrict').val().toUpperCase(),
+                Kabupaten: $('#city').val().toUpperCase(),
+                Provinsi: $("#province").val().toUpperCase(),
+                NoHp: $('#phone_number').val(),
+                NoWa: $('#whatsapp').val(),
+
+                AksesLokasi: accessArea.join(","),
+            };
+
+            console.log(data)
+            let url = '/MinePermit/Save';
+            // Mengirimkan data menggunakan fetch
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)  // Mengirimkan data dalam format JSON
+            })
+                .then(response => {
+                    // Mengecek apakah status response ok (2xx)
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();  // Mengkonversi response menjadi JSON jika status ok
+                })
+                .then(data => {
+                    // console.log('res data:', data);  // Menangani response yang berhasil
+                    $('#permit_id').val(data.data.id);
+                    $('#nomor').val(data.data.nomor);
+                    $('#reqid').val(data.data.reqId);
+                    $('#pills-attachment-tab').removeClass('disabled');
+                    if ($('#permit_id').val() != null || $('#permit_id').val() != "") {
+                        $('#btn_send_request').removeClass('d-none');
+                    }
+                    if (data.status == 200) {
+                        Swal.fire({
+                            title: "Good job!",
+                            text: "Data tersimpan silahkan melanjutkan mengunggah dokumen sebelum siap dikirim untuk pengajuan!!!",
+                            icon: "success"
+                        });
+                        let inductionLink = `https://induksi.indexim.id/permit/${data.data.id}`;
+                        $("#link_induksi").attr("href", inductionLink).text(inductionLink);
+                    } else {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Oops...",
+                            text: data.message,
+                            //footer: '<a href="#">Why do I have this issue?</a>'
+                        });
+                    }
+                    $("#icon_save").removeClass("d-none");
+                    $("#loading_save").addClass("d-none");
+
+                }).catch(error => {
+                    $("#icon_save").removeClass("d-none");
+                    $("#loading_save").addClass("d-none");
+                    console.error('Error:', error);  // Menangani error jika terjadi
+                });
+        } else {
+            $("#icon_save").removeClass("d-none");
+            $("#loading_save").addClass("d-none");
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                html: `Form ada ${empty_element_clean.length} yang belum diisi<br />${empty_element_clean.join(", ")}!!!`,
+                //footer: '<a href="#">Why do I have this issue?</a>'
+            });
+        }
+    },
+    onUpload: async (element, docName) => {
+        // Mendapatkan file yang dipilih dari input element
+        var file = element.files[0];
+        var responseMessageElement = $(element).closest('.form-check-file').find('.response-message');
+        // console.log("docName:", docName)
+        $(element).siblings('.spinner-border').removeClass('d-none');
+        if (!file) {
+            //alert("No file selected.");
+            //return;
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "No file selected.!!!",
+                //footer: '<a href="#">Why do I have this issue?</a>'
+            });
+            return;
+        } else {
+            var data = {
+                PermitId: $('#permit_id').val(),
+                Nik: $('#nik').val(),
+                DocumentName: docName,
+            }
+            var formData = new FormData();  // Membuat objek FormData baru
+
+            // Menambahkan file dan data ke FormData
+            formData.append('module', "PERMIT");
+            formData.append('file', file);  // Menambahkan file
+            formData.append('data', JSON.stringify(data));  // Menambahkan data JSON
+
+            // Mengirim request menggunakan fetch
+            fetch('/MinePermit/Upload', {
+                method: 'POST',
+                /*headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('Token')  // Token bisa diambil dari localStorage/sessionStorage
+                },*/
+                body: formData  // Kirim FormData sebagai body
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();
+                })  // Mengubah response menjadi JSON
+                .then(data => {
+                    responseMessageElement.removeClass('d-none').text(data.message);
+                    responseMessageElement.removeClass('text-danger').addClass('text-success');
+                    //console.log(docName);
+                    let filePath = data.data.filePath.replace(/\\/g, '~');
+                    $('#show_' + docName).attr('onclick', 'minePermit.onShowFile("' + filePath + '")').removeClass("d-none");
+                    if (docName == "FOTO") {
+                        if (file) {
+                            var reader = new FileReader(); // Membaca file menggunakan FileReader
+
+                            // Ketika file telah dibaca
+                            reader.onload = function (e) {
+                                // Menampilkan gambar yang diunggah di preview
+                                $("#uploaded-img__preview").attr("src", e.target.result); // Atur src gambar
+                                $(".uploaded-img").removeClass("d-none"); // Tampilkan gambar yang diunggah
+                            };
+
+                            // Jika terjadi error saat membaca file
+                            reader.onerror = function (error) {
+                                console.error("Error membaca file:", error);
+                            };
+
+                            // Membaca file sebagai URL data
+                            reader.readAsDataURL(file);
+                        } else {
+                            alert("failed show foto")
+                        }
+                    }
+                    $(element).siblings('.spinner-border').addClass('d-none');
+                })
+                .catch(error => {
+                    console.log(error);
+                    responseMessageElement.removeClass('d-none').text(error);
+                    responseMessageElement.removeClass('text-success').addClass('text-danger');
+                    $(element).siblings('.spinner-border').addClass('d-none');
+                });
+        }
+    },
+    onShowFile: async (filename) => {
+        //console.log("filename:", filename);
+        const response = await fetch('/Attachment/File/ByFilename/' + filename, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        // Mengecek jika response OK
+        if (response.ok) {
+            /*console.log("file:", response);*/
+            $("#documentModal").modal('show');
+            const contentType = response.headers.get('Content-Type');
+            const disposition = response.headers.get('Content-Disposition');
+            let fileName = 'file';
+
+            if (disposition) {
+                fileName = disposition.split('filename=')[1].replace(/"/g, '');
+            }
+
+            // Jika file adalah gambar
+            if (contentType && contentType.startsWith('image')) {
+                const imgBlob = await response.blob();
+                const imgUrl = URL.createObjectURL(imgBlob);
+                $('#uploaded-img__preview').attr('src', imgUrl);
+                $('.uploaded-img').removeClass('d-none');
+                $("#file-container").addClass("d-none");
+            }
+            // Jika file adalah PDF
+            else if (contentType === 'application/pdf') {
+                const pdfBlob = await response.blob();
+                const pdfUrl = URL.createObjectURL(pdfBlob);
+                const pdfViewer = $('<object>')
+                    .attr('data', pdfUrl)
+                    .attr('type', contentType)
+                    .css('width', '100%')
+                    .css('height', '100%');
+                $('#file-container').empty().append(pdfViewer);
+                $('.uploaded-img').addClass('d-none');
+                $("#file-container").removeClass("d-none");
+            } else {
+                alert('Unsupported file type.');
+            }
+        } else {
+            const errorText = await response.text();
+            console.log(errorText);
+            if (response.status == 404) {
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    html: `File not found or failed to retrieve file, please contact developer !!!`,
+                    //footer: '<a href="#">Why do I have this issue?</a>'
+                });
+            } else {
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    html: `${errorText}, please contact developer !!!`,
+                    //footer: '<a href="#">Why do I have this issue?</a>'
+                });
+            }
+            // console.log("Failed to fetch file. Response not ok.");
+        }
+    },
+    onShowOndb: async (el) => {
+        $(el).find(".icon").addClass("d-none");
+        $(el).find(".loader_file").removeClass("d-none");
+        let filename = $(el).data("url").replaceAll("/", "~");
+        const response = await fetch('/MinePermit/OneDb/ByFilename/' + filename, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        console.log(response)
+        // Mengecek jika response OK
+        if (response.ok) {
+            $(el).find(".icon").removeClass("d-none");
+            $(el).find(".loader_file").addClass("d-none");
+            /*console.log("file:", response);*/
+            $("#documentModal").modal('show');
+
+            const contentType = response.headers.get('Content-Type');
+            const disposition = response.headers.get('Content-Disposition');
+            let fileName = 'file';
+
+            if (disposition) {
+                fileName = disposition.split('filename=')[1].replace(/"/g, '');
+            }
+            if (contentType === 'application/pdf') {
+                const pdfBlob = await response.blob();
+                const pdfUrl = URL.createObjectURL(pdfBlob);
+                const pdfViewer = $('<object>')
+                    .attr('data', pdfUrl)
+                    .attr('type', contentType)
+                    .css('width', '100%')
+                    .css('height', '100%');
+                $('#file-container').empty().append(pdfViewer);
+                $('.uploaded-img').addClass('d-none');
+                $("#file-container").removeClass("d-none");
+            } else {
+                alert('Unsupported file type.');
+            }
+        } else {
+            $(el).find(".icon").removeClass("d-none");
+            $(el).find(".loader_file").addClass("d-none");
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "File Not Found.!!!",
+                //footer: '<a href="#">Why do I have this issue?</a>'
+            });
+        }
+    },
+    onSendRequest: async () => {
+        // cek induksi
+        if (minePermit.data.permit.nilaiInduksi == null) {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Karyawan bersangkutan mengisi induksi dahulu dengan link yang telah tertera agar bisa melanjutkan pengajuan",
+                //footer: '<a href="#">Why do I have this issue?</a>'
+            });
+            return false;
+        }
+        if (parseInt(minePermit.data.permit.nilaiInduksi) < 75) {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Nilai hasil induksi karyawan belum memenuhi syarat, harap mengulangi",
+                //footer: '<a href="#">Why do I have this issue?</a>'
+            });
+            return false;
+        }
+        // ---------------------
+        let isValid = minePermit.onValidateApproval();
+
+        if (isValid) {
+            let id = $("#permit_id").val();
+            let data = {
+                Nomor: $("#nomor").val(),
+                ReqId: $("#reqid").val(),
+                EmployeeId: $("#employee_nik").val(),
+                Module: "PERMIT",
+                RequestStatus: "COMPLETE",
+            };
+            fetch("/RequestApproval/Request/Create/" + id, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)  // Mengirimkan data dalam format JSON
+            })
+                .then(response => {
+                    // Mengecek apakah status response ok (2xx)
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();  // Mengkonversi response menjadi JSON jika status ok
+                })
+                .then(async (data) => {
+                    console.log('Success send:', data);  // Menangani response yang berhasil
+                    if (data.status == 200) {
+                        Swal.fire({
+                            title: "Good job!",
+                            text: "Pengajuan telah dikirim, terimakasih!!!",
+                            icon: "success"
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Oops...",
+                            text: `${data.message}.!!!`,
+                            //footer: '<a href="#">Why do I have this issue?</a>'
+                        });
+                    }
+
+                    if (data.data.value.requestStatus == "WAITING") {
+                        let el = statusColor.find(x => x.name == data.data.value.requestStatus);
+                        $("#div_button_action").addClass("d-none");
+                        $("#div_status_action").removeClass("d-none");
+                        $("#div_status_action").text(helper.capitalizeWord(data.data.value.requestStatus) + " approval").addClass(el.class);
+                    }
+                    await minePermit.sendNotification(data.data.value.id, data.data.value.reqRoleId, data.data.value.module, data.data.value.reqId);
+                })
+                .catch(error => {
+                    console.error('Error:', error);  // Menangani error jika terjadi
+                });
+        } else {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Form ada yang belum diisi!!!",
+                //footer: '<a href="#">Why do I have this issue?</a>'
+            });
+        }
+    },
+    sendNotification: async (id, roleId, modul, ReqId) => {
+        let param = {
+            reqAppovalId: id,
+            roleId: roleId,
+            module: modul,
+            ReqId: ReqId,
+        }
+        console.log("param notif: ", param);
+        fetch("/Notification/Create", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(param)
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Success:', data);
+                Swal.fire({
+                    title: "Good job!",
+                    text: "Terimakasih atas respon pengajuan yang telah dikirim!!!",
+                    icon: "success"
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    }
+}
+
+$(async () => {
+    await minePermit.init();
+});

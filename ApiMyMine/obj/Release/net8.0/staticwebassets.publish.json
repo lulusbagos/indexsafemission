@@ -1,0 +1,23 @@
+{
+  "Version": 1,
+  "Hash": "krIdmFknXxNjl1Xpq7QY431DftWXTGuG8mZ9qdbPLeE=",
+  "Source": "ApiMyMine",
+  "BasePath": "_content/ApiMyMine",
+  "Mode": "Default",
+  "ManifestType": "Publish",
+  "ReferencedProjectsConfiguration": [
+    {
+      "Identity": "D:\\Project\\indexsafe-2.0-new\\CoreApp\\CoreApp.csproj",
+      "Version": 2,
+      "Source": "CoreApp",
+      "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
+      "AdditionalPublishProperties": "Configuration=Release;Platform=AnyCPU",
+      "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework",
+      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
+      "AdditionalBuildProperties": "Configuration=Release;Platform=AnyCPU",
+      "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework"
+    }
+  ],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

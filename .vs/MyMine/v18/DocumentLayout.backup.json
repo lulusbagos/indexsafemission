@@ -1,0 +1,138 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B756B598-3E29-4EF4-B267-1CEC415EAC56}|MyMine\\MyMine.csproj|d:\\4. project\\2. web\\indexsafe-2.0-new\\mymine\\views\\simper\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B756B598-3E29-4EF4-B267-1CEC415EAC56}|MyMine\\MyMine.csproj|solutionrelative:mymine\\views\\simper\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B756B598-3E29-4EF4-B267-1CEC415EAC56}|MyMine\\MyMine.csproj|d:\\4. project\\2. web\\indexsafe-2.0-new\\mymine\\controllers\\simpercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B756B598-3E29-4EF4-B267-1CEC415EAC56}|MyMine\\MyMine.csproj|solutionrelative:mymine\\controllers\\simpercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D50C5EF2-6221-46EA-BCF9-92F11A139EDF}|ApiMyMine\\ApiMyMine.csproj|d:\\4. project\\2. web\\indexsafe-2.0-new\\apimymine\\controllers\\attachmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D50C5EF2-6221-46EA-BCF9-92F11A139EDF}|ApiMyMine\\ApiMyMine.csproj|solutionrelative:apimymine\\controllers\\attachmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D50C5EF2-6221-46EA-BCF9-92F11A139EDF}|ApiMyMine\\ApiMyMine.csproj|d:\\4. project\\2. web\\indexsafe-2.0-new\\apimymine\\controllers\\simpercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D50C5EF2-6221-46EA-BCF9-92F11A139EDF}|ApiMyMine\\ApiMyMine.csproj|solutionrelative:apimymine\\controllers\\simpercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B756B598-3E29-4EF4-B267-1CEC415EAC56}|MyMine\\MyMine.csproj|d:\\4. project\\2. web\\indexsafe-2.0-new\\mymine\\wwwroot\\app\\js\\simper-personaldata.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{B756B598-3E29-4EF4-B267-1CEC415EAC56}|MyMine\\MyMine.csproj|solutionrelative:mymine\\wwwroot\\app\\js\\simper-personaldata.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B756B598-3E29-4EF4-B267-1CEC415EAC56}|MyMine\\MyMine.csproj|d:\\4. project\\2. web\\indexsafe-2.0-new\\mymine\\views\\simper\\approval.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B756B598-3E29-4EF4-B267-1CEC415EAC56}|MyMine\\MyMine.csproj|solutionrelative:mymine\\views\\simper\\approval.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{dcc4ea97-1c0c-482b-b205-e541c0df9728}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Approval.cshtml",
+              "DocumentMoniker": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\MyMine\\Views\\Simper\\Approval.cshtml",
+              "RelativeDocumentMoniker": "MyMine\\Views\\Simper\\Approval.cshtml",
+              "ToolTip": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\MyMine\\Views\\Simper\\Approval.cshtml",
+              "RelativeToolTip": "MyMine\\Views\\Simper\\Approval.cshtml",
+              "ViewState": "AgIAABMDAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-06T02:29:36.577Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "simper-personaldata.js",
+              "DocumentMoniker": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\MyMine\\wwwroot\\app\\js\\simper-personaldata.js",
+              "RelativeDocumentMoniker": "MyMine\\wwwroot\\app\\js\\simper-personaldata.js",
+              "ToolTip": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\MyMine\\wwwroot\\app\\js\\simper-personaldata.js",
+              "RelativeToolTip": "MyMine\\wwwroot\\app\\js\\simper-personaldata.js",
+              "ViewState": "AgIAAAADAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-06T02:26:28.283Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SimperController.cs",
+              "DocumentMoniker": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\ApiMyMine\\Controllers\\SimperController.cs",
+              "RelativeDocumentMoniker": "ApiMyMine\\Controllers\\SimperController.cs",
+              "ToolTip": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\ApiMyMine\\Controllers\\SimperController.cs",
+              "RelativeToolTip": "ApiMyMine\\Controllers\\SimperController.cs",
+              "ViewState": "AgIAAJ0DAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-06T02:16:34.122Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AttachmentController.cs",
+              "DocumentMoniker": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\ApiMyMine\\Controllers\\AttachmentController.cs",
+              "RelativeDocumentMoniker": "ApiMyMine\\Controllers\\AttachmentController.cs",
+              "ToolTip": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\ApiMyMine\\Controllers\\AttachmentController.cs",
+              "RelativeToolTip": "ApiMyMine\\Controllers\\AttachmentController.cs",
+              "ViewState": "AgIAALABAAAAAAAAAEBVwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-06T02:15:59.989Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SimperController.cs",
+              "DocumentMoniker": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\MyMine\\Controllers\\SimperController.cs",
+              "RelativeDocumentMoniker": "MyMine\\Controllers\\SimperController.cs",
+              "ToolTip": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\MyMine\\Controllers\\SimperController.cs",
+              "RelativeToolTip": "MyMine\\Controllers\\SimperController.cs",
+              "ViewState": "AgIAAGICAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-06T02:15:18.065Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "index.cshtml",
+              "DocumentMoniker": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\MyMine\\Views\\Simper\\index.cshtml",
+              "RelativeDocumentMoniker": "MyMine\\Views\\Simper\\index.cshtml",
+              "ToolTip": "D:\\4. PROJECT\\2. Web\\indexsafe-2.0-new\\MyMine\\Views\\Simper\\index.cshtml",
+              "RelativeToolTip": "MyMine\\Views\\Simper\\index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-02T06:37:57.819Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+﻿@{
+    ViewData["title"] = "Simper";
+    ViewData["subTitle"] = "Daftar pengajuan SIMPER";
+    var sessionPayload = Json.Serialize(ViewData["SessionData"])?.ToString();
+}
+
+<!-- DataTables dependencies -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css" />
+
+<style>
+    .simper-card {
+        background: #fff;
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        border: 1px solid var(--bs-border-color);
+    }
+
+    .simper-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .simper-toolbar .search-field {
+        flex: 1;
+        min-width: 220px;
+        position: relative;
+    }
+
+        .simper-toolbar .search-field input {
+            padding-left: 2.5rem;
+            border-radius: 999px;
+        }
+
+        .simper-toolbar .search-field i {
+            position: absolute;
+            top: 50%;
+            left: 1rem;
+            transform: translateY(-50%);
+            color: var(--bs-secondary-color);
+        }
+
+    .filter-chips {
+        display: flex;
+        gap: .5rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-chip {
+        border-radius: 999px;
+        border: 1px solid var(--bs-border-color);
+        padding: .45rem 1.1rem;
+        background: transparent;
+        font-weight: 600;
+        font-size: .85rem;
+        transition: all .2s ease;
+    }
+
+        .filter-chip.active {
+            background: var(--bs-primary);
+            border-color: var(--bs-primary);
+            color: #fff;
+        }
+
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: .2rem .75rem;
+        font-size: .75rem;
+        font-weight: 600;
+    }
+
+    .status-waiting { background: rgba(255, 193, 7, .15); color: #bb6b00; }
+    .status-approved { background: rgba(25, 135, 84, .18); color: #0f5132; }
+    .status-rejected { background: rgba(220, 53, 69, .15); color: #b02a37; }
+    .status-revision { background: rgba(108, 117, 125, .15); color: #495057; }
+
+    .summary-box {
+        border: 1px solid var(--bs-border-color);
+        border-radius: .75rem;
+        padding: 1rem;
+    }
+
+    .summary-box strong {
+        font-size: 1.4rem;
+    }
+
+    @@media (max-width: 768px) {
+        .simper-toolbar { flex-direction: column; align-items: stretch; }
+    }
+</style>
+
+<div class="simper-card mb-4">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div>
+                <h5 class="mb-1">Pengajuan SIMPER</h5>
+                <p class="text-muted mb-0">Ringkasan status pengajuan aktif</p>
+            </div>
+            <a href="~/Simper/Create" class="btn btn-primary">
+                <i class="ri-add-line me-1"></i> Pengajuan Baru
+            </a>
+        </div>
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <div class="summary-box text-center">
+                    <p class="text-muted text-uppercase small mb-1">Total</p>
+                    <strong id="summary-total">-</strong>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="summary-box text-center">
+                    <p class="text-muted text-uppercase small mb-1">Waiting</p>
+                    <strong id="summary-pending">-</strong>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="summary-box text-center">
+                    <p class="text-muted text-uppercase small mb-1">Approved</p>
+                    <strong id="summary-approved">-</strong>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="summary-box text-center">
+                    <p class="text-muted text-uppercase small mb-1">Rejected</p>
+                    <strong id="summary-rejected">-</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="simper-card">
+    <div class="card-body">
+        <div class="simper-toolbar mb-3">
+            <div class="search-field">
+                <i class="ri-search-line"></i>
+                <input type="search" id="simperSearch" class="form-control" placeholder="Cari nomor, NIK, atau perusahaan...">
+            </div>
+            <div class="filter-chips">
+                <button type="button" class="filter-chip active status-filter" data-status="ALL">Semua</button>
+                <button type="button" class="filter-chip status-filter" data-status="WAITING">Waiting</button>
+                <button type="button" class="filter-chip status-filter" data-status="APPROVED">Approved</button>
+                <button type="button" class="filter-chip status-filter" data-status="REJECTED">Rejected</button>
+                <button type="button" class="filter-chip status-filter" data-status="REVISION">Revision</button>
+            </div>
+        </div>
+
+        <div id="data-log" class="text-danger small mb-3" role="status" aria-live="polite"></div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle" id="dataTable">
+                <thead>
+                    <tr>
+                        <th scope="col">Tanggal / Nomor</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">NIK</th>
+                        <th scope="col">Perusahaan</th>
+                        <th scope="col">Departemen</th>
+                        <th scope="col">Jenis SIMPER</th>
+                        <th scope="col">Masa Aktif</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+        <div id="empty-state" class="empty-state mt-3">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <p class="mb-0">Belum ada pengajuan sesuai filter yang dipilih.</p>
+        </div>
+    </div>
+</div>
+
+<div id="simper-history-session" data-session='@Html.Raw(Json.Serialize(ViewData["SessionData"]))'></div>
+
+<!-- Timeline modal -->
+<div class="modal fade" id="timelineModal" tabindex="-1" aria-labelledby="timelineModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="timelineModalLabel">Timeline Approval</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                <div id="timeline-list" class="list-group list-group-flush"></div>
+                <div class="mt-3">
+                    <h6 class="small text-muted mb-1">Remark terakhir</h6>
+                    <p id="timeline-modal-remark" class="fw-medium text-danger mb-0">Belum ada remark.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+
+<script>
+    const sessionPayload = '@Html.Raw(sessionPayload ?? "{}")';
+    const sessionElement = document.getElementById('simper-history-session');
+    const sessionRaw = sessionElement?.dataset?.session ?? sessionPayload;
+    let sessionData = {};
+    try { sessionData = JSON.parse(sessionRaw ?? '{}'); } catch { sessionData = {}; }
+
+    const params = new URLSearchParams();
+    params.set('session', sessionRaw ?? '{}');
+    if (sessionData?.activeCompanyId) { params.set('createdCompanyId', sessionData.activeCompanyId); }
+    if (sessionData?.activeDepartmentId) { params.set('createdDepartmentId', sessionData.activeDepartmentId); }
+
+    const summaryTotal = document.getElementById('summary-total');
+    const summaryPending = document.getElementById('summary-pending');
+    const summaryApproved = document.getElementById('summary-approved');
+    const summaryRejected = document.getElementById('summary-rejected');
+    const timelineList = document.getElementById('timeline-list');
+    const timelineModalRemark = document.getElementById('timeline-modal-remark');
+    const timelineModalTitle = document.getElementById('timelineModalLabel');
+    const dataLog = document.getElementById('data-log');
+    const emptyState = document.getElementById('empty-state');
+    const timelineModalElement = document.getElementById('timelineModal');
+    const timelineModal = window.bootstrap ? new bootstrap.Modal(timelineModalElement) : null;
+
+    const statusFilters = document.querySelectorAll('.status-filter');
+    let tableInstance;
+    let currentStatusFilter = 'ALL';
+    const statusFilterFn = function(settings, data, dataIndex, rowData) {
+        if (!tableInstance || settings.nTable !== tableInstance.table().node()) {
+            return true;
+        }
+        if (currentStatusFilter === 'ALL') {
+            return true;
+        }
+        const status = normalizeStatus(rowData ?? {});
+        return status === currentStatusFilter;
+    };
+    $.fn.dataTable.ext.search.push(statusFilterFn);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const simperFetchUrl = `/Simper/FetchPengajuan?${params.toString()}`;
+
+        tableInstance = $('#dataTable').DataTable({
+            ajax: {
+                url: simperFetchUrl,
+                dataSrc: json => {
+                    renderSummary(json?.Summary ?? json?.summary);
+                    const rows = json?.Data ?? json?.data ?? [];
+                    toggleEmptyState(rows.length);
+                    return rows;
+                },
+                error: function (xhr, status, error) {
+                    const detail = xhr?.responseJSON?.Message ?? xhr?.responseJSON?.message ?? error ?? 'Server tidak merespons.';
+                    dataLog.textContent = `Gagal memuat data: ${detail}`;
+                    toggleEmptyState(0);
+                }
+            },
+            columns: [
+                {
+                    data: null,
+                    render: row => {
+                        const tanggal = row.createdAt ?? row.CreatedAt ?? row.tanggal ?? row.Tanggal;
+                        const formattedDate = formatDate(tanggal);
+                        const nomor = row.nomor ?? row.Nomor ?? '-';
+                        return `<div class="text-muted small mb-1">${formattedDate}</div><strong>${nomor}</strong>`;
+                    }
+                },
+                {
+                    data: row => normalizeStatus(row),
+                    render: data => `<span class="status-pill ${mapStatusClass(data)}">${data.replace(/_/g, ' ')}</span>`,
+                    orderable: false
+                },
+                { data: row => row.nik ?? row.Nik ?? '-', defaultContent: '-' },
+                { data: row => row.perusahaan ?? row.Perusahaan ?? '-', defaultContent: '-' },
+                { data: row => row.departemen ?? row.Departemen ?? '-', defaultContent: '-' },
+                { data: row => row.jenisSimper ?? row.JenisSimper ?? '-', defaultContent: '-' },
+                {
+                    data: null,
+                    render: row => {
+                        const masaBerlaku = row.masaBerlaku ?? row.MasaBerlaku;
+                        return calculateMasaAktif(masaBerlaku);
+                    },
+                    orderable: false
+                },
+                {
+                    data: null,
+                    render: row => {
+                        const id = row.id ?? row.Id ?? '';
+                        const reqId = row.reqId ?? row.ReqId ?? '';
+                        const status = normalizeStatus(row);
+                        const permitId = row.permitId ?? row.PermitId ?? '';
+
+                        let actions = `<a class="btn btn-outline-primary btn-sm" href="/Simper/PersonalData?id=${id}&permitId=${permitId}">
+                                <i class="fa-solid fa-eye"></i> Detail
+                            </a>`;
+
+                        if (reqId) {
+                            actions += ` <button type="button" class="btn btn-outline-info btn-sm btn-timeline" data-req-id="${reqId}">
+                                <i class="fa-solid fa-clock"></i> Timeline
+                            </button>`;
+                        }
+
+                        if (['WAITING', 'REVISION', 'REJECTED'].includes(status)) {
+                            actions += ` <button type="button" class="btn btn-outline-danger btn-sm btn-delete" data-id="${id}" data-status="${status}">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>`;
+                        }
+
+                        return `<div class="d-flex flex-wrap gap-2">${actions}</div>`;
+                    },
+                    orderable: false,
+                    searchable: false
+                }
+            ],
+            responsive: true,
+            processing: true,
+            language: { emptyTable: "Belum ada pengajuan", processing: "Memuat..." },
+            pageLength: 10
+        });
+
+        $('#dataTable tbody').on('click', '.btn-timeline', function (e) {
+            e.stopPropagation();
+            const row = tableInstance.row($(this).closest('tr')).data();
+            if (!row) return;
+            openTimelineModal(row);
+        });
+
+        $('#dataTable tbody').on('click', '.btn-delete', function (e) {
+            e.stopPropagation();
+            const id = $(this).data('id');
+            const statusLabel = $(this).data('status');
+            if (!id) return;
+
+            alertify.confirm('Hapus Pengajuan',
+                `Pengajuan dengan status <strong>${statusLabel}</strong> akan dihapus permanen. Lanjutkan?`,
+                function () { deleteSimper(id); },
+                function () { })
+                .set('labels', { ok: 'Hapus', cancel: 'Batal' });
+        });
+
+        document.getElementById('simperSearch')?.addEventListener('input', function () {
+            if (!tableInstance) return;
+            tableInstance.search(this.value).draw();
+        });
+
+        statusFilters.forEach(button => {
+            button.addEventListener('click', () => {
+                statusFilters.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                currentStatusFilter = button.dataset.status;
+                tableInstance.draw();
+            });
+        });
+
+        tableInstance.on('xhr', (e, settings, json) => {
+            const rows = json?.Data ?? json?.data ?? [];
+            toggleEmptyState(rows.length);
+            if (!rows.length) {
+                renderTimeline([]);
+                timelineModalRemark.textContent = 'Belum ada remark.';
+            }
+        });
+
+        tableInstance.on('draw', () => {
+            const visibleCount = tableInstance.rows({ filter: 'applied' }).data().length;
+            toggleEmptyState(visibleCount);
+        });
+    });
+
+    function deleteSimper(id) {
+        $.ajax({
+            url: `/Simper/DeleteSimper/${id}`,
+            type: 'DELETE',
+            success: function (response) {
+                if (response.success) {
+                    alertify.success('Pengajuan berhasil dihapus');
+                    tableInstance.ajax.reload();
+                } else {
+                    alertify.error(response.message || 'Gagal menghapus pengajuan');
+                }
+            },
+            error: function () {
+                alertify.error('Terjadi kesalahan saat menghapus pengajuan');
+            }
+        });
+    }
+
+    function toggleEmptyState(count) {
+        emptyState.style.display = count === 0 ? 'block' : 'none';
+        if (count === 0) {
+            dataLog.textContent = 'Tidak ada data pengajuan yang sesuai dengan filter.';
+        } else {
+            dataLog.textContent = '';
+        }
+    }
+
+    function renderSummary(summary) {
+        summaryTotal.textContent = summary?.total ?? '0';
+        summaryPending.textContent = summary?.pending ?? '0';
+        summaryApproved.textContent = summary?.approved ?? '0';
+        summaryRejected.textContent = summary?.rejected ?? '0';
+    }
+
+    function normalizeStatus(row) {
+        return (row.status ?? row.Status ?? 'WAITING').toString().toUpperCase();
+    }
+
+    function mapStatusClass(status) {
+        switch (status) {
+            case 'WAITING':
+            case 'PENDING':
+                return 'status-waiting';
+            case 'APPROVED':
+                return 'status-approved';
+            case 'REJECTED':
+                return 'status-rejected';
+            case 'REVISION':
+                return 'status-revision';
+            default:
+                return 'status-revision';
+        }
+    }
+
+    function openTimelineModal(data) {
+        const timeline = data.timeline ?? data.Timeline ?? [];
+        const title = data.nomor ?? data.Nomor ?? 'SIMPER';
+        timelineModalTitle.textContent = `${title} - Timeline`;
+        timelineModalRemark.textContent = data.lastActionNotes ?? data.LastActionNotes ?? data.notificationDescription ?? data.NotificationDescription ?? 'Belum ada remark.';
+        renderTimeline(timeline);
+        timelineModal?.show();
+    }
+
+    function renderTimeline(items) {
+        timelineList.innerHTML = '';
+        if (!items || !items.length) {
+            timelineList.innerHTML = '<div class="text-muted small">Timeline masih kosong.</div>';
+            return;
+        }
+        items.forEach(step => {
+            const status = (step.status ?? step.Status ?? 'pending').toUpperCase();
+            const colorClass = status === 'REJECTED' ? 'text-danger' : status === 'APPROVED' ? 'text-success' : 'text-warning';
+            const actionTime = formatDateTime(step.actionTime ?? step.ActionTime);
+            const notes = step.notes ?? step.Notes ?? 'Tidak ada catatan.';
+            const workflow = step.workflowName ?? step.WorkflowName ?? '';
+            const level = step.level ?? step.Level ?? '-';
+            const item = document.createElement('div');
+            item.className = 'list-group-item px-0';
+            item.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong class="${colorClass}">Level ${level}</strong>
+                        <p class="mb-0 small">${workflow}</p>
+                    </div>
+                    <span class="small text-muted">${actionTime}</span>
+                </div>
+                <p class="mb-1 small">${notes}</p>
+                <hr class="my-2" />
+            `;
+            timelineList.appendChild(item);
+        });
+    }
+
+    function formatDate(value) {
+        if (!value) return '-';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return '-';
+        return date.toLocaleDateString('id-ID');
+    }
+
+    function formatDateTime(value) {
+        if (!value) return '-';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return '-';
+        return date.toLocaleString('id-ID');
+    }
+
+    function calculateMasaAktif(value) {
+        if (!value) return "<span class='text-muted'>Belum ada tanggal</span>";
+        const base = new Date(value);
+        if (Number.isNaN(base.getTime())) return "<span class='text-muted'>Format tidak valid</span>";
+        const expires = new Date(base);
+        expires.setFullYear(expires.getFullYear() + 1);
+        const now = new Date();
+        const diffDays = Math.ceil((expires - now) / (1000 * 60 * 60 * 24));
+        const formattedDate = expires.toLocaleDateString('id-ID');
+        if (diffDays >= 0) {
+            return `${diffDays} hari tersisa (sampai ${formattedDate})`;
+        }
+        return `Kadaluarsa ${Math.abs(diffDays)} hari lalu (${formattedDate})`;
+    }
+
+    $(window).on('unload', function() {
+        $.fn.dataTable.ext.search = $.fn.dataTable.ext.search.filter(fn => fn !== statusFilterFn);
+    });
+</script>

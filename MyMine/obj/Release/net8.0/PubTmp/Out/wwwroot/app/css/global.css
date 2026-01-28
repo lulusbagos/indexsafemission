@@ -1,0 +1,274 @@
+﻿body {
+}
+
+.select2 .selection {
+    width: 100%
+}
+
+.select2 .selection .select2-selection {
+    height: 42px;
+    padding: 6px 12px;
+}
+
+.select2 .select2-selection .select2-selection__arrow {
+    padding: 20px 0;
+}
+
+#dt-search-0, #dt-search-1 {
+    padding-left: 16px;
+    text-align: start; /* Mengatur teks ke 'start' sesuai konteks bahasa */
+}
+
+/* Basic styling for each shimmer box */
+.shimmer-box {
+    padding: 8px 12px;
+    width: 100%;
+    background-color: #ffa02b;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shimmer effect */
+.shimmer-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    /*background: linear-gradient(-45deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 80%);*/
+    background: linear-gradient(270deg, #FFD199 0%, #FF9F29 100%);
+    animation: shimmer 1.5s infinite;
+}
+
+/* Animation for shimmer effect */
+@keyframes shimmer {
+    100% {
+        left: 100%;
+    }
+}
+
+/* shimmer progress wrapper */
+.img-progress {
+    position: relative;
+    overflow: hidden;
+}
+
+    /* overlay shimmer berjalan */
+    .img-progress::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient( 90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 100% );
+        animation: shimmerProgress 2s linear infinite;
+    }
+
+@keyframes shimmerProgress {
+    100% {
+        left: 150%;
+    }
+}
+
+/* opsi: blur & grayscale sementara proses */
+.img-progress img {
+    filter: grayscale(30%) blur(1px);
+    opacity: 0.8;
+}
+
+.contour {
+    /* Positioning */
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    z-index: 999;
+    /* Mask properties */
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: cover;
+    mask-repeat: no-repeat;
+    mask-size: cover;
+    /* Replace {URL} with the actual URL */
+    -webkit-mask-image: { URL }
+    mask-image: { URL }
+}
+
+.contour:before {
+    content: "";
+    z-index: 10;
+    position: absolute;
+    height: 200%;
+    width: 200%;
+    top: -120%;
+    left: -120%;
+    background: linear-gradient(transparent 0%, rgba(255, 255, 255, 0.1) 45%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0.1) 55%, transparent 100%);
+    transition: all 2s;
+    transform: rotate(-45deg);
+    animation: shine 2s infinite forwards;
+}
+
+@keyframes shine {
+    0% {
+        top: -120%;
+        left: -120%;
+    }
+
+    100% {
+        left: 100%;
+        top: 100%;
+    }
+}
+
+.text-capitalize {
+    text-transform: uppercase !important;
+}
+
+.text-input:active {
+    color: red !important;
+}
+
+#app-icon {
+    height: 42px;
+    background-color: #eedee5;
+    border-radius: 18px 0;
+    padding: 4px;
+}
+/*.side-menu-dashboard-old {
+    background: hsla(328, 89%, 82%, 1);
+    background: linear-gradient(135deg, hsla(328, 89%, 82%, 1) 0%, hsla(0, 0%, 100%, 1) 100%);
+    background: -moz-linear-gradient(135deg, hsla(328, 89%, 82%, 1) 0%, hsla(0, 0%, 100%, 1) 100%);
+    background: -webkit-linear-gradient(135deg, hsla(328, 89%, 82%, 1) 0%, hsla(0, 0%, 100%, 1) 100%);
+    filter: progid: DXImageTransform.Microsoft.gradient( startColorstr="#FAA7D3", endColorstr="#FFFFFF", GradientType=1 );
+}*/
+/*.side-menu-dashboard {*/
+/* Layer 1: Gradient di atas */
+/*background: linear-gradient(135deg, hsla(328, 89%, 82%, 0.85) 0%, hsla(0, 0%, 100%, 0.85) 100%), url("/images/background/bg-sidemenu.jpg"), bottom;*/ /* Layer 2: Background image */
+/* Atur background image */
+/*background-size: cover;*/ /* Isi penuh */
+/*background-position: center;*/ /* Posisi tengah */
+/*background-repeat: no-repeat;*/ /* Tidak diulang */
+/*}*/
+.side-menu-dashboard {
+    background: linear-gradient(135deg, hsla(328, 60%, 29%, .15) 0%, hsla(311, 63%, 95%, .25) 100%), url("/images/background/bg-sidemenu-2.jpg");
+    background: -moz-linear-gradient(135deg, hsla(328, 60%, 29%, .15) 0%, hsla(311, 63%, 95%, .25) 100%), url("/images/background/bg-sidemenu-2.jpg");
+    background: -webkit-linear-gradient(135deg, hsla(328, 60%, 29%, .15) 0%, hsla(311, 63%, 95%, .25) 100%), url("/images/background/bg-sidemenu-2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.side-menu-monday {
+    background: linear-gradient(135deg, hsla(328, 60%, 30%, .55) 0%, hsla(311, 63%, 95%, .15) 100%), url("/images/background/bg-sidemenu-6.jpg");
+    background: -moz-linear-gradient(135deg, hsla(328, 60%, 30%, .55) 0%, hsla(311, 63%, 95%, .15) 100%), url("/images/background/bg-sidemenu-6.jpg");
+    background: -webkit-linear-gradient(135deg, hsla(328, 60%, 30%, .55) 0%, hsla(311, 63%, 95%, .15) 100%), url("/images/background/bg-sidemenu-6.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.side-menu-wednesday {
+    background: linear-gradient(135deg, hsla(328, 60%, 30%, .45) 0%, hsla(311, 63%, 95%, .15) 100%), url("/images/background/bg-sidemenu-7.jpg");
+    background: -moz-linear-gradient(135deg, hsla(328, 60%, 30%, .45) 0%, hsla(311, 63%, 95%, .15) 100%), url("/images/background/bg-sidemenu-7.jpg");
+    background: -webkit-linear-gradient(135deg, hsla(328, 60%, 30%, .45) 0%, hsla(311, 63%, 95%, .15) 100%), url("/images/background/bg-sidemenu-7.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.side-menu-friday {
+    background: linear-gradient(135deg, hsla(328, 60%, 29%, .45) 0%, hsla(311, 63%, 95%, .55) 100%), url("/images/background/bg-sidemenu-4.jpg");
+    background: -moz-linear-gradient(135deg, hsla(328, 60%, 29%, .45) 0%, hsla(311, 63%, 95%, .55) 100%), url("/images/background/bg-sidemenu-4.jpg");
+    background: -webkit-linear-gradient(135deg, hsla(328, 60%, 29%, .45) 0%, hsla(311, 63%, 95%, .55) 100%), url("/images/background/bg-sidemenu-4.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/*.side-menu-dashboard {
+    background: linear-gradient(135deg, hsla(328, 89%, 82%, 0.55) 0%, hsla(0, 0%, 100%, 0.85) 100%), url('/images/bg-sidemenu.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}*/
+
+#dataTable_wrapper .dt-layout-table {
+    overflow-x: auto;
+}
+
+@keyframes tada {
+    from {
+        transform: scale3d(1, 1, 1);
+    }
+
+    10%, 20% {
+        transform: scale3d(0.9, 0.9, 0.9) rotate3d(0, 0, 1, -15deg);
+    }
+
+    30%, 50%, 70%, 90% {
+        transform: scale3d(1.5, 1.5, 1.5) rotate3d(0, 0, 1, 15deg);
+    }
+
+    40%, 60%, 80% {
+        transform: scale3d(1.5, 1.5, 1.5) rotate3d(0, 0, 1, -15deg);
+    }
+
+    to {
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+.tada-animation {
+    animation: tada 5s ease-in-out;
+}
+
+/* class animasi flip */
+.flip-vertical {
+    animation: flipVertical 2s ease-in-out;
+    transform-style: preserve-3d;
+}
+
+@keyframes flipVertical {
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    50% {
+        transform: rotateY(180deg);
+    }
+
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+/* wadah butuh perspektif */
+.rotate-3d-container {
+    perspective: 1000px; /* semakin kecil, efek 3D makin kuat */
+    display: inline-block;
+}
+
+/* animasi rotasi penuh 3D */
+.rotate-3d {
+    display: inline-block;
+    animation: rotate3D 2s ease-in-out;
+    transform-style: preserve-3d;
+}
+
+@keyframes rotate3D {
+    0% {
+        transform: rotateY(0deg) rotateX(0deg);
+    }
+
+    50% {
+        transform: rotateY(180deg) rotateX(10deg); /* condong dikit biar keliatan 3D */
+    }
+
+    100% {
+        transform: rotateY(360deg) rotateX(0deg);
+    }
+}
