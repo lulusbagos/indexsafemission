@@ -270,3 +270,4 @@ D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Release\net8.0\refint\CoreApp
 D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Release\net8.0\CoreApp.pdb
 D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Release\net8.0\CoreApp.genruntimeconfig.cache
 D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Release\net8.0\ref\CoreApp.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Release\net8.0\CoreApp.sourcelink.json

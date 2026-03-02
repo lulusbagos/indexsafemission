@@ -519,3 +519,4 @@ D:\4. PROJECT\2. Web\indexsafe-2.0-new\MyMine\obj\Release\net8.0\refint\MyMine.d
 D:\4. PROJECT\2. Web\indexsafe-2.0-new\MyMine\obj\Release\net8.0\MyMine.pdb
 D:\4. PROJECT\2. Web\indexsafe-2.0-new\MyMine\obj\Release\net8.0\MyMine.genruntimeconfig.cache
 D:\4. PROJECT\2. Web\indexsafe-2.0-new\MyMine\obj\Release\net8.0\ref\MyMine.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\MyMine\obj\Release\net8.0\MyMine.sourcelink.json

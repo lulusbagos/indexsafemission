@@ -71,3 +71,4 @@ D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Release\net8.0\staticwebasset
 D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Release\net8.0\staticwebassets.build.json
 D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Release\net8.0\staticwebassets.build.json
 D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Release\net8.0\staticwebassets.build.json
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\CoreApp\obj\Release\net8.0\staticwebassets.build.json

@@ -347,3 +347,4 @@ D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\refint\ApiMy
 D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.pdb
 D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.genruntimeconfig.cache
 D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ref\ApiMyMine.dll
+D:\4. PROJECT\2. Web\indexsafe-2.0-new\ApiMyMine\obj\Release\net8.0\ApiMyMine.sourcelink.json
